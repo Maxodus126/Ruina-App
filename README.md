@@ -1,5 +1,6 @@
 <div align="center">
 
+  <img src="assets/logo.png" alt="Ruina Music logo" width="120" height="120" style="border-radius:24px">
   <h1>🎵 Ruina Music</h1>
   <sub>A sleek, modern, open-source music player for Android. Packed with features, gorgeous to use, and completely free — no ads, no tracking, no paywalls.</sub>
   <br/>
@@ -58,9 +59,13 @@
 
 ---
 
-## 📱 Screenshots
+## 📱 Preview
 
-_Coming soon._ (Preview images from the upstream app will be replaced with Ruina-branded screenshots in a future update.)
+<div align="center">
+  <img src="assets/logo.png" alt="Ruina Music" width="320" height="320" style="border-radius:32px;box-shadow:0 20px 60px rgba(177,140,255,.35)">
+</div>
+
+> Branded app screenshots will be added here in a future update.
 
 ---
 
