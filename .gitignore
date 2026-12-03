@@ -68,6 +68,11 @@ app/*.json
 
 # Keystores
 app/persistent-debug.keystore
+keystore/
+secrets/
+*.jks
+*.keystore
+*.p12
 
 # Native & C++ build outputs
 .externalNativeBuild
