@@ -6,20 +6,20 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # WEB_REMIX Streaming - WebView JavaScript interfaces
--keepclassmembers class com.mochyy.mochymusic.utils.sabr.EjsNTransformSolver$SolverWebView {
+-keepclassmembers class com.ruina.ruinamusic.utils.sabr.EjsNTransformSolver$SolverWebView {
     @android.webkit.JavascriptInterface public *;
 }
--keepclassmembers class com.mochyy.mochymusic.utils.cipher.CipherWebView {
+-keepclassmembers class com.ruina.ruinamusic.utils.cipher.CipherWebView {
     @android.webkit.JavascriptInterface public *;
 }
--keepclassmembers class com.mochyy.mochymusic.utils.potoken.PoTokenWebView {
+-keepclassmembers class com.ruina.ruinamusic.utils.potoken.PoTokenWebView {
     @android.webkit.JavascriptInterface public *;
 }
 
 # Keep streaming utility classes
--keep class com.mochyy.mochymusic.utils.cipher.** { *; }
--keep class com.mochyy.mochymusic.utils.sabr.** { *; }
--keep class com.mochyy.mochymusic.utils.potoken.** { *; }
+-keep class com.ruina.ruinamusic.utils.cipher.** { *; }
+-keep class com.ruina.ruinamusic.utils.sabr.** { *; }
+-keep class com.ruina.ruinamusic.utils.potoken.** { *; }
 
 # Keep coroutine continuation for WebView callbacks
 -keepclassmembers class * {
@@ -117,11 +117,11 @@
 
 ## Queue Persistence Rules
 # Keep queue-related classes to prevent serialization issues in release builds
--keep class com.mochyy.mochymusic.models.PersistQueue { *; }
--keep class com.mochyy.mochymusic.models.PersistPlayerState { *; }
--keep class com.mochyy.mochymusic.models.QueueData { *; }
--keep class com.mochyy.mochymusic.models.QueueType { *; }
--keep class com.mochyy.mochymusic.playback.queues.** { *; }
+-keep class com.ruina.ruinamusic.models.PersistQueue { *; }
+-keep class com.ruina.ruinamusic.models.PersistPlayerState { *; }
+-keep class com.ruina.ruinamusic.models.QueueData { *; }
+-keep class com.ruina.ruinamusic.models.QueueType { *; }
+-keep class com.ruina.ruinamusic.playback.queues.** { *; }
 
 # Keep serialization methods for queue persistence
 -keepclassmembers class * implements java.io.Serializable {
@@ -130,7 +130,7 @@
 }
 
 ## Google Cast Rules
--keep class com.mochyy.mochymusic.cast.** { *; }
+-keep class com.ruina.ruinamusic.cast.** { *; }
 -keep class com.google.android.gms.cast.** { *; }
 -keep class androidx.mediarouter.** { *; }
 
@@ -138,20 +138,20 @@
 -dontwarn com.google.re2j.**
 
 # Vibra fingerprint library
--keep class com.mochyy.mochymusic.recognition.VibraSignature { *; }
--keepclassmembers class com.mochyy.mochymusic.recognition.VibraSignature {
+-keep class com.ruina.ruinamusic.recognition.VibraSignature { *; }
+-keepclassmembers class com.ruina.ruinamusic.recognition.VibraSignature {
     native <methods>;
 }
 
 # Module store native signing bridge
--keep class com.mochyy.mochymusic.modules.browser.StoreSignature { *; }
--keepclassmembers class com.mochyy.mochymusic.modules.browser.StoreSignature {
+-keep class com.ruina.ruinamusic.modules.browser.StoreSignature { *; }
+-keepclassmembers class com.ruina.ruinamusic.modules.browser.StoreSignature {
     native <methods>;
 }
 
 ## Modules from a zip
 # a zip module's own code reaches mochy only through these, by their original names
--keep class com.mochyy.mochymusic.module.bridge.shared.** { *; }
+-keep class com.ruina.ruinamusic.module.bridge.shared.** { *; }
 
 ## Ktor client engine (let r8 strip unused ktor openapi, network, and server packages)
 -keep class io.ktor.client.engine.okhttp.** { *; }

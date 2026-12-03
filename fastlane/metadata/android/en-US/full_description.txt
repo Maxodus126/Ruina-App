@@ -15,3 +15,5 @@ A Material 3 YouTube Music client for Android
 - Android Auto support
 - Personalized quick picks
 - Material 3
+
+Ruina Music is a fork of Mochy Music (https://github.com/realidkroo/mochy-music), GPL-3.0.

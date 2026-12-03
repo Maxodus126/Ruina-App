@@ -1,6 +1,6 @@
-package com.mochyy.mochymusic.betterlyrics
+package com.ruina.ruinamusic.betterlyrics
 
-import com.mochyy.mochymusic.betterlyrics.models.TTMLResponse
+import com.ruina.ruinamusic.betterlyrics.models.TTMLResponse
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.cio.CIO

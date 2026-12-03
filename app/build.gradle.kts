@@ -1,3 +1,4 @@
+// Ruina Music — a fork of Mochy Music (https://github.com/realidkroo/mochy-music), GPL-3.0.
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import com.android.build.api.dsl.ApplicationExtension
 import java.util.Properties
@@ -20,12 +21,12 @@ plugins {
 }
 
 extensions.configure<ApplicationExtension> {
-    namespace = "com.mochyy.mochymusic"
+    namespace = "com.ruina.ruinamusic"
     compileSdk = 37
     ndkVersion = "27.0.12077973"
 
     defaultConfig {
-        applicationId = "com.mochyy.mochymusic"
+        applicationId = "com.ruina.ruinamusic"
         minSdk = 24
         targetSdk = 37
         versionCode = 74

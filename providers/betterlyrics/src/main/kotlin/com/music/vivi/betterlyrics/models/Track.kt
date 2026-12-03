@@ -1,4 +1,4 @@
-package com.mochyy.mochymusic.betterlyrics.models
+package com.ruina.ruinamusic.betterlyrics.models
 
 import kotlinx.serialization.Serializable
 
