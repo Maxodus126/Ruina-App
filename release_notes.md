@@ -1,14 +1,14 @@
 # Ruina Music 3.2
 
-Ruina Music is a fork of **Mochy Music** (by realidkroo), itself part of the InnerTune / ViviMusic lineage. Licensed under GPL-3.0.
+Ruina Music is part of the InnerTune / ViviMusic lineage. Licensed under GPL-3.0.
 
 ## What's new in 3.2
 
 - **Dynamic Island** — a configurable camera-punch-hole pill with styles, presets, glow, progress bar, and in-island play button. Concept adapted from Auvalys.
 - **Renamed to Ruina Music** — new app name, branding, and icon.
-- **New package / application ID**: `com.ruina.ruinamusic` (fresh install — this is a different app from Mochy).
+- **New package / application ID**: `com.ruina.ruinamusic` (fresh install — this is a different app).
 - **New launcher icon** from the Ruina logo.
-- Renamed to Ruina in the in-app About screen, strings, and store metadata, while keeping full credit to the Mochy upstream.
+- Renamed to Ruina in the in-app About screen, strings, and store metadata.
 
 ## Features
 
@@ -23,4 +23,4 @@ Ruina Music is a fork of **Mochy Music** (by realidkroo), itself part of the Inn
 
 Download the APK below and open it on your Android device (Android 8.0+). Allow "install unknown apps" if prompted.
 
-> **Note:** Because the application ID changed from Mochy's `com.mochyy.mochymusic`, this installs as a separate app. Your Mochy data won't carry over automatically.
+> **Note:** Because the application ID changed from `com.mochyy.mochymusic`, this installs as a separate app. Your old data won't carry over automatically.
