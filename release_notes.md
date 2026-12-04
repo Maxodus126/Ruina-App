@@ -8,7 +8,7 @@ Ruina Music is a fork of **Mochy Music** (by realidkroo), itself part of the Inn
 - **Renamed to Ruina Music** — new app name, branding, and icon.
 - **New package / application ID**: `com.ruina.ruinamusic` (fresh install — this is a different app from Mochy).
 - **New launcher icon** from the Ruina logo.
-- Rebranded in-app About screen, strings, and store metadata, while keeping full credit to the Mochy upstream.
+- Renamed to Ruina in the in-app About screen, strings, and store metadata, while keeping full credit to the Mochy upstream.
 
 ## Features
 
