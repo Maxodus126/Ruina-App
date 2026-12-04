@@ -1,13 +1,13 @@
-# Mochy Music - Spanish Translation & Localization Report / Reporte de Traducción al Español
+# Ruina Music - Spanish Translation & Localization Report / Reporte de Traducción al Español
 
-> **Forked from Mochy Music by realidkroo** — [github.com/realidkroo/mochy-music](https://github.com/realidkroo/mochy-music)
+> **Forked from Ruina Music by realidkroo** — [github.com/realidkroo/mochy-music](https://github.com/realidkroo/mochy-music)
 
 ---
 
 ## 🇪🇸 Español (Reporte en Español)
 
 ### 📌 Resumen de la Contribución
-Esta contribución añade y completa el soporte para el idioma **Español** en toda la aplicación Mochy Music. Anteriormente, la carpeta de recursos en español (`app/src/main/res/values-es/`) solo contenía 3 archivos desactualizados, lo que provocaba que la mayor parte de la interfaz (pantalla de Inicio, Ajustes, Comportamiento de la app, Biblioteca, Laboratorio de Audio, Perfil y Recap) se mostrase en inglés mediante el mecanismo de reserva (*fallback*) de Android.
+Esta contribución añade y completa el soporte para el idioma **Español** en toda la aplicación Ruina Music. Anteriormente, la carpeta de recursos en español (`app/src/main/res/values-es/`) solo contenía 3 archivos desactualizados, lo que provocaba que la mayor parte de la interfaz (pantalla de Inicio, Ajustes, Comportamiento de la app, Biblioteca, Laboratorio de Audio, Perfil y Recap) se mostrase en inglés mediante el mecanismo de reserva (*fallback*) de Android.
 
 ---
 
@@ -72,7 +72,7 @@ Se crearon 35 archivos XML en `app/src/main/res/values-es/` para igualar los rec
 ## 🇬🇧 English (Technical Pull Request / Contribution Summary)
 
 ### 📌 Contribution Summary
-This pull request adds full, 100% comprehensive **Spanish (es)** language support to Mochy Music. Previously, the Spanish resource directory (`app/src/main/res/values-es/`) contained only 3 outdated XML files, causing most of the app UI (Home feed, Settings, App Behaviour, Library, Audio Lab, Profile, and Recap) to fall back to English string resources.
+This pull request adds full, 100% comprehensive **Spanish (es)** language support to Ruina Music. Previously, the Spanish resource directory (`app/src/main/res/values-es/`) contained only 3 outdated XML files, causing most of the app UI (Home feed, Settings, App Behaviour, Library, Audio Lab, Profile, and Recap) to fall back to English string resources.
 
 ---
 
@@ -100,4 +100,4 @@ Mirrored all modular string files from `app/src/main/res/values/` into `app/src/
 * Tested UI rendering across Home, Library, Settings, Audio Lab, Profile, and Recap screens.
 
 ---
-*Note: AI assistance was used for translation auditing and code refactoring. Credit to Mochy Music*
+*Note: AI assistance was used for translation auditing and code refactoring. Credit to Ruina Music*

@@ -1,13 +1,13 @@
 Ruina Music - NOTICE
 ======================
 
-Ruina Music is a fork of Mochy Music, an open source Android music player.
-Mochy Music was created by realidkroo and is licensed under the GNU General
+Ruina Music is a fork of Ruina Music, an open source Android music player.
+Ruina Music was created by realidkroo and is licensed under the GNU General
 Public License v3.0 (GPL-3.0).
 
 Upstream: https://github.com/realidkroo/mochy-music
 
-Mochy Music itself is a fork of ViviMusic and is built on Metrolist. Those
+Ruina Music itself is a fork of ViviMusic and is built on Metrolist. Those
 credits carry forward. Additional libraries and providers retain the credit of
 their original authors as documented in the README.
 
