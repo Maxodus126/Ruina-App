@@ -79,6 +79,7 @@ internal class PillWindow(
     savedX: Int?,
     savedY: Int?,
     private val listener: PillWindowListener,
+    island: IslandConfig? = null,
 ) {
     private val windowManager = context.getSystemService(WindowManager::class.java)
     private val density = context.resources.displayMetrics.density
@@ -93,6 +94,15 @@ internal class PillWindow(
     )
     private val margin = px(PillMetrics.Margin)
     private val cover = px(PillMetrics.Cover)
+
+    // in island mode the window hugs the island pill instead of the classic cover bubble
+    // the island's dp size is clamped once, then turned into px so the window matches the rendered pill
+    private val islandWdp = island?.let { (it.width * it.size.scale).coerceIn(120f, 360f) }
+    private val islandHdp = island?.let { (it.height * it.size.scale).coerceIn(36f, 96f) }
+    private val islandW = islandWdp?.let { (it * density).roundToInt() }
+    private val islandH = islandHdp?.let { (it * density).roundToInt() }
+    private val islandMode = islandW != null && islandH != null
+    private val islandFloating = island?.position == IslandPosition.FLOATING
 
     // built once with the window, so picking the pill up never has to load a font or open a second window
     private val targets = PillDropTargets(context, cover)
@@ -155,11 +165,22 @@ internal class PillWindow(
 
     init {
         val screen = screenSize()
-        // first time: the upper right of the screen, below the status bar
-        dockEnd = savedX?.let { it + frameWidth / 2 > screen.x / 2 } ?: true
-        coverX = restX(dockEnd)
-        coverY = clampY((savedY ?: (screen.y / 6)) + margin.toFloat(), frameHeight)
-        place(apply = false)
+        if (islandMode) {
+            // the island is a fixed pill, centred near the top under the status bar
+            frameWidth = islandW!!
+            frameHeight = islandH!!
+            dockEnd = true
+            coverX = 0f
+            coverY = 0f
+            // size and center the island window now, so addView() puts it top-center rather than top-left
+            place(apply = false)
+        } else {
+            // first time: the upper right of the screen, below the status bar
+            dockEnd = savedX?.let { it + frameWidth / 2 > screen.x / 2 } ?: true
+            coverX = restX(dockEnd)
+            coverY = clampY((savedY ?: (screen.y / 6)) + margin.toFloat(), frameHeight)
+            place(apply = false)
+        }
     }
 
     // false when the system refused the window, the permission was taken back most likely
@@ -169,8 +190,8 @@ internal class PillWindow(
         root.setViewTreeSavedStateRegistryOwner(owner)
         compose.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
         compose.setContent(content)
-        // the pills sit under the pill, so a cover dropped onto one shrinks away on top of it
-        root.addView(targets.view, targets.layoutParams(0))
+        // the pills sit under the pill, so a cover dropped onto one shrinks away on top of it; the island has no drag targets
+        if (!islandMode) root.addView(targets.view, targets.layoutParams(0))
         root.addView(compose, FrameLayout.LayoutParams(frameWidth, frameHeight, Gravity.TOP or Gravity.START))
         owner.start()
         return runCatching { windowManager.addView(root, params) }
@@ -199,6 +220,7 @@ internal class PillWindow(
 
     // grows the window to hold both what's on screen and what's coming, away from the cover so nothing moves
     fun reserveFrame(shape: PillShape, slots: Int) {
+        if (islandMode) return
         this.slots = slots
         open = shape == PillShape.OPEN
         resize(maxOf(frameWidth, px(metrics.width(shape))), maxOf(frameHeight, px(metrics.height(shape, slots))))
@@ -207,6 +229,7 @@ internal class PillWindow(
 
     // fits the window to what's on screen once it has settled
     fun fitFrame(shape: PillShape, slots: Int) {
+        if (islandMode) return
         this.slots = slots
         open = shape == PillShape.OPEN
         resize(px(metrics.width(shape)), px(metrics.height(shape, slots)))
@@ -231,8 +254,15 @@ internal class PillWindow(
 
     // the pill's frame around the cover: it hangs to the right of it when docked left, to the left when docked right
     private fun place(apply: Boolean = true) {
-        val left = if (dockEnd) coverX + cover + margin - frameWidth else coverX - margin
-        val top = coverY - margin
+        val left: Float = when {
+            islandMode -> ((screenSize().x - frameWidth) / 2).toFloat()
+            dockEnd -> coverX + cover + margin - frameWidth
+            else -> coverX - margin
+        }
+        val top: Float = when {
+            islandMode -> if (islandFloating) screenSize().y * 0.12f else (systemBars().top + px(8.dp)).toFloat()
+            else -> coverY - margin
+        }
         val lp = compose.layoutParams
         if (lp != null && (lp.width != frameWidth || lp.height != frameHeight)) {
             lp.width = frameWidth
@@ -506,6 +536,7 @@ internal class PillWindow(
         }
 
         private fun startDrag(event: MotionEvent) {
+            if (islandMode) return
             dragging = true
             // caught mid-flight it's held right where it is, and a plain tap lets it land
             flight.stop()

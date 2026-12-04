@@ -46,8 +46,17 @@ import com.ruina.ruinamusic.constants.VideoQualityKey
 import com.ruina.ruinamusic.constants.YouTubeCaptionTranslationKey
 import com.ruina.ruinamusic.constants.YtVideoBackgroundLyricsSyncKey
 import com.ruina.ruinamusic.floating.rememberFloatingLyricsSwitch
+import com.ruina.ruinamusic.floating.rememberIslandConfig
+import com.ruina.ruinamusic.floating.rememberIslandSwitch
+import com.ruina.ruinamusic.floating.writeIslandConfig
+import com.ruina.ruinamusic.floating.IslandConfig
+import com.ruina.ruinamusic.floating.IslandContent
+import com.ruina.ruinamusic.floating.IslandPosition
+import com.ruina.ruinamusic.floating.IslandSize
+import com.ruina.ruinamusic.floating.IslandStyle
 import com.ruina.ruinamusic.playback.IslandLyricsSupported
 import com.ruina.ruinamusic.playback.rememberIslandLyricsSwitch
+import com.ruina.ruinamusic.ui.component.AppSwitch
 import com.ruina.ruinamusic.ui.component.LocalZoomOutOverlayState
 import com.ruina.ruinamusic.ui.component.SettingsHighlight
 import com.ruina.ruinamusic.ui.component.SettingsItem
@@ -55,10 +64,12 @@ import com.ruina.ruinamusic.ui.component.SubSettingsScaffold
 import com.ruina.ruinamusic.ui.component.SubSettingsSearchBar
 import com.ruina.ruinamusic.ui.player.SoftLightSupported
 import com.ruina.ruinamusic.ui.player.forgetKeptCanvases
+import com.ruina.ruinamusic.floating.IslandPreset
 import com.ruina.ruinamusic.ui.screens.audiolab.LabSelect
 import com.ruina.ruinamusic.ui.screens.settings.integrations.spotify.SpotifyRoute
 import com.ruina.ruinamusic.utils.rememberEnumPreference
 import com.ruina.ruinamusic.utils.rememberPreference
+import com.ruina.ruinamusic.utils.dataStore
 import kotlinx.coroutines.launch
 
 const val NowPlayingSettingsRoute = "now_playing_settings"
@@ -122,8 +133,12 @@ private fun lyricsItems(): List<SettingsItem> {
     val (softLight, onSoftLightChange) = rememberPreference(LyricsSoftLightKey, defaultValue = true)
     val (lyricsStyle) = rememberEnumPreference(LyricsMotionStyleKey, defaultValue = LyricsMotionStyle.MOTION)
     val (floatingLyrics, onFloatingLyricsChange) = rememberFloatingLyricsSwitch()
+    val (dynamicIsland, onDynamicIslandChange) = rememberIslandSwitch()
+    val islandCfg = rememberIslandConfig()
     val (notificationLyrics, onNotificationLyricsChange) = rememberPreference(NotificationLyricsKey, defaultValue = false)
     val (islandLyrics, onIslandLyricsChange) = rememberIslandLyricsSwitch()
+    // the island's look and behaviour are always on show, so they can be set up before the toggle is on
+    val islandConfigRows = islandConfigItems(islandCfg)
     return listOf(
         switchItem(
             key = "Translations from YouTube",
@@ -171,6 +186,16 @@ private fun lyricsItems(): List<SettingsItem> {
             onCheckedChange = onSoftLightChange,
             visible = SoftLightSupported,
         ),
+        switchItem(
+            key = "Dynamic Island",
+            title = stringResource(R.string.settings_dynamic_island),
+            description = stringResource(R.string.settings_dynamic_island_desc),
+            detail = stringResource(R.string.settings_dynamic_island_detail),
+            icon = painterResource(R.drawable.graphic_eq),
+            checked = dynamicIsland,
+            onCheckedChange = onDynamicIslandChange,
+        ),
+        *islandConfigRows.toTypedArray(),
         switchItem(
             key = "Floating lyrics overlay bubble",
             title = stringResource(R.string.settings_floating_lyrics),
@@ -241,6 +266,173 @@ private fun videoItems(): List<SettingsItem> {
             icon = painterResource(R.drawable.music_note),
             checked = studioForVideos,
             onCheckedChange = onStudioForVideosChange,
+        ),
+    )
+}
+
+@Composable
+private fun islandConfigItems(cfg: IslandConfig): List<SettingsItem> {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val update = { block: (IslandConfig) -> IslandConfig ->
+        scope.launch { context.dataStore.writeIslandConfig(block(cfg)) }
+    }
+    val contentNames = IslandContent.entries.map {
+        when (it) {
+            IslandContent.COVER -> stringResource(R.string.island_content_cover)
+            IslandContent.EQ -> stringResource(R.string.island_content_eq)
+            IslandContent.LYRICS -> stringResource(R.string.island_content_lyrics)
+            IslandContent.TITLE -> stringResource(R.string.island_content_title)
+        }
+    }
+    val styleNames = IslandStyle.entries.map {
+        when (it) {
+            IslandStyle.CLASSIC -> stringResource(R.string.island_style_classic)
+            IslandStyle.GLASS -> stringResource(R.string.island_style_glass)
+            IslandStyle.NEON -> stringResource(R.string.island_style_neon)
+            IslandStyle.LIQUID -> stringResource(R.string.island_style_liquid)
+        }
+    }
+    val sizeNames = IslandSize.entries.map {
+        when (it) {
+            IslandSize.SMALL -> stringResource(R.string.island_size_small)
+            IslandSize.NORMAL -> stringResource(R.string.island_size_normal)
+            IslandSize.LARGE -> stringResource(R.string.island_size_large)
+        }
+    }
+    val positionNames = IslandPosition.entries.map {
+        when (it) {
+            IslandPosition.ATTACHED -> stringResource(R.string.island_position_attached)
+            IslandPosition.FLOATING -> stringResource(R.string.island_position_floating)
+        }
+    }
+    val presetNames = listOf(stringResource(R.string.island_preset_custom)) +
+        IslandPreset.entries.map {
+            when (it) {
+                IslandPreset.IPHONE -> stringResource(R.string.island_preset_iphone)
+                IslandPreset.GLASS -> stringResource(R.string.island_preset_glass)
+                IslandPreset.LIQUID -> stringResource(R.string.island_preset_liquid)
+                IslandPreset.MINIMAL -> stringResource(R.string.island_preset_minimal)
+                IslandPreset.NEON -> stringResource(R.string.island_preset_neon)
+                IslandPreset.COLORFUL -> stringResource(R.string.island_preset_colorful)
+            }
+        }
+    return listOf(
+        SettingsItem(
+            title = { Text(stringResource(R.string.island_preset)) },
+            highlightKey = "Island preset",
+            searchText = stringResource(R.string.island_preset),
+            description = {
+                LabSelect(
+                    options = presetNames,
+                    selectedIndex = cfg.preset?.ordinal?.plus(1) ?: 0,
+                    onSelect = { index -> update { it.copy(preset = if (index == 0) null else IslandPreset.entries[index - 1]) } },
+                    contentDescription = stringResource(R.string.island_preset),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            },
+            icon = painterResource(R.drawable.palette),
+            iconShape = CircleShape,
+            isSubOption = true,
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.island_content)) },
+            highlightKey = "Island content",
+            searchText = stringResource(R.string.island_content),
+            description = {
+                LabSelect(
+                    options = contentNames,
+                    selectedIndex = cfg.content.ordinal,
+                    onSelect = { index -> update { it.copy(content = IslandContent.entries[index]) } },
+                    contentDescription = stringResource(R.string.island_content),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            },
+            icon = painterResource(R.drawable.graphic_eq),
+            iconShape = CircleShape,
+            isSubOption = true,
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.island_style)) },
+            highlightKey = "Island style",
+            searchText = stringResource(R.string.island_style),
+            description = {
+                LabSelect(
+                    options = styleNames,
+                    selectedIndex = cfg.style.ordinal,
+                    onSelect = { index -> update { it.copy(style = IslandStyle.entries[index]) } },
+                    contentDescription = stringResource(R.string.island_style),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            },
+            icon = painterResource(R.drawable.palette),
+            iconShape = CircleShape,
+            isSubOption = true,
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.island_size)) },
+            highlightKey = "Island size",
+            searchText = stringResource(R.string.island_size),
+            description = {
+                LabSelect(
+                    options = sizeNames,
+                    selectedIndex = cfg.size.ordinal,
+                    onSelect = { index -> update { it.copy(size = IslandSize.entries[index]) } },
+                    contentDescription = stringResource(R.string.island_size),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            },
+            icon = painterResource(R.drawable.graphic_eq),
+            iconShape = CircleShape,
+            isSubOption = true,
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.island_position)) },
+            highlightKey = "Island position",
+            searchText = stringResource(R.string.island_position),
+            description = {
+                LabSelect(
+                    options = positionNames,
+                    selectedIndex = cfg.position.ordinal,
+                    onSelect = { index -> update { it.copy(position = IslandPosition.entries[index]) } },
+                    contentDescription = stringResource(R.string.island_position),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            },
+            icon = painterResource(R.drawable.tune),
+            iconShape = CircleShape,
+            isSubOption = true,
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.island_glow)) },
+            highlightKey = "Island glow",
+            searchText = stringResource(R.string.island_glow),
+            descriptionText = stringResource(R.string.island_glow_desc),
+            icon = painterResource(R.drawable.sparks),
+            iconShape = CircleShape,
+            isSubOption = true,
+            onClick = { update { it.copy(glow = !it.glow) } },
+            trailingContent = {
+                AppSwitch(checked = cfg.glow, onCheckedChange = { on -> update { it.copy(glow = on) } })
+            },
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.island_glow_intensity)) },
+            highlightKey = "Island glow intensity",
+            searchText = stringResource(R.string.island_glow_intensity),
+            description = {
+                LabSelect(
+                    options = listOf("0.2", "0.4", "0.6", "0.8", "1.0"),
+                    selectedIndex = listOf(0.2f, 0.4f, 0.6f, 0.8f, 1.0f).indexOf(cfg.glowIntensity).coerceAtLeast(0),
+                    onSelect = { index -> update { it.copy(glowIntensity = listOf(0.2f, 0.4f, 0.6f, 0.8f, 1.0f)[index]) } },
+                    contentDescription = stringResource(R.string.island_glow_intensity),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            },
+            icon = painterResource(R.drawable.sparks),
+            iconShape = CircleShape,
+            isSubOption = true,
+            isVisible = cfg.glow,
         ),
     )
 }

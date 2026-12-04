@@ -67,22 +67,11 @@ internal data class DevPerson(
     val socials: List<DevSocial> = emptyList(),
 )
 
-internal val DevPeople = listOf(
+internal val DevPeople: List<DevPerson> = listOf(
     DevPerson(
-        name = "idkroo",
-        bio = "ui ux guy here uhh idk what to write here, pls star the repo",
+        name = "Ruina",
+        bio = "Ruina Music — started life as a fork of Mochy Music by realidkroo",
         avatar = R.drawable.frame_51_3,
-        takesDonations = true,
-        socials = listOf(
-            DevSocial("Instagram", InstagramUrl),
-            DevSocial("Discord", DiscordUrl),
-            DevSocial("Threads", ThreadsUrl),
-        ).filter { it.url.isNotBlank() },
-    ),
-    DevPerson(
-        name = "Keycii",
-        bio = "Hi hello hi",
-        avatar = R.drawable.dev_keycii,
     ),
 )
 

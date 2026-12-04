@@ -11,8 +11,14 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -26,6 +32,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
@@ -245,6 +252,110 @@ internal fun FloatingPill(state: PillState, metrics: PillMetrics, host: PillHost
     val trackOverride = resolveColor(skin?.trackColor)
     val tint = remember(waitingOverride, softOverride, progressOverride, trackOverride) {
         PillTint(bubbleColor, inkColor, waitingOverride, softOverride, progressOverride, trackOverride)
+    }
+
+    // ---- Dynamic Island mode ----
+    // A single compact pill face near the top edge, showing the island's configured content.
+    // Reuses the same window and touch plumbing; only the face changes.
+    val islandConfig = state.islandConfig
+    if (state.island && islandConfig != null) {
+        val islandScale = islandConfig.size.scale
+        val islandW = (islandConfig.width * islandScale).dp.coerceIn(120.dp, 360.dp)
+        val islandH = (islandConfig.height * islandScale).dp.coerceIn(36.dp, 96.dp)
+        val islandRound = ((islandConfig.roundness / 100f).coerceIn(0.3f, 1f) * islandH.value / 2f).dp
+        val preset = islandConfig.preset
+        val style = when (preset) {
+            IslandPreset.IPHONE -> IslandStyle.CLASSIC
+            IslandPreset.GLASS -> IslandStyle.GLASS
+            IslandPreset.LIQUID -> IslandStyle.LIQUID
+            IslandPreset.NEON -> IslandStyle.NEON
+            IslandPreset.MINIMAL -> IslandStyle.CLASSIC
+            IslandPreset.COLORFUL -> IslandStyle.LIQUID
+            null -> islandConfig.style
+        }
+        val islandBg = when (style) {
+            IslandStyle.NEON -> Color(0xFF1A0F2E)
+            IslandStyle.LIQUID -> Color(0xFF16213E)
+            IslandStyle.CLASSIC -> Color(0xFF1C1C26)
+            IslandStyle.GLASS -> Color(0xCC181824)
+        }
+        // a preset can add its own accent glow even when the user turned glow off
+        val glowOn = islandConfig.glow || preset == IslandPreset.NEON || preset == IslandPreset.COLORFUL
+        val glowColor = when (preset) {
+            IslandPreset.NEON -> Color(0xFFB18CFF)
+            IslandPreset.COLORFUL -> Color(0xFFFF7AC6)
+            else -> state.accent ?: Color(0xFF8AB4FF)
+        }
+        val glowAlpha = (islandConfig.glowIntensity * (if (preset == null) 1f else 1.2f)).coerceIn(0f, 1f)
+        val alpha = (appear.value * 2f).coerceIn(0f, 1f)
+        Box(
+            Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            Box(
+                Modifier
+                    .width(islandW)
+                    .height(islandH)
+                    .graphicsLayer {
+                        this.alpha = alpha
+                        if (glowOn) {
+                            shadowElevation = 0f
+                        }
+                    }
+                    .drawWithCache {
+                        val corner = islandRound.toPx()
+                        val halo = if (glowOn) {
+                            Brush.radialGradient(
+                                colors = listOf(glowColor.copy(alpha = 0.55f * glowAlpha), Color.Transparent),
+                                radius = size.width * 0.75f,
+                                center = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height * 0.55f),
+                            )
+                        } else null
+                        onDrawBehind {
+                            halo?.let { drawRect(it) }
+                            drawRoundRect(islandBg, cornerRadius = CornerRadius(corner, corner))
+                            // a thin light edge, so the pill reads as glass on dark wallpaper
+                            drawRoundRect(
+                                color = Color.White.copy(alpha = 0.10f),
+                                cornerRadius = CornerRadius(corner, corner),
+                                style = Stroke(width = 1.dp.toPx()),
+                            )
+                        }
+                    }
+                    .clip(RoundedCornerShape(islandRound))
+                    .pointerInput(Unit) {
+                        detectTapGestures(
+                            onTap = { host.togglePlay() },
+                            onLongPress = { host.openApp() },
+                        )
+                    },
+            ) {
+                Column(Modifier.fillMaxSize()) {
+                    Box(Modifier.weight(1f)) {
+                        IslandContent(state, islandConfig.content, islandConfig, Modifier.fillMaxSize())
+                        if (islandConfig.showButtons) {
+                            IslandPlayButton(state, host, Modifier.align(Alignment.CenterEnd))
+                        }
+                    }
+                    if (islandConfig.showProgress) {
+                        Box(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(2.dp)
+                                .background(Color.White.copy(alpha = 0.12f)),
+                        ) {
+                            Box(
+                                Modifier
+                                    .fillMaxHeight()
+                                    .fillMaxWidth(progress.floatValue.coerceIn(0f, 1f))
+                                    .background(glowColor.copy(alpha = 0.9f)),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        return
     }
 
     // the pill is a fixed size, so the text inside it keeps to its own size too

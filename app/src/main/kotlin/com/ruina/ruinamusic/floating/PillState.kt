@@ -47,6 +47,19 @@ internal class PillState(private val player: () -> Player?) {
     // the song's own lyrics shift, read every frame by the clock so it isn't state
     var offsetMs = 0
 
+    // ---- Dynamic Island mode ----
+    // when true the pill is in island mode: it hugs the camera cut-out and honours IslandConfig
+    var island by mutableStateOf(false)
+
+    // the active island configuration (null keeps classic pill behaviour)
+    var islandConfig by mutableStateOf<IslandConfig?>(null)
+
+    // an injected tint when the style wants one (neon/glass), over the cover accent
+    var islandTint by mutableStateOf<Color?>(null)
+
+    // drive the island's own little equalizer bars (0..1 per bar)
+    val eqBars = FloatArray(5)
+
     // where the lyrics are for the frame on screen, with the shift
     val lyricsClock = PlaybackClock(player, { offsetMs.toLong() })
 

@@ -62,9 +62,15 @@ class FloatingLyrics(
     private val dismissed = MutableStateFlow(false)
     private val state = PillState { player.value }
     private var job: Job? = null
+    private var configJob: Job? = null
     private var window: PillWindow? = null
     private var follow: Job? = null
     private var screenReceiverRegistered = false
+    // what the last-showing window was built with; used to rebuild it when island geometry changes
+    private var lastGeometrySig: Int = Integer.MIN_VALUE
+    // the last decision of the show gate, so a geometry rebuild can reopen only when it still should show
+    @Volatile
+    private var shouldShow = false
 
     @Volatile
     var isOpen: Boolean = false
@@ -171,12 +177,33 @@ class FloatingLyrics(
         ProcessLifecycleOwner.get().lifecycle.addObserver(visibility)
         job = scope.launch {
             val wanted = context.dataStore.data.map { it[FloatingLyricsKey] ?: false }.distinctUntilChanged()
+            val islandOn = context.dataStore.islandConfigFlow().map { it.enabled }.distinctUntilChanged()
             val hasSong = song.map { it != null }.distinctUntilChanged()
-            combine(wanted, appVisible, dismissed, hasSong, screenOn) { on, visible, gone, playing, interactive ->
-                on && !visible && !gone && playing && interactive
+            combine(wanted, islandOn, appVisible, dismissed, hasSong, screenOn) { vals: Array<Boolean> ->
+                val on = vals[0]; val island = vals[1]; val visible = vals[2]; val gone = vals[3]; val playing = vals[4]; val interactive = vals[5]
+                (on || island) && (island || (!visible && !gone)) && playing && interactive
             }
                 .distinctUntilChanged()
-                .collect { show -> if (show && Settings.canDrawOverlays(context)) open() else close() }
+                .collect { show ->
+                    shouldShow = show
+                    if (show && Settings.canDrawOverlays(context)) open() else close()
+                }
+        }
+        // keep the island's config current while it's on screen, so a settings change lands at once;
+        // when geometry changes (mode, size, position, width/height) the window must be rebuilt to match
+        configJob = scope.launch {
+            context.dataStore.islandConfigFlow().collect { cfg ->
+                state.island = cfg.enabled
+                state.islandConfig = cfg
+                val sig = (cfg.enabled.hashCode() * 31 + cfg.size.hashCode()) * 31 * 31 +
+                    cfg.position.hashCode() * 31 + cfg.width.hashCode() * 31 + cfg.height.hashCode()
+                val geometryChanged = sig != lastGeometrySig
+                lastGeometrySig = sig
+                if (geometryChanged && window != null) {
+                    close()
+                    if (shouldShow) open()
+                }
+            }
         }
     }
 
@@ -188,15 +215,22 @@ class FloatingLyrics(
         ProcessLifecycleOwner.get().lifecycle.removeObserver(visibility)
         job?.cancel()
         job = null
+        configJob?.cancel()
+        configJob = null
         close()
     }
 
     private suspend fun open() {
         if (window != null) return
         val prefs = context.dataStore.data.first()
-        val pill = PillWindow(context, prefs[FloatingLyricsXKey], prefs[FloatingLyricsYKey], windowListener)
+        val cfg = context.dataStore.islandConfigFlow().first()
+        state.island = cfg.enabled
+        state.islandConfig = cfg
+        val pill = PillWindow(context, prefs[FloatingLyricsXKey], prefs[FloatingLyricsYKey], windowListener, island = cfg.takeIf { it.enabled })
         if (!pill.show { FloatingPill(state, pill.metrics, host) }) return
         window = pill
+        lastGeometrySig = (cfg.enabled.hashCode() * 31 + cfg.size.hashCode()) * 31 * 31 +
+            cfg.position.hashCode() * 31 + cfg.width.hashCode() * 31 + cfg.height.hashCode()
         isOpen = true
         follow = scope.launch { followSong() }
     }
