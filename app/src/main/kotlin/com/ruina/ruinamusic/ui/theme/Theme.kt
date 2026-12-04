@@ -36,7 +36,7 @@ val DefaultThemeColor = Color(0xFF8E8E8E)
 const val ForceDarkTheme = true
 
 @Composable
-fun MochyTheme(
+fun RuinaTheme(
     darkTheme: Boolean = ForceDarkTheme,
     pureBlack: Boolean = false,
     content: @Composable () -> Unit,

@@ -54,10 +54,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.ruina.ruinamusic.R
-import com.ruina.ruinamusic.constants.NewMochyPromptSnoozedAtKey
+import com.ruina.ruinamusic.constants.NewRuinaPromptSnoozedAtKey
 import com.ruina.ruinamusic.core.updater.GithubRelease
 import com.ruina.ruinamusic.core.updater.UpdateState
-import com.ruina.ruinamusic.core.updater.getNewMochyRelease
+import com.ruina.ruinamusic.core.updater.getNewRuinaRelease
 import com.ruina.ruinamusic.core.updater.parseFullVersion
 import com.ruina.ruinamusic.core.updater.updateChannel
 import com.ruina.ruinamusic.ui.component.PopupSheetState
@@ -84,11 +84,11 @@ private var askedThisLaunch = false
 
 /** whether the new ruina is out on this phone's channel, asked the same way rememberUpdateState asks about this app */
 @Composable
-fun rememberNewMochyState(): State<UpdateState> {
+fun rememberNewRuinaState(): State<UpdateState> {
     val context = LocalContext.current
     val state = remember { mutableStateOf<UpdateState>(UpdateState.Checking) }
     LaunchedEffect(Unit) {
-        state.value = getNewMochyRelease(updateChannel(context)).fold(
+        state.value = getNewRuinaRelease(updateChannel(context)).fold(
             onSuccess = { release -> if (release != null) UpdateState.Available(release) else UpdateState.UpToDate },
             onFailure = { UpdateState.Failed(it.message.orEmpty()) },
         )
@@ -98,11 +98,11 @@ fun rememberNewMochyState(): State<UpdateState> {
 
 /** the migration sheet over home once the new ruina is out, true once it has asked this launch so this app's own update sheet waits its turn */
 @Composable
-fun HomeNewMochyPrompt(newMochy: UpdateState): Boolean {
+fun HomeNewRuinaPrompt(newMochy: UpdateState): Boolean {
     val release = (newMochy as? UpdateState.Available)?.release ?: return false
     var open by remember { mutableStateOf(!askedThisLaunch) }
     if (!open) return true
-    val (snoozedAt, setSnoozedAt) = rememberPreference(NewMochyPromptSnoozedAtKey, defaultValue = 0L)
+    val (snoozedAt, setSnoozedAt) = rememberPreference(NewRuinaPromptSnoozedAtKey, defaultValue = 0L)
     if (System.currentTimeMillis() - snoozedAt < RemindLaterMillis) return false
 
     var remindLater by remember { mutableStateOf(false) }

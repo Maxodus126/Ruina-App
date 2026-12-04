@@ -96,7 +96,7 @@ object TvProfiles {
             id = id,
             name = name.trim().ifBlank { "You" },
             avatarPath = avatarPath,
-            dbName = if (dbTaken) "mochy_profile_$id.db" else InternalDatabase.DB_NAME,
+            dbName = if (dbTaken) "ruina_profile_$id.db" else InternalDatabase.DB_NAME,
             phone = phone,
             createdAt = System.currentTimeMillis(),
         )

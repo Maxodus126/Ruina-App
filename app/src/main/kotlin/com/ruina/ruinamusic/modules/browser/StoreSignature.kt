@@ -5,7 +5,7 @@ package com.ruina.ruinamusic.modules.browser
 import android.content.Context
 
 internal object StoreSignature {
-    private val loaded: Boolean by lazy { runCatching { System.loadLibrary("mochypass") }.isSuccess }
+    private val loaded: Boolean by lazy { runCatching { System.loadLibrary("ruinapass") }.isSuccess }
 
     /** a fork without the official key, package id, or release signature never passes */
     fun isOfficial(context: Context): Boolean =

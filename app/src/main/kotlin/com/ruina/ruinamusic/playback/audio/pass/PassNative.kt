@@ -8,7 +8,7 @@ import java.nio.ByteBuffer
 internal object PassNative {
 
     /** loads the library the first time a native output is wanted, so nobody else pays for it */
-    val loaded: Boolean by lazy { runCatching { System.loadLibrary("mochypass") }.isSuccess }
+    val loaded: Boolean by lazy { runCatching { System.loadLibrary("ruinapass") }.isSuccess }
 
     /** [driver] is [UsbDriver.native]: ruina's own usbdevfs calls or libusb */
     external fun usbOpen(fd: Int, plans: IntArray, bcdUsb: Int, driver: Int): Long

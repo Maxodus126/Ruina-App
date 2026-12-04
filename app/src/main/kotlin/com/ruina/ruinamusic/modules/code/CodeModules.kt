@@ -45,8 +45,8 @@ internal object CodeModules {
     }
 
     /** true when the apk is signed with exactly the keys this copy of ruina is signed with */
-    fun signedLikeMochy(context: Context, apk: File): Boolean =
-        signedLikeMochy(context, context.packageManager.getPackageArchiveInfo(apk.path, SignatureFlags))
+    fun signedLikeRuina(context: Context, apk: File): Boolean =
+        signedLikeRuina(context, context.packageManager.getPackageArchiveInfo(apk.path, SignatureFlags))
 
     fun install(context: Context, key: String, apk: File, expectedId: String? = null): Loaded? {
         val stamp = System.currentTimeMillis().toString()
@@ -76,7 +76,7 @@ internal object CodeModules {
         if (!apk.isFile) return null
         apk.setReadOnly()
         val info = context.packageManager.getPackageArchiveInfo(apk.path, SignatureFlags or PackageManager.GET_META_DATA)
-        if (!signedLikeMochy(context, info)) {
+        if (!signedLikeRuina(context, info)) {
             Timber.tag(Tag).w("Skipping the module in $folder: not signed like Ruina")
             return null
         }
@@ -117,7 +117,7 @@ internal object CodeModules {
 
     private fun safe(key: String) = ModuleSanitizer.safeSegment(key)
 
-    private fun signedLikeMochy(context: Context, theirs: PackageInfo?): Boolean {
+    private fun signedLikeRuina(context: Context, theirs: PackageInfo?): Boolean {
         val own = signers(context.packageManager.getPackageInfo(context.packageName, SignatureFlags))
         return own.isNotEmpty() && own == signers(theirs)
     }

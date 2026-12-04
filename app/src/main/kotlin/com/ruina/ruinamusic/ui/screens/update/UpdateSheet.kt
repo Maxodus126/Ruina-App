@@ -88,7 +88,7 @@ import com.ruina.ruinamusic.core.updater.apkFileFor
 import com.ruina.ruinamusic.core.updater.downloadApk
 import com.ruina.ruinamusic.core.updater.formatBytes
 import com.ruina.ruinamusic.core.updater.getLatestRelease
-import com.ruina.ruinamusic.core.updater.getNewMochyRelease
+import com.ruina.ruinamusic.core.updater.getNewRuinaRelease
 import com.ruina.ruinamusic.core.updater.getPreviousRelease
 import com.ruina.ruinamusic.core.updater.installApk
 import com.ruina.ruinamusic.core.updater.isDownloaded
@@ -190,7 +190,7 @@ private fun ColumnScope.UpdateSheetContent(
         // a failed check keeps what it knew, so the rows don't vanish when offline
         getLatestRelease(UpdateChannel.Release).onSuccess { latestRelease = it }
         getPreviousRelease(channel).onSuccess { previous = it }
-        getNewMochyRelease(channel).onSuccess { newMochy = it }
+        getNewRuinaRelease(channel).onSuccess { newMochy = it }
     }
     // the shared copy answers instantly when the app already checked on launch, and again after a channel switch
     LaunchedEffect(channel) { refresh(force = false) }

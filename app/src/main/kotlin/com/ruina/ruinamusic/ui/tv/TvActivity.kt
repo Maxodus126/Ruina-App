@@ -38,7 +38,7 @@ import com.ruina.ruinamusic.playback.MusicService
 import com.ruina.ruinamusic.playback.MusicService.MusicBinder
 import com.ruina.ruinamusic.playback.PlayerConnection
 import com.ruina.ruinamusic.ui.launch.LaunchGate
-import com.ruina.ruinamusic.ui.theme.MochyTheme
+import com.ruina.ruinamusic.ui.theme.RuinaTheme
 import com.ruina.ruinamusic.utils.SyncUtils
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -82,7 +82,7 @@ class TvActivity : ComponentActivity() {
         TvProfiles.load(this)
         val skipPicker = TvProfiles.takePickedBeforeRestart(this) && TvProfiles.active() != null
         setContent {
-            MochyTheme(darkTheme = true, pureBlack = true) {
+            RuinaTheme(darkTheme = true, pureBlack = true) {
                 CompositionLocalProvider(LocalTvLink provides remember { TvLink(phoneSync, pairing) }) {
                     TvRoot(
                         player = playerConnection,

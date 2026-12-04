@@ -202,7 +202,7 @@ import com.ruina.ruinamusic.ui.screens.DarkMode
 import com.ruina.ruinamusic.ui.screens.NavigationTab
 import com.ruina.ruinamusic.ui.theme.ColorSaver
 import com.ruina.ruinamusic.ui.theme.DefaultThemeColor
-import com.ruina.ruinamusic.ui.theme.MochyTheme
+import com.ruina.ruinamusic.ui.theme.RuinaTheme
 import com.ruina.ruinamusic.ui.theme.extractThemeColor
 import com.ruina.ruinamusic.ui.utils.appBarScrollBehavior
 import com.ruina.ruinamusic.ui.utils.resetHeightOffset
@@ -504,7 +504,7 @@ class MainActivity : ComponentActivity() {
             lifecycle,
         )
         setContent(parent = motionRecomposer) {
-            mochyApp(
+            ruinaApp(
                 playerConnection = playerConnection,
                 database = database,
                 downloadUtil = downloadUtil,
@@ -516,7 +516,7 @@ class MainActivity : ComponentActivity() {
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
     @OptIn(ExperimentalMaterial3Api::class, androidx.compose.animation.ExperimentalSharedTransitionApi::class)
     @Composable
-    private fun mochyApp(
+    private fun ruinaApp(
         playerConnection: PlayerConnection?,
         database: MusicDatabase,
         downloadUtil: DownloadUtil,
@@ -652,7 +652,7 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        MochyTheme(
+        RuinaTheme(
             darkTheme = useDarkTheme,
             pureBlack = pureBlack,
         ) {
@@ -1727,9 +1727,9 @@ private fun HomeUpdatePrompt(currentRoute: String?) {
 
     val updateState by com.ruina.ruinamusic.ui.screens.update.rememberUpdateState()
     // once the new ruina is out its migration sheet asks first; waiting for that answer keeps this app's update sheet from flashing up before it
-    val newMochyState by com.ruina.ruinamusic.ui.screens.update.rememberNewMochyState()
-    if (newMochyState is com.ruina.ruinamusic.core.updater.UpdateState.Checking) return
-    if (com.ruina.ruinamusic.ui.screens.update.HomeNewMochyPrompt(newMochyState)) return
+    val newRuinaState by com.ruina.ruinamusic.ui.screens.update.rememberNewRuinaState()
+    if (newRuinaState is com.ruina.ruinamusic.core.updater.UpdateState.Checking) return
+    if (com.ruina.ruinamusic.ui.screens.update.HomeNewRuinaPrompt(newRuinaState)) return
 
     val (snoozedAt, setSnoozedAt) = rememberPreference(
         com.ruina.ruinamusic.constants.UpdatePromptSnoozedAtKey,

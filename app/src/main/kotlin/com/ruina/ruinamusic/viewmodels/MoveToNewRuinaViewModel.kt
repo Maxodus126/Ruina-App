@@ -15,7 +15,7 @@ import com.ruina.ruinamusic.R
 import com.ruina.ruinamusic.core.updater.ApkVerifier
 import com.ruina.ruinamusic.core.updater.apkFileFor
 import com.ruina.ruinamusic.core.updater.downloadApk
-import com.ruina.ruinamusic.core.updater.getNewMochyRelease
+import com.ruina.ruinamusic.core.updater.getNewRuinaRelease
 import com.ruina.ruinamusic.core.updater.installApk
 import com.ruina.ruinamusic.core.updater.updateChannel
 import com.ruina.ruinamusic.importer.transfer.TransferExportStatus
@@ -100,7 +100,7 @@ class MoveToNewMochyViewModel @Inject constructor(
 
     // only a release from 10.0.0 on is the new app, and the download is checked against its own id and key
     private suspend fun fetchNewMochy(): File {
-        val release = getNewMochyRelease(updateChannel(context), force = true).getOrThrow()
+        val release = getNewRuinaRelease(updateChannel(context), force = true).getOrThrow()
             ?: throw NotOutYet(context.getString(R.string.move_app_not_out))
         if (release.apkUrl == null) throw NotOutYet(context.getString(R.string.move_app_no_apk))
         val apk = downloadApk(context, release, ApkVerifier.NewRuina) { _app.value = TransferStep.Working(it) }.getOrThrow()
