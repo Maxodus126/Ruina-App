@@ -49,7 +49,6 @@ import com.ruina.ruinamusic.link.tv.TvControl
 import com.ruina.ruinamusic.link.tv.TvProfile
 import com.ruina.ruinamusic.link.tv.TvProfiles
 import com.ruina.ruinamusic.ui.component.LocalZoomOutOverlayState
-import com.ruina.ruinamusic.ui.screens.donate.showDonateSheet
 import com.ruina.ruinamusic.ui.screens.update.rememberUpdateState
 import com.ruina.ruinamusic.ui.screens.update.showUpdateSheet
 
@@ -87,9 +86,6 @@ internal fun TvMochyScreen(profile: TvProfile) {
         ) { TvControl.setAllowed(!phoneControl) },
         TvMochyTile("updates", stringResource(R.string.tv_mochy_updates), stringResource(R.string.tv_mochy_version, BuildConfig.VERSION_NAME), R.drawable.sync) {
             popup.showUpdateSheet(updateState)
-        },
-        TvMochyTile("support", stringResource(R.string.tv_mochy_support), stringResource(R.string.tv_mochy_support_detail), R.drawable.favorite) {
-            popup.showDonateSheet()
         },
     )
 

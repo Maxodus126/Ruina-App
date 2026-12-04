@@ -99,7 +99,6 @@ import com.ruina.ruinamusic.ui.component.PopupSheetState
 import com.ruina.ruinamusic.ui.component.pressBounce
 import com.ruina.ruinamusic.ui.player.menu.MenuRowSurface
 import com.ruina.ruinamusic.ui.player.menu.MenuSurface
-import com.ruina.ruinamusic.ui.screens.donate.showSupportSheet
 import kotlinx.coroutines.launch
 import com.ruina.ruinamusic.ui.component.RemoteFocus
 import com.ruina.ruinamusic.ui.component.sheetHandleRoom
@@ -327,11 +326,6 @@ private fun ColumnScope.UpdateSheetContent(
                     icon = R.drawable.info,
                     label = stringResource(R.string.about_app),
                     onClick = { popup.showAboutSheet(onOpenDevSpace = onOpenDevSpace) },
-                )
-                ActionRow(
-                    icon = R.drawable.favorite,
-                    label = stringResource(R.string.update_help_us),
-                    onClick = { popup.showSupportSheet() },
                 )
             }
             Spacer(Modifier.height(6.dp))

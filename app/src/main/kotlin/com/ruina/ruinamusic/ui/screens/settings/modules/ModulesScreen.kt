@@ -60,7 +60,7 @@ const val ModuleRoutePattern = "module/{id}"
 fun moduleRoute(id: String) = "module/${android.net.Uri.encode(id)}"
 
 /** how to make a module, the guide on mochy's wiki */
-const val ModuleDocsUrl = "https://realidkroo.github.io/Mochy-Music/wiki/#modules-types"
+const val ModuleDocsUrl = "https://maxodus126.github.io/Ruina-App/wiki/#modules-types"
 
 private val CardShape = RoundedCornerShape(26.dp)
 
