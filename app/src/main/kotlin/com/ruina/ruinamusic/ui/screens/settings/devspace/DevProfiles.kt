@@ -70,7 +70,7 @@ internal data class DevPerson(
 internal val DevPeople: List<DevPerson> = listOf(
     DevPerson(
         name = "Ruina",
-        bio = "Ruina Music — started life as a fork of Mochy Music by realidkroo",
+        bio = "Built on Mochy Music by realidkroo (GPL-3.0)",
         avatar = R.drawable.frame_51_3,
     ),
 )

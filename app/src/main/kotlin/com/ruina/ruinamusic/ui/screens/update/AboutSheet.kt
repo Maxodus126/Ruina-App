@@ -217,7 +217,7 @@ private val Licenses =
     listOf(
         LicenseEntry(
             tag = "GPL-3.0 · Offline",
-            title = "Mochy Music · GNU General Public License v3.0",
+            title = "Ruina Music · GNU General Public License v3.0",
             subtitle = "Free and open source software, full license bundled offline",
             url = "$GithubRepoUrl/blob/main/LICENSE",
             assetPath = Gpl3Asset,

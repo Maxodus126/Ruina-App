@@ -1,5 +1,5 @@
 // App.kt
-// Ruina Music — a fork of Mochy Music (https://github.com/realidkroo/mochy-music), GPL-3.0.
+// Ruina Music — a fork of the Mochy Music project (https://github.com/realidkroo/mochy-music), GPL-3.0.
 
 package com.ruina.ruinamusic
 
