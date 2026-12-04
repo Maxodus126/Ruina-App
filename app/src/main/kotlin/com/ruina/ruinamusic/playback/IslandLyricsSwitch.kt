@@ -16,7 +16,7 @@ import com.ruina.ruinamusic.utils.rememberAllowedSwitch
 // live updates came with android 16, older phones never see the switch
 val IslandLyricsSupported: Boolean = Build.VERSION.SDK_INT >= 36
 
-// the island lyrics switch; it only reads as on once mochy may post live updates, which people can turn off per app
+// the island lyrics switch; it only reads as on once ruina may post live updates, which people can turn off per app
 @Composable
 fun rememberIslandLyricsSwitch(): Pair<Boolean, (Boolean) -> Unit> =
     rememberAllowedSwitch(IslandLyricsKey, isAllowed = ::liveUpdatesAllowed, ask = ::askForLiveUpdates)

@@ -1,4 +1,4 @@
-// a module page standing in for one of mochy's own: which one takes the page being opened, if any, and that page with a way back to mochy's (docs/wiki, taking over pages)
+// a module page standing in for one of ruina's own: which one takes the page being opened, if any, and that page with a way back to ruina's (docs/wiki, taking over pages)
 
 package com.ruina.ruinamusic.ui.screens.settings.modules
 
@@ -60,7 +60,7 @@ internal fun ModuleTakeover(route: String, entry: NavBackStackEntry, original: @
     val name = remember(route) { takeoverName(route) }
     val navController = LocalModuleNavController.current
     val takeover = if (name !in AllowedTakeovers) null else pickTakeover(ActiveSkin.takeovers, name)
-    // mochy's own page, once someone asked for it from the module's; kept while the page stays on the stack
+    // ruina's own page, once someone asked for it from the module's; kept while the page stays on the stack
     var showOriginal by rememberSaveable { mutableStateOf(false) }
     if (takeover == null || showOriginal || navController == null) {
         original()
@@ -80,7 +80,7 @@ private fun pickTakeover(all: Map<String, List<Takeover>>, name: String): Takeov
 private fun familyOf(name: String): String? = when (name) {
     "local_playlist", "online_playlist", "auto_playlist", "top_playlist", "cache_playlist" -> "playlist"
     "search_input" -> "search"
-    "mochy_settings" -> "settings_hub"
+    "ruina_settings" -> "settings_hub"
     else -> null
 }
 
@@ -103,7 +103,7 @@ private fun TakeoverPage(
         return
     }
     val subject = rememberPageSubject(name, entry)
-    if (name == "mochy_settings") {
+    if (name == "ruina_settings") {
         // settings takeover always pins a native escape bar above the module page so Modules and native Settings can never be hidden
         Column(Modifier.fillMaxSize().background(Color.Black)) {
             ModuleSafetyBanner(
@@ -171,5 +171,5 @@ internal val AllowedTakeovers = setOf(
     "library/cached/added", "library/cached/albums", "library/cached/artists", "library/cached/playlists",
     "library/imported", "library/imported/playlists", "library/imported/albums",
     "album", "artist", "playlist", "local_playlist", "online_playlist", "auto_playlist", "top_playlist", "cache_playlist",
-    "mochy_settings",
+    "ruina_settings",
 )

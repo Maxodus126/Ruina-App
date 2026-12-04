@@ -19,7 +19,7 @@ import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.flow.first
 import java.util.concurrent.TimeUnit
 
-/** the automatic backup; workmanager runs it on the chosen schedule once there's a network, even with mochy closed */
+/** the automatic backup; workmanager runs it on the chosen schedule once there's a network, even with ruina closed */
 class CloudBackupWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val prefs = applicationContext.dataStore.data.first()

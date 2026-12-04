@@ -52,7 +52,7 @@ import java.io.File
 
 /** the layout of a transfer zip, written by the export and read back by the import, so both sides agree on every name */
 internal object TransferArchive {
-    const val Format = "mochy-transfer"
+    const val Format = "ruina-transfer"
     const val FormatVersion = 1
 
     // the manifest is always the first entry, so the import can check the zip before unpacking gigabytes
@@ -74,7 +74,7 @@ internal object TransferArchive {
         "listening_signals" to "listening_signals",
         "not_recommended" to com.ruina.ruinamusic.utils.NotRecommended.PREFS_NAME,
         "source_modules" to "source_modules",
-        "display" to "mochy_settings",
+        "display" to "ruina_settings",
         "mixer" to "mixer",
         "song_eq" to "song_eq",
         "song_tuning" to "song_tuning",
@@ -104,7 +104,7 @@ internal object TransferArchive {
         "code_modules",
     )
 
-    // top-level folders in the files folder that hold songs: downloads and songs shared into mochy; a backup leaves them out to stay small
+    // top-level folders in the files folder that hold songs: downloads and songs shared into ruina; a backup leaves them out to stay small
     val SongFolders = setOf(StoredKind.Downloads.folder, "shared_audio")
 
     /** true for a top-level name in the files folder that goes into the zip */

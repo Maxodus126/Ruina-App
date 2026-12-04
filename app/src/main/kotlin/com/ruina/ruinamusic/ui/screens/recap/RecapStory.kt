@@ -380,7 +380,7 @@ private fun RecapStory(
         val exportState = remember { RecapExportState() }
         val captureLayer = rememberGraphicsLayer()
         val receiptScroll = rememberScrollState()
-        // the giant words' clock, the same one the mochy page runs, so its column carries on unbroken
+        // the giant words' clock, the same one the ruina page runs, so its column carries on unbroken
         val giantClock = rememberRecapTime()
         val shareSheet = remember { PopupSheetState() }
         val backdrop = remember(timeline, geo) {

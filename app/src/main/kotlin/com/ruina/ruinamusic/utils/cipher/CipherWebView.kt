@@ -325,7 +325,7 @@ function discoverAndInit() {
     companion object {
         private const val TAG = "mochy_CipherWebView"
         private const val JS_INTERFACE = "CipherBridge"
-        private const val VIRTUAL_ORIGIN = "https://appassets.mochy.local"
+        private const val VIRTUAL_ORIGIN = "https://appassets.ruina.local"
 
         suspend fun create(
             context: Context,

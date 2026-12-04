@@ -76,7 +76,7 @@ import kotlin.math.roundToInt
 
 /**
  * Stacked Effects Picker Sheet (matching Screen 1 of the Mix It concept).
- * Pushes cleanly over the Transition Editor via Mochy's [PopupSheetState].
+ * Pushes cleanly over the Transition Editor via Ruina's [PopupSheetState].
  */
 internal fun PopupSheetState.showMixItEffectsPicker(
     isOutgoing: Boolean,

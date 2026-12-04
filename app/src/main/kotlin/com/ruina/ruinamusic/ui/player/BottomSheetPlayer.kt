@@ -286,7 +286,7 @@ private fun PlayerSheet(
     val onTv = com.ruina.ruinamusic.ui.utils.isTvLayout()
     val moduleStyles = if (onTv) emptyList() else com.ruina.ruinamusic.modules.skin.ActiveSkin.styles
     val hasModuleStyle = moduleStyles.isNotEmpty()
-    // mochy's own styles keep their places and the module ones follow, one card each
+    // ruina's own styles keep their places and the module ones follow, one card each
     val ownStyles = remember { PlayerStyle.entries.filter { it != PlayerStyle.MODULE } }
     val firstModuleStyle = ownStyles.size
     // the selector's columns, as indexes into playerStyles: the flagship with its older layouts under it
@@ -1160,7 +1160,7 @@ private fun PlayerSheet(
                         styleQueueOpen = false
                     }
                 }
-                // a module player can bring its own lyrics and queue pages; every other style gets mochy's
+                // a module player can bring its own lyrics and queue pages; every other style gets ruina's
                 com.ruina.ruinamusic.ui.player.styles.StyleOrModuleLyricsPage(
                     open = styleLyricsOpen && styleOpen,
                     onClose = { styleLyricsOpen = false },

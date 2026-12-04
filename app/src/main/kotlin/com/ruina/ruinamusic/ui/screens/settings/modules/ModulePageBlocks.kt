@@ -1,4 +1,4 @@
-// the page blocks that show something live: the cover and songs of what the page took over, buttons that play them or go back to mochy's page, and the module's player with its sub-styles for an editor page
+// the page blocks that show something live: the cover and songs of what the page took over, buttons that play them or go back to ruina's page, and the module's player with its sub-styles for an editor page
 
 package com.ruina.ruinamusic.ui.screens.settings.modules
 
@@ -148,7 +148,7 @@ private fun SongRow(index: Int, song: MediaMetadata, block: PageBlock.Songs, act
     }
 }
 
-/** play, shuffle, mochy's own page, or the module's player; a button with nothing to do here isn't shown */
+/** play, shuffle, ruina's own page, or the module's player; a button with nothing to do here isn't shown */
 @Composable
 private fun PageControlButton(block: PageBlock.Control, page: PageContext) {
     val connection = LocalPlayerConnection.current

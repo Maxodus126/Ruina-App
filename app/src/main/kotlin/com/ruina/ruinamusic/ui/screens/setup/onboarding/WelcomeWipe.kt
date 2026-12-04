@@ -1,4 +1,4 @@
-// the curtain between the welcome and the terms: a light panel with mochy's name in outline riding its right edge, sweeping in from the left and on off the right in one unbroken move
+// the curtain between the welcome and the terms: a light panel with ruina's name in outline riding its right edge, sweeping in from the left and on off the right in one unbroken move
 
 package com.ruina.ruinamusic.ui.screens.setup.onboarding
 

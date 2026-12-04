@@ -68,12 +68,12 @@ import com.ruina.ruinamusic.ui.screens.setup.onboarding.ProfileIdCard
 import com.ruina.ruinamusic.ui.screens.setup.onboarding.idCardName
 import kotlin.math.roundToInt
 
-/** the id card as the Mochy page draws it, for the morph copy that flies into the profile sheet */
+/** the id card as the Ruina page draws it, for the morph copy that flies into the profile sheet */
 @Immutable
 data class CardLook(val username: String, val photo: Any?, val cardNumber: String, val joinedText: String)
 
 /**
- * Opens the profile sheet inside [PopupSheetState] out of the Mochy page's ID card.
+ * Opens the profile sheet inside [PopupSheetState] out of the Ruina page's ID card.
  * Holding the card morphs it straight into the active profile's row inside the rising sheet, and
  * dismissing the sheet morphs it right back. Pushing Edit / Create / Delete onto the same
  * [PopupSheetState] makes the profile sheet recede cleanly behind them.
@@ -174,7 +174,7 @@ private val RowStripColor = Color(0xFF4F4F4F)
 private val CardCorner = 22.dp
 
 /**
- * Overlay drawn above [PopupSheetHost] while the profile sheet opens or closes: morphs the Mochy
+ * Overlay drawn above [PopupSheetHost] while the profile sheet opens or closes: morphs the Ruina
  * page's ID card (frame, circular photo, username, right strip, and 3D lean) straight into the
  * active profile's row inside the sheet, and plays the reverse when the sheet dismisses.
  */
@@ -255,7 +255,7 @@ private fun FlyingCard(controller: ProfileSheetController, origin: OriginHolder)
                 val p = progress()
                 val visible = !controller.landed && !controller.isCovered && (currentTarget() != null || p <= 0.001f)
                 alpha = if (visible) 1f else 0f
-                // straighten the card's 3D lean smoothly as it lifts off the Mochy page
+                // straighten the card's 3D lean smoothly as it lifts off the Ruina page
                 val lean = (1f - p * 1.4f).coerceIn(0f, 1f)
                 rotationX = controller.startTiltX * lean
                 rotationY = controller.startTiltY * lean

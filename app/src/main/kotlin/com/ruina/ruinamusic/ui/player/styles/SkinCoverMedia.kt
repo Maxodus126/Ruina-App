@@ -121,7 +121,7 @@ internal fun SkinCoverMedia(
                 fit = { if (fit) 1f else 0f },
                 modifier = inner,
             )
-            // a loop plays while it can be seen, like mochy's own animated covers, song paused or not
+            // a loop plays while it can be seen, like ruina's own animated covers, song paused or not
             is MediaPick.Clip -> CanvasArtworkPlayer(
                 primaryUrl = pick.url,
                 fallbackUrl = null,

@@ -106,7 +106,7 @@ class CloudBackupViewModel @Inject constructor(
         }
     }
 
-    /** downloads and unpacks backup, then restarts mochy so the next start swaps it in */
+    /** downloads and unpacks backup, then restarts ruina so the next start swaps it in */
     fun restore(backup: CloudBackupFile) {
         viewModelScope.launch {
             if (!manager.restore(backup)) return@launch

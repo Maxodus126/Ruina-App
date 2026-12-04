@@ -52,7 +52,7 @@ internal class LinkPairingDoor(
         advert = LinkAdvert(
             context,
             LinkWire.PairServiceType,
-            "Mochy $name",
+            "Ruina $name",
             port,
             mapOf(
                 LinkWire.AttrId to LinkIdentity.id(context),

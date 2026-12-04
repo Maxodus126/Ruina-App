@@ -321,7 +321,7 @@ function transformN(nValue) {
         }
 
         companion object {
-            private const val VIRTUAL_HOST = "appassets.mochy.local"
+            private const val VIRTUAL_HOST = "appassets.ruina.local"
             private val ALLOWED_SOLVER_ASSETS = setOf("meriyah.js", "astring.js", "yt.solver.core.js")
 
             suspend fun create(context: Context, playerJs: String): SolverWebView {

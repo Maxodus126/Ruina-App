@@ -696,7 +696,7 @@ constructor(
             .sortedBy { downloads[it.id]?.updateTimeMs ?: 0L }
     }
 
-    // "hey google, play … on mochy" from the car or the phone: the service starts the queue itself, so the answer is cancelled and media3 leaves the player be
+    // "hey google, play … on ruina" from the car or the phone: the service starts the queue itself, so the answer is cancelled and media3 leaves the player be
     private fun playVoice(
         session: MediaSession,
         controller: MediaSession.ControllerInfo,
@@ -1037,7 +1037,7 @@ constructor(
                     .setTitle(song.title)
                     .setSubtitle(artists.joinToString { it.name })
                     .setArtist(artists.joinToString { it.name })
-                    // a local cover goes out through the cover provider: the car can't open a file inside mochy's own folder
+                    // a local cover goes out through the cover provider: the car can't open a file inside ruina's own folder
                     .setArtworkUri(LocalArtwork.shareableUri(song.thumbnailUrl))
                     .setIsPlayable(isPlayable)
                     .setIsBrowsable(isBrowsable)

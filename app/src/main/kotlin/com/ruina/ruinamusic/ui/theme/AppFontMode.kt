@@ -15,7 +15,7 @@ internal const val BuiltinBbhBartleId = "builtin:bbh_bartle"
 
 internal enum class FontRole { HEADING, SUBHEADING, GLOBAL }
 
-// auto leaves every text style untouched so default mode renders identically to stock mochy
+// auto leaves every text style untouched so default mode renders identically to stock ruina
 internal enum class RoleWeight {
     AUTO, LIGHT, NORMAL, BOLD;
 

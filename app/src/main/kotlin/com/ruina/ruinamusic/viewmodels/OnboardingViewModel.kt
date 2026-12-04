@@ -116,7 +116,7 @@ class OnboardingViewModel @Inject constructor(
         }
     }
 
-    /** A Mochy (or any playlist) CSV; null on success, otherwise what went wrong. */
+    /** A Ruina (or any playlist) CSV; null on success, otherwise what went wrong. */
     suspend fun importBackup(uri: Uri): String? = withContext(Dispatchers.IO) {
         try {
             val text = context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
@@ -176,7 +176,7 @@ class OnboardingViewModel @Inject constructor(
 
     // ---- carrying on after a restore ----
 
-    // a restore restarts mochy, and this file says setup should carry on where it left off instead of starting over; it lives where backups never reach
+    // a restore restarts ruina, and this file says setup should carry on where it left off instead of starting over; it lives where backups never reach
     private val resumeMarker get() = File(context.noBackupFilesDir, ResumeMarkerName)
 
     /** true when the last run restored a backup and restarted */
@@ -229,7 +229,7 @@ class OnboardingViewModel @Inject constructor(
     companion object {
         private const val ResumeMarkerName = "onboarding_after_restore"
 
-        /** true when a restore from setup just restarted mochy, so the app opens setup again to finish it */
+        /** true when a restore from setup just restarted ruina, so the app opens setup again to finish it */
         fun isResumingAfterRestore(context: Context): Boolean = File(context.noBackupFilesDir, ResumeMarkerName).exists()
     }
 }

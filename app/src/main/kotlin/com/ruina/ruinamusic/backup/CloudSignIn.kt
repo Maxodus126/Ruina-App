@@ -45,7 +45,7 @@ class CloudSignIn @Inject constructor(
 
     fun isConfigured(kind: CloudKind): Boolean = OAuthApp.of(kind)?.isConfigured == true
 
-    /** the page to send the user to; the check value and verifier go to disk first, since android may close mochy while the browser is in front */
+    /** the page to send the user to; the check value and verifier go to disk first, since android may close ruina while the browser is in front */
     suspend fun loginUri(kind: CloudKind): Uri {
         val app = requireNotNull(OAuthApp.of(kind)) { "$kind doesn't sign in through the browser" }
         val state = Pkce.randomCode(24)

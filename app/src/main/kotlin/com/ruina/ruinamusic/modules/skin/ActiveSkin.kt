@@ -1,4 +1,4 @@
-// the looks that are on right now: every player they bring as a style to pick, the app's font, the glass, the nav bar and the mini player from the highest one that brings them, and the pages that take mochy's over
+// the looks that are on right now: every player they bring as a style to pick, the app's font, the glass, the nav bar and the mini player from the highest one that brings them, and the pages that take ruina's over
 
 package com.ruina.ruinamusic.modules.skin
 
@@ -77,7 +77,7 @@ data class ActiveBar(val skin: ModuleSkin, val bar: SkinBar, val values: Map<Str
 @Immutable
 data class ActiveMini(val skin: ModuleSkin, val layout: SkinPlayer, val values: Map<String, String>)
 
-/** a module page taking one of mochy's pages over, with its module's settings for the page's conditions */
+/** a module page taking one of ruina's pages over, with its module's settings for the page's conditions */
 @Immutable
 data class Takeover(val skin: ModuleSkin, val page: SkinPage, val values: Map<String, String>)
 
@@ -149,31 +149,31 @@ object ActiveSkin {
     var glass: ActiveGlass? by mutableStateOf(null)
         private set
 
-    /** the highest look's own nav bar, null to keep mochy's */
+    /** the highest look's own nav bar, null to keep ruina's */
     var bar: ActiveBar? by mutableStateOf(null)
         private set
 
-    /** the highest look's own mini player, null to keep mochy's */
+    /** the highest look's own mini player, null to keep ruina's */
     var mini: ActiveMini? by mutableStateOf(null)
         private set
 
-    /** module pages by the name of the mochy page each one takes over */
+    /** module pages by the name of the ruina page each one takes over */
     var takeovers: Map<String, List<Takeover>> by mutableStateOf(emptyMap())
         private set
 
-    /** the highest look's floating lyrics bubble style, null to keep mochy's */
+    /** the highest look's floating lyrics bubble style, null to keep ruina's */
     var floating: ActiveFloating? by mutableStateOf(null)
         private set
 
-    /** the highest look's bottom sheet style, null to keep mochy's */
+    /** the highest look's bottom sheet style, null to keep ruina's */
     var sheet: ActiveSheet? by mutableStateOf(null)
         private set
 
-    /** the highest look's app-wide background, null to keep mochy's */
+    /** the highest look's app-wide background, null to keep ruina's */
     var appBackground: ActiveAppBackground? by mutableStateOf(null)
         private set
 
-    /** the highest look's default chevron/bubble menu style, null to keep mochy's */
+    /** the highest look's default chevron/bubble menu style, null to keep ruina's */
     var menuStyle: ActiveMenuStyle? by mutableStateOf(null)
         private set
 
@@ -370,7 +370,7 @@ object ActiveSkin {
 
     // the shader's text, compiled once per file; android 13+ uses native RuntimeShader and 10-12 transpiles to gles 3.0
     private fun compile(skin: ModuleSkin, look: SkinGlass): Compiled {
-        // backdrop capture needs RenderNode (android 10+); older phones use look.fallback or mochy's frost
+        // backdrop capture needs RenderNode (android 10+); older phones use look.fallback or ruina's frost
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return Compiled(null, null, isNative = false)
         val native = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
         val file = skin.fontFile(look.shader)?.takeIf { it.isFile } ?: return Compiled(null, "its shader file ${look.shader} isn't in the module", isNative = native)
@@ -388,7 +388,7 @@ object ActiveSkin {
                 val made = createAgslShader(source)
                 shaderKey = key
                 shader = made
-                // a glass that takes the lit tab's place draws it itself, and mochy leaves its own highlight out
+                // a glass that takes the lit tab's place draws it itself, and ruina leaves its own highlight out
                 shaderDrawsPill = DeclaredUniform.findAll(source).any { it.groupValues[1] == "pill" }
                 Compiled(made, null, shaderDrawsPill, isNative = true)
             } else {

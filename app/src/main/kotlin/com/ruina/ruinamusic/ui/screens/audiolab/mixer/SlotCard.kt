@@ -67,7 +67,7 @@ import com.ruina.ruinamusic.ui.theme.InterFontFamily
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
-/** an engine-written label in the phone's language when mochy has it, a module's or script's own text as it came otherwise */
+/** an engine-written label in the phone's language when ruina has it, a module's or script's own text as it came otherwise */
 @Composable
 fun fxText(english: String): String = MixerLabels.of(english)?.let { stringResource(it) } ?: english
 

@@ -75,6 +75,6 @@ internal object ModuleSanitizer {
     private const val MaxHeaderValue = 4096
 
     private val ForbiddenHeaders = setOf(
-        "host", "proxy-authorization", "x-mochy-sign", "x-mochy-time", "transfer-encoding", "content-length",
+        "host", "proxy-authorization", "x-ruina-sign", "x-ruina-time", "transfer-encoding", "content-length",
     )
 }

@@ -1,4 +1,4 @@
-// a look's own mini player: its blocks in a row beside mochy's cover, over its own ground in the pill, fading out as the player opens (docs/wiki, your own mini player)
+// a look's own mini player: its blocks in a row beside ruina's cover, over its own ground in the pill, fading out as the player opens (docs/wiki, your own mini player)
 
 package com.ruina.ruinamusic.ui.player.styles
 
@@ -26,12 +26,12 @@ import com.ruina.ruinamusic.modules.skin.ModuleStyle
 import com.ruina.ruinamusic.modules.skin.SkinBackground
 import com.ruina.ruinamusic.ui.player.SongCarousel
 
-/** the mini player's room: the pill's insets from the screen's sides, its height, and where the content starts after mochy's cover */
+/** the mini player's room: the pill's insets from the screen's sides, its height, and where the content starts after ruina's cover */
 class MiniPillSpace(val start: Dp, val end: Dp, val height: Dp, val contentStart: Dp)
 
 @Composable
 fun ModuleMiniPlayer(mini: ActiveMini, carousel: SongCarousel?, progress: () -> Float, space: MiniPillSpace) {
-    // gone by halfway open, the way mochy's own title goes, so the rest of the open never draws it
+    // gone by halfway open, the way ruina's own title goes, so the rest of the open never draws it
     val shown by remember(progress) { derivedStateOf { progress() < 0.5f } }
     if (!shown) return
     val showing = remember(progress) { { progress() < 0.5f } }
@@ -52,7 +52,7 @@ private fun MiniBody(mini: ActiveMini, carousel: SongCarousel?, progress: () -> 
             .height(space.height)
             .graphicsLayer { alpha = (1f - progress() / 0.5f).coerceIn(0f, 1f) },
     ) {
-        // the module's own ground over mochy's glass; a mini player that names none keeps the glass as it is
+        // the module's own ground over ruina's glass; a mini player that names none keeps the glass as it is
         if (layout.background != SkinBackground.Tones) {
             Box(Modifier.padding(start = space.start, end = space.end).fillMaxSize().clip(RoundedCornerShape(50))) {
                 SkinBackdrop(context)

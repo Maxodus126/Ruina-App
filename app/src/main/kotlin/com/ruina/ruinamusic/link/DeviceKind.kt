@@ -13,7 +13,7 @@ enum class DeviceKind(val wire: String) {
     Tablet("tablet"),
     Tv("tv"),
     Car("car"),
-    // mochy on a mac, windows or linux; it pairs and steers like a phone but never runs this app, so of() never says it
+    // ruina on a mac, windows or linux; it pairs and steers like a phone but never runs this app, so of() never says it
     Desktop("desktop"),
     ;
 

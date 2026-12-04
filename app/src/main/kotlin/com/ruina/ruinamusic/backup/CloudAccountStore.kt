@@ -21,7 +21,7 @@ import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** the cloud backups go to, with whatever it needs to let mochy in */
+/** the cloud backups go to, with whatever it needs to let ruina in */
 data class CloudAccount(
     val kind: CloudKind,
     // shown on the backup page: the account's email or name, or the webdav server's address
@@ -70,7 +70,7 @@ data class CloudAccount(
     }
 }
 
-/** keeps the account in no_backup, so it never rides along in android's backup, mochy's export or a cloud backup itself */
+/** keeps the account in no_backup, so it never rides along in android's backup, ruina's export or a cloud backup itself */
 @Singleton
 class CloudAccountStore @Inject constructor(
     @ApplicationContext private val context: Context,

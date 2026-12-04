@@ -27,11 +27,11 @@ class ModuleSkin(
     val actions: List<SkinAction> = emptyList(),
     val glass: SkinGlass? = null,
     val bar: SkinBar? = null,
-    /** the look's own mini player: its blocks in a row beside mochy's cover, over the pill */
+    /** the look's own mini player: its blocks in a row beside ruina's cover, over the pill */
     val mini: SkinPlayer? = null,
     /** optional live framebuffer bridge when this skin comes from a signed code module */
     val surface: SurfaceBridge? = null,
-    /** optional styling for mochy's floating lyrics bubble overlay */
+    /** optional styling for ruina's floating lyrics bubble overlay */
     val floating: SkinFloating? = null,
     /** optional styling for bottom sheets */
     val sheet: SkinSheetStyle? = null,
@@ -45,12 +45,12 @@ class ModuleSkin(
     /** the first player, the one the look switches to when it's turned on */
     val player: SkinPlayer? get() = players.firstOrNull()
 
-    // a player, a font, a glass, a nav bar, a mini player, floating lyrics, sheet/menu style or app background changes how mochy looks; pages and menu rows alone don't
+    // a player, a font, a glass, a nav bar, a mini player, floating lyrics, sheet/menu style or app background changes how ruina looks; pages and menu rows alone don't
     val restyles: Boolean
         get() = players.isNotEmpty() || font != null || glass != null || bar != null || mini != null ||
             floating != null || sheet != null || appBackground != null || menuStyle != null
 
-    /** the pages that take one of mochy's own pages over */
+    /** the pages that take one of ruina's own pages over */
     val takeovers: List<SkinPage> get() = pages.filter { it.replaces.isNotEmpty() }
 
     /** a picture or font a skin names: a link as it is, a path from the module's zip, or a path next to a link module's manifest */
@@ -123,7 +123,7 @@ data class SkinGlassFallback(
     val sheen: Float = 0.08f,
 )
 
-/** a glass of the module's own for the nav bar and mini player: its agsl file, the blur it reads through, how far past the bar it may read, its own uniforms, and whether mochy still draws its hairline and shadow round the bars */
+/** a glass of the module's own for the nav bar and mini player: its agsl file, the blur it reads through, how far past the bar it may read, its own uniforms, and whether ruina still draws its hairline and shadow round the bars */
 @Immutable
 data class SkinGlass(
     val shader: String,
@@ -177,13 +177,13 @@ data class SkinText(
 @Immutable
 data class SkinFont(val regular: String, val bold: String?, val wholeApp: Boolean = false)
 
-/** where mochy's chevron sits and how it's dressed: [side] start or end, or hidden when the module brings its own menu button */
+/** where ruina's chevron sits and how it's dressed: [side] start or end, or hidden when the module brings its own menu button */
 @Immutable
 data class SkinMenuButton(
     val side: MenuSide,
     val color: SkinColor?,
     val fill: SkinColor?,
-    /** the module's own chevron art in place of mochy's arrow, and another for while the menu is open */
+    /** the module's own chevron art in place of ruina's arrow, and another for while the menu is open */
     val image: String? = null,
     val imageOpen: String? = null,
     /** the button's size in dp, and its corner (null keeps it round) */
@@ -191,7 +191,7 @@ data class SkinMenuButton(
     val corner: Dp? = null,
     /** how much of the button the art fills */
     val imageScale: Float = 0.5f,
-    /** whether the art flips round as the menu opens, the way mochy's arrow does */
+    /** whether the art flips round as the menu opens, the way ruina's arrow does */
     val turns: Boolean = true,
     val stroke: Dp? = null,
     val strokeColor: SkinColor? = null,
@@ -213,7 +213,7 @@ data class SkinPlayer(
     val layers: List<SkinLayer> = emptyList(),
     /** the settings the player's customise sheet offers, from the ••• menu or a customise button */
     val customise: SkinCustomise? = null,
-    /** the module's own items in the player's chevron menu, above mochy's other menu and edit player */
+    /** the module's own items in the player's chevron menu, above ruina's other menu and edit player */
     val menu: List<SkinMenuItem> = emptyList(),
     val menuButton: SkinMenuButton = DefaultMenuButton,
     /** blocks in a row level with the chevron, at the very top, taking no room from the rest */
@@ -234,7 +234,7 @@ data class SkinPlayer(
     val menuStyle: SkinMenuStyle? = null,
     /** false hides the white bar at the top of the player; swiping down still closes it */
     val handle: Boolean = true,
-    /** the module's own lyrics page and queue page, opened in place of mochy's from this player */
+    /** the module's own lyrics page and queue page, opened in place of ruina's from this player */
     val lyricsPage: SkinPlayer? = null,
     val queuePage: SkinPlayer? = null,
 ) {
@@ -272,7 +272,7 @@ data class SkinPlayer(
     /** where each editable part sits: the part's id to the blocks marked with it */
     val partIds: Set<String> by lazy { all.mapNotNull { (it as? SkinBlock.Styled)?.part }.toSet() }
 
-    /** some words name the stream or the phone, or a condition checks lossless, so mochy only gathers stream details for players that use them */
+    /** some words name the stream or the phone, or a condition checks lossless, so ruina only gathers stream details for players that use them */
     val audio: Boolean by lazy { SkinFlag.Lossless in flags || all.any { it is SkinBlock.Label && SkinAudioField.containsMatchIn(it.value) } }
 
     /** lyrics show somewhere or something moves with them, so the player fetches and parses them */
@@ -284,10 +284,10 @@ data class SkinPlayer(
         }
     }
 
-    /** some words name the song's facts ({about}, {genres}…) or a condition checks for them, so mochy looks the song up for this player */
+    /** some words name the song's facts ({about}, {genres}…) or a condition checks for them, so ruina looks the song up for this player */
     val songInfo: Boolean by lazy { SkinFlag.About in flags || all.any { it is SkinBlock.Label && SkinSongInfoField.containsMatchIn(it.value) } }
 
-    /** some words name the time, the queue or what plays next, so mochy follows those for this player */
+    /** some words name the time, the queue or what plays next, so ruina follows those for this player */
     val playerFields: Boolean by lazy { all.any { it is SkinBlock.Label && SkinPlayerField.containsMatchIn(it.value) } }
 
     /** anything in the layout reads what is coming up or before in the queue, so we only collect the queue snapshot when needed */
@@ -329,14 +329,14 @@ val SkinPlayerField = Regex("""\{(elapsed|remaining|length|percent|next(?:[1-9]|
 @Immutable
 data class SkinCustomise(val title: String?, val keys: List<String>)
 
-/** what a player button or a chevron menu item does: one of mochy's own controls, or a link, a page or a search like a menu row */
+/** what a player button or a chevron menu item does: one of ruina's own controls, or a link, a page or a search like a menu row */
 @Immutable
 sealed interface SkinTarget {
     data class Control(val kind: ButtonKind) : SkinTarget
     data class Action(val target: ActionTarget) : SkinTarget
 }
 
-/** an item in the chevron menu: its words, a picture from the module (mochy's icon for a control when it has none), optional visibility condition, accent colour, and what it does */
+/** an item in the chevron menu: its words, a picture from the module (ruina's icon for a control when it has none), optional visibility condition, accent colour, and what it does */
 @Immutable
 data class SkinMenuItem(
     val title: String,
@@ -369,11 +369,11 @@ sealed interface SkinBackground {
 /** what moves over a cover's picture, tried in order until the song has one */
 @Immutable
 sealed interface CoverMedia {
-    /** the song's animated cover, from the sources picked in mochy's settings */
+    /** the song's animated cover, from the sources picked in ruina's settings */
     data object Animated : CoverMedia
     /** the song's youtube video, kept in time with the song */
     data object Video : CoverMedia
-    /** what the person turned on for mochy's own player: the video when video covers are on, then the animated cover */
+    /** what the person turned on for ruina's own player: the video when video covers are on, then the animated cover */
     data object Auto : CoverMedia
     /** a loop of the module's own from its zip or a link, the same for every song: an mp4, webm or hls video, or a gif or webp that moves */
     data class Loop(val path: String) : CoverMedia
@@ -443,7 +443,7 @@ sealed interface SkinPictureSource {
     data class QueueCover(val offset: Int) : SkinPictureSource
 }
 
-/** the player's bottom bar as a block: two cards (the sung line and what's next), two pills, or mochy's own volume bar */
+/** the player's bottom bar as a block: two cards (the sung line and what's next), two pills, or ruina's own volume bar */
 enum class BottomBarKind { Cards, Pills, Volume }
 
 enum class StackAlign { Center, Top, Bottom, Start, End }
@@ -599,7 +599,7 @@ sealed interface SkinBlock {
     data class Stack(val blocks: List<SkinBlock>, val align: StackAlign, val height: Dp?) : SkinBlock
     /** bars, a wave or dots that follow the music as it's heard */
     data class Visualizer(val style: VisualizerStyle, val count: Int, val height: Dp, val color: SkinColor, val fill: Float, val round: Boolean) : SkinBlock
-    /** one control or custom action, with mochy's icon or the module's [image] ([imageOn] while it's on: playing, liked, shuffling) */
+    /** one control or custom action, with ruina's icon or the module's [image] ([imageOn] while it's on: playing, liked, shuffling) */
     data class Button(val target: SkinTarget, val size: Dp, val color: SkinColor?, val fill: SkinColor?, val image: String?, val imageOn: String?) : SkinBlock
     /** a plain shape to decorate with: a box, a circle, a pill or a line, filled or outlined */
     data class Shape(val kind: ShapeKind, val width: Dp?, val height: Dp, val colors: List<SkinColor>, val corner: Dp, val stroke: Dp?) : SkinBlock
@@ -684,9 +684,9 @@ sealed interface SkinBlock {
     ) : SkinBlock
     /** blocks in a box of their own that scrolls, down or sideways; with no [height] it takes the room the column has left */
     data class Scroll(val blocks: List<SkinBlock>, val gap: Dp, val height: Dp?, val row: Boolean) : SkinBlock
-    /** mochy's own lyrics, the ones on its lyrics page with their flowing animation; with no [height] it takes the room left, [header] shows mochy's cover and title over them */
+    /** ruina's own lyrics, the ones on its lyrics page with their flowing animation; with no [height] it takes the room left, [header] shows ruina's cover and title over them */
     data class MochyLyrics(val height: Dp?, val header: Boolean) : SkinBlock
-    /** mochy's own queue with everything it does (drag to reorder, swipe away, its menus); with no [height] it takes the room left */
+    /** ruina's own queue with everything it does (drag to reorder, swipe away, its menus); with no [height] it takes the room left */
     data class MochyQueue(val height: Dp?, val header: Boolean) : SkinBlock
     /** a shape drawn from svg path data, scaled from its [viewWidth] by [viewHeight] box into its own */
     data class Vector(
@@ -749,8 +749,8 @@ sealed interface SkinBlock {
 
 // ---- the module's own sheets ------------------------------------------------------------------
 
-/** how a module sheet is drawn: in mochy's own sheet, or entirely the module's (its background, corners and height) */
-enum class SheetLook { Mochy, Own }
+/** how a module sheet is drawn: in ruina's own sheet, or entirely the module's (its background, corners and height) */
+enum class SheetLook { Ruina, Own }
 
 /** a sheet of the module's own: [layout] is a player layout (background, blocks, scroll), so any block works inside it */
 @Immutable
@@ -779,7 +779,7 @@ data class SkinPage(
     val subtitle: String? = null,
     val icon: String? = null,
     val background: PageBackground? = null,
-    /** mochy's pages this one opens in place of (album, local_playlist, home...), while [condition] holds */
+    /** ruina's pages this one opens in place of (album, local_playlist, home...), while [condition] holds */
     val replaces: List<String> = emptyList(),
     val condition: SkinCondition? = null,
     /** how big its blocks are drawn */
@@ -872,7 +872,7 @@ sealed interface PageBlock {
         val empty: String? = null,
         val glass: Float? = null,
     ) : PageBlock
-    /** a button that does something here: play or shuffle what the page took over, mochy's own page, or the player's editor bits */
+    /** a button that does something here: play or shuffle what the page took over, ruina's own page, or the player's editor bits */
     data class Control(val text: String, val kind: PageControl, val filled: Boolean) : PageBlock
     /** the module's player as it looks right now, small, for an editor page */
     data class Player(val height: Dp, val corner: Dp) : PageBlock
@@ -968,13 +968,13 @@ sealed interface PageBlock {
         val corner: Dp = 24.dp,
         val glass: Float? = null,
     ) : PageBlock
-    /** live search across all of Mochy's settings */
+    /** live search across all of Ruina's settings */
     data class SettingsSearch(
         val placeholder: String? = null,
         val glass: Float? = null,
         val corner: Dp = 22.dp,
     ) : PageBlock
-    /** Mochy's settings categories in a list, grid or row (always keeps Modules reachable) */
+    /** Ruina's settings categories in a list, grid or row (always keeps Modules reachable) */
     data class SettingsCategories(
         val layout: MediaListLayout = MediaListLayout.List,
         val categories: List<String> = emptyList(),
@@ -983,7 +983,7 @@ sealed interface PageBlock {
         val colors: List<SkinColor> = emptyList(),
         val corner: Dp = 22.dp,
     ) : PageBlock
-    /** one safe Mochy setting (or an entire safe settings category) rendered interactively */
+    /** one safe Ruina setting (or an entire safe settings category) rendered interactively */
     data class AppSetting(
         val settingKey: String? = null,
         val category: String? = null,
@@ -1004,7 +1004,7 @@ sealed interface PageBlock {
         val glass: Float? = null,
         val corner: Dp = 22.dp,
     ) : PageBlock
-    /** interactive search bar that submits queries to Mochy's search screen */
+    /** interactive search bar that submits queries to Ruina's search screen */
     data class SearchBar(
         val placeholder: String? = null,
         val glass: Float? = null,
@@ -1060,15 +1060,15 @@ sealed interface ActionTarget {
     data class Link(val template: String) : ActionTarget
     data class Page(val id: String) : ActionTarget
     data class Search(val template: String) : ActionTarget
-    /** opens a native Mochy sheet, or a module page inside a PopupSheet when [kind] == [SheetKind.ModulePage] */
+    /** opens a native Ruina sheet, or a module page inside a PopupSheet when [kind] == [SheetKind.ModulePage] */
     data class Sheet(val kind: SheetKind, val pageId: String? = null) : ActionTarget
-    /** navigates to a strict-allowlisted safe Mochy route */
+    /** navigates to a strict-allowlisted safe Ruina route */
     data class Route(val route: String) : ActionTarget
-    /** invokes one of Mochy's built-in player/app controls */
+    /** invokes one of Ruina's built-in player/app controls */
     data class Control(val kind: ButtonKind) : ActionTarget
     /** toggles or sets one of the module's own settings (when [value] is null, toggles "true"/"false") */
     data class SetField(val key: String, val value: String? = null) : ActionTarget
-    /** toggles or sets an allowlisted safe Mochy app setting (validated against SafeAppSettings) */
+    /** toggles or sets an allowlisted safe Ruina app setting (validated against SafeAppSettings) */
     data class SetAppSetting(val key: String, val value: String? = null) : ActionTarget
     /** opens one of the module's own sheets over the player */
     data class ModuleSheet(val id: String) : ActionTarget

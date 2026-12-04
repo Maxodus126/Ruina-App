@@ -82,7 +82,7 @@ private const val RemindLaterMillis = 7L * 24L * 60L * 60L * 1000L
 // home asks once per launch, closing means not now; a ticked "remind me in 1 week" skips the launches of the next week
 private var askedThisLaunch = false
 
-/** whether the new mochy is out on this phone's channel, asked the same way rememberUpdateState asks about this app */
+/** whether the new ruina is out on this phone's channel, asked the same way rememberUpdateState asks about this app */
 @Composable
 fun rememberNewMochyState(): State<UpdateState> {
     val context = LocalContext.current
@@ -96,7 +96,7 @@ fun rememberNewMochyState(): State<UpdateState> {
     return state
 }
 
-/** the migration sheet over home once the new mochy is out, true once it has asked this launch so this app's own update sheet waits its turn */
+/** the migration sheet over home once the new ruina is out, true once it has asked this launch so this app's own update sheet waits its turn */
 @Composable
 fun HomeNewMochyPrompt(newMochy: UpdateState): Boolean {
     val release = (newMochy as? UpdateState.Available)?.release ?: return false
@@ -138,7 +138,7 @@ private fun MoveToNewMochyContent(
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         if (uri != null) vm.exportTo(uri)
     }
-    // the installer runs outside the app, so look for the new mochy again whenever we're back
+    // the installer runs outside the app, so look for the new ruina again whenever we're back
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.refreshInstalled() }
 
     Column(

@@ -1,4 +1,4 @@
-// the module player's editor over the player, the way the flagship's looks: mochy's top bar, a panel for the open part with its choices side by side and its settings, and the parts with no block of their own along the bottom (docs/wiki, your own editor)
+// the module player's editor over the player, the way the flagship's looks: ruina's top bar, a panel for the open part with its choices side by side and its settings, and the parts with no block of their own along the bottom (docs/wiki, your own editor)
 
 package com.ruina.ruinamusic.ui.player.studio
 

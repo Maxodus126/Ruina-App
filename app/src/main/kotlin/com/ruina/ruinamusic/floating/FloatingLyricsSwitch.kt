@@ -12,7 +12,7 @@ import com.ruina.ruinamusic.R
 import com.ruina.ruinamusic.constants.FloatingLyricsKey
 import com.ruina.ruinamusic.utils.rememberAllowedSwitch
 
-// the floating lyrics switch the player menu, customisation and app behaviour share; it only reads as on once android lets mochy show over other apps
+// the floating lyrics switch the player menu, customisation and app behaviour share; it only reads as on once android lets ruina show over other apps
 @Composable
 fun rememberFloatingLyricsSwitch(): Pair<Boolean, (Boolean) -> Unit> =
     rememberAllowedSwitch(FloatingLyricsKey, isAllowed = Settings::canDrawOverlays, ask = ::askForOverlay)

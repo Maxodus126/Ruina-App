@@ -1,4 +1,4 @@
-// MochyCarAppService.kt
+// RuinaCarAppService.kt
 
 package com.ruina.ruinamusic.car
 
@@ -15,10 +15,10 @@ import com.ruina.ruinamusic.lyrics.LyricsHelper
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
-// mochy's own android auto screens, drawn by the car from google's media templates so they look and size like every other car app
+// ruina's own android auto screens, drawn by the car from google's media templates so they look and size like every other car app
 @UnstableApi
 @AndroidEntryPoint
-class MochyCarAppService : CarAppService() {
+class RuinaCarAppService : CarAppService() {
     @Inject lateinit var database: MusicDatabase
     @Inject lateinit var lyricsHelper: LyricsHelper
     @Inject lateinit var pairing: PhonePairing

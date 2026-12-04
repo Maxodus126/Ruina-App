@@ -17,7 +17,7 @@ import com.ruina.ruinamusic.R
 import java.util.Locale
 
 @OptIn(UnstableApi::class)
-class MochyNotificationProvider(
+class RuinaNotificationProvider(
     private val context: Context,
     notificationIdProvider: DefaultMediaNotificationProvider.NotificationIdProvider,
     channelId: String,
@@ -31,7 +31,7 @@ class MochyNotificationProvider(
         channelNameResourceId
     )
 
-    fun setSmallIcon(iconResId: Int): MochyNotificationProvider {
+    fun setSmallIcon(iconResId: Int): RuinaNotificationProvider {
         defaultProvider.setSmallIcon(iconResId)
         return this
     }
@@ -76,7 +76,7 @@ class MochyNotificationProvider(
 
             builder.setColorized(false)
 
-            builder.setSmallIcon(R.drawable.mochy_notification)
+            builder.setSmallIcon(R.drawable.ruina_notification)
 
             setRequestPromotedOngoingSafely(builder, true)
 

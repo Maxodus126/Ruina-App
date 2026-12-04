@@ -1,4 +1,4 @@
-// the module store's door on the settings page: mochy peeking up from the card and its name
+// the module store's door on the settings page: ruina peeking up from the card and its name
 
 package com.ruina.ruinamusic.ui.screens.settings
 
@@ -45,7 +45,7 @@ internal fun ModuleStoreCard(onClick: () -> Unit, modifier: Modifier = Modifier)
     ) {
         // the drawing ends at her jacket, so sitting on the card's bottom edge cuts her off there like the design
         Image(
-            rememberResourcePainter(R.drawable.modules_bar_mochy), null,
+            rememberResourcePainter(R.drawable.modules_bar_ruina), null,
             contentScale = ContentScale.Fit,
             modifier = Modifier.align(Alignment.Bottom).padding(top = 10.dp).fillMaxHeight(),
         )

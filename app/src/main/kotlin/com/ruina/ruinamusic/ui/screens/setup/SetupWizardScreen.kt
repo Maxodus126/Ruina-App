@@ -228,7 +228,7 @@ fun SetupWizardScreen(
     // a failed import goes back to the choices and says why there
     LaunchedEffect(importStep) {
         when (val now = importStep) {
-            // unpacked, and mochy restarts in a moment: setup carries on after it instead of starting over
+            // unpacked, and ruina restarts in a moment: setup carries on after it instead of starting over
             TransferStep.Done -> vm.markResumeAfterRestore()
             is TransferStep.Failed -> {
                 if (step == Step.Restoring) {

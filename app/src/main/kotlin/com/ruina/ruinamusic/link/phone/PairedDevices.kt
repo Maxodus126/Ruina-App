@@ -39,8 +39,8 @@ data class PairedDevice(
     // a tv's library is replaced by this phone's and kept in step
     val mirrorLibrary: Boolean = true,
 ) {
-    // only a paired tv syncing or streaming from this phone can use the link while mochy is closed;
-    // phones, tablets and computers steering this phone need mochy's activity alive anyway
+    // only a paired tv syncing or streaming from this phone can use the link while ruina is closed;
+    // phones, tablets and computers steering this phone need ruina's activity alive anyway
     val needsBackgroundLink: Boolean
         get() = kind.isTv && (mirrorLibrary || streamLocal)
 }
@@ -60,7 +60,7 @@ data class LiveDevice(
 // paired devices as json in shared preferences (the keys sealed), so the boot receiver can read them without hilt
 internal object PairedDeviceStore {
     // the names are from when only tvs could pair, kept so nobody has to pair again
-    const val Prefs = "mochy_link_tvs"
+    const val Prefs = "ruinalink_tvs"
     private const val ListKey = "tvs"
 
     fun read(prefs: SharedPreferences): List<PairedDevice> {

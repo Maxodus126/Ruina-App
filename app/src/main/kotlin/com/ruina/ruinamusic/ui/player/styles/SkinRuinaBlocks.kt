@@ -1,4 +1,4 @@
-// a module layout's scroll box, and mochy's own lyrics and queue dropped into it whole (docs/wiki, blocks)
+// a module layout's scroll box, and ruina's own lyrics and queue dropped into it whole (docs/wiki, blocks)
 
 package com.ruina.ruinamusic.ui.player.styles
 
@@ -67,7 +67,7 @@ internal fun SkinScroll(block: SkinBlock.Scroll, context: SkinContext, modifier:
     }
 }
 
-// the lyrics on mochy's own lyrics page, flowing the way they do there; the small picker card skips them, they're far too much for it
+// the lyrics on ruina's own lyrics page, flowing the way they do there; the small picker card skips them, they're far too much for it
 @Composable
 internal fun SkinMochyLyrics(block: SkinBlock.MochyLyrics, context: SkinContext, modifier: Modifier) {
     BoxWithConstraints(modifier.fillMaxWidth().fillHeight(block.height).clipToBounds()) {
@@ -82,7 +82,7 @@ internal fun SkinMochyLyrics(block: SkinBlock.MochyLyrics, context: SkinContext,
     }
 }
 
-// mochy's own queue with everything it does: drag to reorder, swipe a song away, its menus and its own buttons
+// ruina's own queue with everything it does: drag to reorder, swipe a song away, its menus and its own buttons
 @Composable
 internal fun SkinMochyQueue(block: SkinBlock.MochyQueue, context: SkinContext, modifier: Modifier) {
     Box(modifier.fillMaxWidth().fillHeight(block.height).clipToBounds()) {

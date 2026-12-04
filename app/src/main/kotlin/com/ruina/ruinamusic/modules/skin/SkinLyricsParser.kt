@@ -22,7 +22,7 @@ internal object SkinLyricsParser {
             gap = (o.float("gap") ?: 14f).coerceIn(0f, 80f).dp,
             anchor = (o.float("anchor") ?: 0.3f).coerceIn(0f, 1f),
             lines = (o.float("lines")?.toInt() ?: 3).coerceIn(1, 4),
-            // without poses of its own the sung line stands out the way mochy's lyrics do
+            // without poses of its own the sung line stands out the way ruina's lyrics do
             current = (o["current"] as? JsonObject)?.let(SkinAnimationParser::pose).orEmpty(),
             past = (o["past"] as? JsonObject)?.let(SkinAnimationParser::pose) ?: DefaultPast,
             next = (o["next"] as? JsonObject)?.let(SkinAnimationParser::pose) ?: DefaultNext,

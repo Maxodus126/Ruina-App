@@ -8,7 +8,7 @@ import android.hardware.usb.UsbManager
 import java.nio.ByteBuffer
 
 /** how the direct driver reaches the dac: its own kernel calls, or libusb for dacs that behave better with it */
-enum class UsbDriver(val native: Int) { MOCHY(0), LIBUSB(1) }
+enum class UsbDriver(val native: Int) { RUINA(0), LIBUSB(1) }
 
 /** the direct driver's output: android opens the dac, the native worker streams to it and android's own driver steps aside while it plays */
 internal class UsbPass private constructor(
@@ -94,7 +94,7 @@ internal class UsbPass private constructor(
             sourceBits: Int,
             allowFixedVolume: Boolean,
             rememberedDb: Double?,
-            driver: UsbDriver = UsbDriver.MOCHY,
+            driver: UsbDriver = UsbDriver.RUINA,
         ): UsbPass {
             if (!PassNative.loaded) throw PassFailure("the native part didn't load")
             val plans = UsbAudioDescriptors.plans(dac, rate, channels, sourceBits).take(16)

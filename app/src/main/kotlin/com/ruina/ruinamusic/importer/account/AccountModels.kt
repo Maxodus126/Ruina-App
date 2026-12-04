@@ -89,7 +89,7 @@ internal fun List<RemotePlaylist>.named(name: String): RemotePlaylist? {
 // a signed-in account's library, read on demand
 interface AccountLibrary {
     val accountName: String?
-    // the account's own picture, to start the mochy profile from
+    // the account's own picture, to start the ruina profile from
     val accountPhotoUrl: String? get() = null
     suspend fun playlists(): List<RemotePlaylist>
     suspend fun tracks(playlist: RemotePlaylist): List<ImportedTrack>
@@ -105,10 +105,10 @@ internal const val DESKTOP_USER_AGENT =
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36"
 
 // pseudo header carrying a captured spotify pathfinder query as json
-const val WEB_PLAYER_QUERY_HEADER = "mochy-web-player-query"
+const val WEB_PLAYER_QUERY_HEADER = "ruina-web-player-query"
 
 // pseudo header carrying spotify's /api/token or page session json so we know if a token is real or anonymous
-const val SPOTIFY_TOKEN_HEADER = "mochy-spotify-token"
+const val SPOTIFY_TOKEN_HEADER = "ruina-spotify-token"
 
 // one query the web player was seen making or that was extracted from its script bundle
 class WebPlayerQuery(

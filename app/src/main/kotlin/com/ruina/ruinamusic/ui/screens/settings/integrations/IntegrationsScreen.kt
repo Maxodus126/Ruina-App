@@ -1,4 +1,4 @@
-// mochy → settings → integrations: a row per service, always all of them, tapping one opens its own page
+// ruina → settings → integrations: a row per service, always all of them, tapping one opens its own page
 
 package com.ruina.ruinamusic.ui.screens.settings.integrations
 

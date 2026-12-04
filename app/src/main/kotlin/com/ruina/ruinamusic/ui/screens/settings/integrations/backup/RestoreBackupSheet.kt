@@ -1,4 +1,4 @@
-// the restore sheet: every backup in the cloud, newest first, pick one and mochy swaps it in and restarts
+// the restore sheet: every backup in the cloud, newest first, pick one and ruina swaps it in and restarts
 
 package com.ruina.ruinamusic.ui.screens.settings.integrations.backup
 
@@ -61,7 +61,7 @@ internal fun RestoreBackupContent(viewModel: CloudBackupViewModel) {
 
         val current = list
         when {
-            // a restore that's running owns the sheet until mochy restarts
+            // a restore that's running owns the sheet until ruina restarts
             progress != null -> Notice(progress)
             current is CloudBackupList.Loading -> Notice(stringResource(R.string.backup_restore_loading))
             current is CloudBackupList.Failed -> {

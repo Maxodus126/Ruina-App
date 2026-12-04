@@ -67,7 +67,7 @@ internal class SceneFrame(
     val geo: StoryGeometry,
     val topSafe: Dp,
     val bottomSafe: Dp,
-    /** the closing page's card, the same size and left edge as the mochy page's card */
+    /** the closing page's card, the same size and left edge as the ruina page's card */
     val cardLeft: Float,
     val cardWidth: Float,
 )

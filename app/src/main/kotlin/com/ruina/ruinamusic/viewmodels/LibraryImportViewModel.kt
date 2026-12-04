@@ -170,7 +170,7 @@ class LibraryImportViewModel @Inject constructor(
         return true
     }
 
-    /** True if Mochy has music folders the user picked. */
+    /** True if Ruina has music folders the user picked. */
     fun hasFolders(): Boolean = LocalFolders.read(context).isNotEmpty()
 
     private fun startFolderImport(files: List<LocalFile>, emptyMessage: String?): Boolean {

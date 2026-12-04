@@ -12,7 +12,7 @@ import androidx.core.net.toUri
 import timber.log.Timber
 import java.io.File
 
-/** a look through music folders: the songs found, the files left out for a format mochy can't play, and how much of the folders could really be read */
+/** a look through music folders: the songs found, the files left out for a format ruina can't play, and how much of the folders could really be read */
 data class FolderScan(
     val files: List<LocalFile>,
     val unplayable: Int = 0,
@@ -29,7 +29,7 @@ data class FolderScan(
     )
 }
 
-/** music folders the user picked themselves (like salt player), picking one keeps access to everything inside it so mochy can read those songs without seeing all the music on the phone, re-scan reads them again */
+/** music folders the user picked themselves (like salt player), picking one keeps access to everything inside it so ruina can read those songs without seeing all the music on the phone, re-scan reads them again */
 object LocalFolders {
     private const val FILE_NAME = "local_music_folders.txt"
     const val MAX_FILES = 5_000

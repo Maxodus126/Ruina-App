@@ -101,9 +101,9 @@ import androidx.compose.ui.text.style.TextDecoration
 
 data class ChangelogSection(val title: String, val items: List<String>)
 
-sealed class MochyUpdateStatus {
-    object Idle : MochyUpdateStatus()
-    object Checking : MochyUpdateStatus()
+sealed class RuinaUpdateStatus {
+    object Idle : RuinaUpdateStatus()
+    object Checking : RuinaUpdateStatus()
     data class Available(
         val version: String,
         val changelog: List<ChangelogSection>,
@@ -112,10 +112,10 @@ sealed class MochyUpdateStatus {
         val description: String?,
         val imageUrl: String?,
         val apkUrl: String?
-    ) : MochyUpdateStatus()
+    ) : RuinaUpdateStatus()
 
-    data class NoUpdate(val version: String) : MochyUpdateStatus()
-    data class Error(val message: String) : MochyUpdateStatus()
+    data class NoUpdate(val version: String) : RuinaUpdateStatus()
+    data class Error(val message: String) : RuinaUpdateStatus()
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -123,7 +123,7 @@ sealed class MochyUpdateStatus {
 fun UpdateScreen(navController: NavHostController) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var status by remember { mutableStateOf<MochyUpdateStatus>(MochyUpdateStatus.NoUpdate(BuildConfig.VERSION_NAME)) }
+    var status by remember { mutableStateOf<RuinaUpdateStatus>(RuinaUpdateStatus.NoUpdate(BuildConfig.VERSION_NAME)) }
     var isDownloading by remember { mutableStateOf(false) }
     var downloadProgress by remember { mutableStateOf(0f) }
     var isDownloadComplete by remember { mutableStateOf(false) }
@@ -183,7 +183,7 @@ fun UpdateScreen(navController: NavHostController) {
     }
 
     fun triggerUpdateCheck() {
-        status = MochyUpdateStatus.Checking
+        status = RuinaUpdateStatus.Checking
         scope.launch {
 
             delay(1000L)
@@ -193,7 +193,7 @@ fun UpdateScreen(navController: NavHostController) {
                     saveLastCheckedTime(context, LocalDateTime.now().format(DateTimeFormatter.ofPattern("d MMMM yyyy, h:mm a")))
                     saveUpdateAvailableState(context, isAvailable)
                     status = if (isAvailable) {
-                        MochyUpdateStatus.Available(
+                        RuinaUpdateStatus.Available(
                             version = tag,
                             changelog = changelog,
                             size = size,
@@ -203,11 +203,11 @@ fun UpdateScreen(navController: NavHostController) {
                             apkUrl = apkUrl
                         )
                     } else {
-                        MochyUpdateStatus.NoUpdate(tag)
+                        RuinaUpdateStatus.NoUpdate(tag)
                     }
                 },
                 onError = {
-                    status = MochyUpdateStatus.Error(context.getString(R.string.cant_check_updates))
+                    status = RuinaUpdateStatus.Error(context.getString(R.string.cant_check_updates))
                 }
             )
         }
@@ -225,7 +225,7 @@ fun UpdateScreen(navController: NavHostController) {
         topBar = {
             LargeTopAppBar(
                 title = {
-                    val titleText = if (status is MochyUpdateStatus.Available) {
+                    val titleText = if (status is RuinaUpdateStatus.Available) {
                         buildAnnotatedString {
                             append(stringResource(R.string.new_update) + " ")
                             withStyle(
@@ -234,7 +234,7 @@ fun UpdateScreen(navController: NavHostController) {
                                     fontWeight = FontWeight.Bold
                                 )
                             ) {
-                                append((status as MochyUpdateStatus.Available).version)
+                                append((status as RuinaUpdateStatus.Available).version)
                             }
                         }
                     } else {
@@ -274,16 +274,16 @@ fun UpdateScreen(navController: NavHostController) {
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     when (val currentStatus = status) {
-                        is MochyUpdateStatus.Idle, is MochyUpdateStatus.Checking, is MochyUpdateStatus.NoUpdate, is MochyUpdateStatus.Error -> {
+                        is RuinaUpdateStatus.Idle, is RuinaUpdateStatus.Checking, is RuinaUpdateStatus.NoUpdate, is RuinaUpdateStatus.Error -> {
                             AnimatedActionButton(
                                 text = stringResource(R.string.check_for_update),
                                 onClick = { triggerUpdateCheck() },
-                                enabled = currentStatus !is MochyUpdateStatus.Checking && !isDownloading,
+                                enabled = currentStatus !is RuinaUpdateStatus.Checking && !isDownloading,
                                 modifier = Modifier.fillMaxWidth()
                             )
                         }
 
-                        is MochyUpdateStatus.Available -> {
+                        is RuinaUpdateStatus.Available -> {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -355,7 +355,7 @@ fun UpdateScreen(navController: NavHostController) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 item {
-                    val contentModifier = if (status is MochyUpdateStatus.Available) {
+                    val contentModifier = if (status is RuinaUpdateStatus.Available) {
                         Modifier.fillMaxWidth()
                     } else {
                         Modifier.fillParentMaxSize()
@@ -366,13 +366,13 @@ fun UpdateScreen(navController: NavHostController) {
                         contentAlignment = Alignment.Center
                     ) {
                         when (val currentStatus = status) {
-                            is MochyUpdateStatus.Checking -> {
+                            is RuinaUpdateStatus.Checking -> {
                                 androidx.compose.material3.ContainedLoadingIndicator(
                                     modifier = Modifier.size(64.dp)
                                 )
                             }
 
-                            is MochyUpdateStatus.NoUpdate -> {
+                            is RuinaUpdateStatus.NoUpdate -> {
                                 Column(
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
@@ -400,7 +400,7 @@ fun UpdateScreen(navController: NavHostController) {
                                 }
                             }
 
-                            is MochyUpdateStatus.Error -> {
+                            is RuinaUpdateStatus.Error -> {
                                 Column(
                                     horizontalAlignment = Alignment.CenterHorizontally
                                 ) {
@@ -421,7 +421,7 @@ fun UpdateScreen(navController: NavHostController) {
                                 }
                             }
 
-                            is MochyUpdateStatus.Available -> {
+                            is RuinaUpdateStatus.Available -> {
                                 Column(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalAlignment = Alignment.Start
@@ -799,7 +799,7 @@ suspend fun checkForUpdate(
                     for (j in 0 until assets.length()) {
                         val asset = assets.getJSONObject(j)
                         val assetName = asset.getString("name")
-                        if (assetName == "mochy.apk") {
+                        if (assetName == "ruina.apk") {
                             val apkSizeInBytes = asset.getLong("size")
                             apkSizeInMB = String.format("%.1f", apkSizeInBytes / (1024.0 * 1024.0))
                             apkDownloadUrl = asset.getString("browser_download_url")

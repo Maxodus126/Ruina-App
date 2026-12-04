@@ -1,4 +1,4 @@
-// a module player's own lyrics page and queue page, opened in place of mochy's and made of player blocks like the player itself (docs/wiki, your own pages)
+// a module player's own lyrics page and queue page, opened in place of ruina's and made of player blocks like the player itself (docs/wiki, your own pages)
 
 package com.ruina.ruinamusic.ui.player.styles
 
@@ -34,7 +34,7 @@ import com.ruina.ruinamusic.ui.utils.stableStatusBarsPadding
 internal fun moduleHidesHandle(playerStyle: PlayerStyle): Boolean =
     playerStyle == PlayerStyle.MODULE && ActiveSkin.style?.player?.handle == false
 
-/** the lyrics page over a style: the module player's own when it brings one, mochy's otherwise */
+/** the lyrics page over a style: the module player's own when it brings one, ruina's otherwise */
 @Composable
 internal fun StyleOrModuleLyricsPage(
     open: Boolean,
@@ -54,7 +54,7 @@ internal fun StyleOrModuleLyricsPage(
     }
 }
 
-/** the queue page over a style: the module player's own when it brings one, mochy's otherwise */
+/** the queue page over a style: the module player's own when it brings one, ruina's otherwise */
 @Composable
 internal fun StyleOrModuleQueuePage(
     open: Boolean,

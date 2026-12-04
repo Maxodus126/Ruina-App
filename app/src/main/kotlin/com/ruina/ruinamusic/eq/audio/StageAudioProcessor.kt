@@ -32,7 +32,7 @@ class StageAudioProcessor(private val service: AudioFxService) : AudioProcessor 
     override fun configure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat {
         if (inputAudioFormat.encoding != C.ENCODING_PCM_16BIT) return notSet()
         return when (inputAudioFormat.channelCount) {
-            // defer loading libmochystage until stage is actually turned on
+            // defer loading libruinastage until stage is actually turned on
             2 -> {
                 pendingFormat = inputAudioFormat
                 inputAudioFormat

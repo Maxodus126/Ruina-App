@@ -1314,7 +1314,7 @@ class SyncUtils @Inject constructor(
     }
 
     /**
-     * Copies YouTube Music watch history into Mochy's local play history.
+     * Copies YouTube Music watch history into Ruina's local play history.
      * YouTube groups plays in date buckets ("Today", "Yesterday", "Last week", etc.), so each play
      * receives a timestamp inside its bucket and duplicates already recorded in that bucket are skipped.
      */
@@ -1343,7 +1343,7 @@ class SyncUtils @Inject constructor(
             section.songs.forEachIndexed { index, song ->
                 val dates = existing[song.id]
                 if (dates != null && dates.any { !it.isBefore(bucket.from) && !it.isAfter(bucket.to) }) return@forEachIndexed
-                // a play mochy sent itself, maybe still going: mochy writes it down with the time really heard
+                // a play ruina sent itself, maybe still going: ruina writes it down with the time really heard
                 val sentOn = com.ruina.ruinamusic.playback.YouTubePlayReporter.sentPlayAt(song.id)
                     ?.let { java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneId.systemDefault()).toLocalDate() }
                 if (sentOn != null && !sentOn.isBefore(bucket.from) && !sentOn.isAfter(bucket.to)) return@forEachIndexed

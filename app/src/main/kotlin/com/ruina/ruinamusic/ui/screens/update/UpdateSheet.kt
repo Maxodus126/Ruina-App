@@ -182,7 +182,7 @@ private fun ColumnScope.UpdateSheetContent(
     // the newest plain release, which decides the badge and whether a nightly may switch back
     var latestRelease by remember { mutableStateOf<GithubRelease?>(null) }
     var previous by remember { mutableStateOf<GithubRelease?>(null) }
-    // the new mochy (10.0.0 on) once it's out on this channel, a separate app this one moves people to
+    // the new ruina (10.0.0 on) once it's out on this channel, a separate app this one moves people to
     var newMochy by remember { mutableStateOf<GithubRelease?>(null) }
 
     suspend fun refresh(force: Boolean) {
@@ -212,7 +212,7 @@ private fun ColumnScope.UpdateSheetContent(
     Box(Modifier.fillMaxWidth()) {
         // centred just inside the sheet's top-right corner so its edge cuts the ring off, no size of its own so it never pushes content around
         VersionRing(
-            text = "MOCHY $installed",
+            text = "RUINA $installed",
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .layout { measurable, constraints ->
@@ -233,7 +233,7 @@ private fun ColumnScope.UpdateSheetContent(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_mochy_mark),
+                    painter = painterResource(R.drawable.ic_ruina_mark),
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(38.dp),
@@ -241,7 +241,7 @@ private fun ColumnScope.UpdateSheetContent(
             }
 
             Spacer(Modifier.height(14.dp))
-            Text("Mochy", fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp)
+            Text("Ruina", fontSize = 17.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     installed,
@@ -568,7 +568,7 @@ private fun ColumnScope.UpdateDetailContent(
         )
         Spacer(modifier = Modifier.width(8.dp))
         Icon(
-            painter = painterResource(R.drawable.ic_mochy_mark),
+            painter = painterResource(R.drawable.ic_ruina_mark),
             contentDescription = null,
             modifier = Modifier.size(22.dp),
         )
@@ -623,7 +623,7 @@ private fun ColumnScope.UpdateDetailContent(
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = release.apkName ?: "mochy.apk",
+                text = release.apkName ?: "ruina.apk",
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -755,7 +755,7 @@ internal fun AppIconImage(modifier: Modifier = Modifier) {
             modifier = modifier.background(MenuSurface),
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_mochy_mark),
+                painter = painterResource(R.drawable.ic_ruina_mark),
                 contentDescription = null,
                 modifier = Modifier.fillMaxSize(0.6f),
             )

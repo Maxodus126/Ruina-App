@@ -18,11 +18,11 @@ import com.ruina.ruinamusic.ui.screens.settings.importsync.showBrowserSignInShee
 import com.ruina.ruinamusic.ui.screens.setup.onboarding.ProviderSquircle
 import com.ruina.ruinamusic.viewmodels.ModulesViewModel
 
-// domains belonging to mochy's own logins that a third-party module can't hijack via shared webview cookies
+// domains belonging to ruina's own logins that a third-party module can't hijack via shared webview cookies
 private val ProtectedSignInHosts = setOf(
     "google.com", "youtube.com", "googleapis.com", "discord.com", "discordapp.com",
     "spotify.com", "dropbox.com", "onedrive.live.com", "live.com", "microsoftonline.com",
-    "last.fm", "libre.fm", "listenbrainz.org", "musicbrainz.org", "mochy-module-feed.ruina.workers.dev",
+    "last.fm", "libre.fm", "listenbrainz.org", "musicbrainz.org", "ruina-module-feed.ruina.workers.dev",
 )
 
 private fun isAllowedSignInUrl(url: String, builtIn: Boolean): Boolean {

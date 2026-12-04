@@ -43,7 +43,7 @@ class MixerStore @Inject constructor(
     val presets: StateFlow<List<MixPreset>> = _presets.asStateFlow()
 
     private val _builtins = MutableStateFlow<List<FxKind>>(emptyList())
-    /** the effects mochy ships, read once from the native library */
+    /** the effects ruina ships, read once from the native library */
     val builtins: StateFlow<List<FxKind>> = _builtins.asStateFlow()
 
     /** read on the playback thread: true while the mixer is on and its library loaded */
@@ -67,7 +67,7 @@ class MixerStore @Inject constructor(
     private var bootJob: Job? = null
 
     init {
-        // defer loading libmochyfx and its worker thread until the mixer is enabled or its screen opens
+        // defer loading libruinafx and its worker thread until the mixer is enabled or its screen opens
         if (_state.value.enabled) ensureLoaded()
         // a module turned on or off changes what its slots run
         scope.launch {

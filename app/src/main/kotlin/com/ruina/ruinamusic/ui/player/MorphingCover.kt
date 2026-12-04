@@ -715,7 +715,7 @@ fun MorphingCover(
             pureBlack = pureBlack,
         )
 
-        // a look's own mini player draws in the pill in place of mochy's words and buttons; the cover stays mochy's, so it still grows into the player
+        // a look's own mini player draws in the pill in place of ruina's words and buttons; the cover stays ruina's, so it still grows into the player
         val moduleMini = com.ruina.ruinamusic.modules.skin.ActiveSkin.mini?.takeIf { !pillFrame.merged }
         if (moduleMini != null) {
             com.ruina.ruinamusic.ui.player.styles.ModuleMiniPlayer(

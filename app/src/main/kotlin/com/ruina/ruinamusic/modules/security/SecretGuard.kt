@@ -15,8 +15,8 @@ internal object SecretGuard {
     private val secretsBySlot = ConcurrentHashMap<String, Set<String>>()
     private val hostsBySlot = ConcurrentHashMap<String, String>()
 
-    // mochy's own store backend is off-limits to modules
-    private val alwaysBlockedHosts = setOf("mochy-module-feed.ruina.workers.dev")
+    // ruina's own store backend is off-limits to modules
+    private val alwaysBlockedHosts = setOf("ruina-module-feed.ruina.workers.dev")
 
     fun register(slot: String, vararg values: String?) {
         val needles = buildSet {
@@ -82,7 +82,7 @@ internal object SecretGuard {
         return out
     }
 
-    // catches shady modules poking storage keys for mochy's creds
+    // catches shady modules poking storage keys for ruina's creds
     fun looksLikeSecretProbe(key: String): Boolean {
         val lower = key.lowercase().trim()
         if (lower.contains("..") || lower.contains('/') || lower.contains('\\')) return true

@@ -90,7 +90,7 @@ class IslandLyrics(
         // the island swaps to the new song's title at once instead of leaving the old line up while these lyrics load
         if (shown != null) post(song, null)
         val lyrics = source.load(song)?.takeIf { it.synced }
-        // with live updates turned off for mochy the post would land as a plain notification in the shade, changing every line
+        // with live updates turned off for ruina the post would land as a plain notification in the shade, changing every line
         if (lyrics == null || !manager.canPostPromotedNotifications()) {
             hide()
             return
@@ -130,7 +130,7 @@ class IslandLyrics(
             else -> context.getString(R.string.island_lyrics_song, song.title, artists)
         }
         val notification = Notification.Builder(context, ChannelId)
-            .setSmallIcon(R.drawable.mochy_notification)
+            .setSmallIcon(R.drawable.ruina_notification)
             .setContentTitle(title)
             .setContentText(text)
             .setShortCriticalText(title)

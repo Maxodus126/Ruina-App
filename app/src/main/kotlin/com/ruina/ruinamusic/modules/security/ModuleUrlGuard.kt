@@ -22,7 +22,7 @@ import java.util.ArrayDeque
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 
-// keeps module http/streams off localhost, lan, file://, and mochy's own secrets
+// keeps module http/streams off localhost, lan, file://, and ruina's own secrets
 internal object ModuleUrlGuard {
 
     private const val Tag = "ModuleGuard"
@@ -39,10 +39,10 @@ internal object ModuleUrlGuard {
     fun lolResponse(): HttpResponse = HttpResponse(
         code = 403,
         body = SecretGuard.LolJson.toByteArray(Charsets.UTF_8),
-        headers = mapOf("content-type" to "application/json", "x-mochy-guard" to SecretGuard.LolText),
+        headers = mapOf("content-type" to "application/json", "x-ruina-guard" to SecretGuard.LolText),
     )
 
-    // blocks file://, content://, localhost, lan ips, embedded creds, and mochy's own hosts
+    // blocks file://, content://, localhost, lan ips, embedded creds, and ruina's own hosts
     fun isSafeRemoteUrl(raw: String?, checkBlockedHosts: Boolean = true): Boolean {
         val text = raw?.trim().orEmpty()
         if (text.isEmpty() || text.length > 4096) return false

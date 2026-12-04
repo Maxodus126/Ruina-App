@@ -19,7 +19,7 @@ import com.ruina.ruinamusic.MainActivity
 import com.ruina.ruinamusic.R
 import com.ruina.ruinamusic.ui.component.TopToaster
 
-// the phone's side of "your tv and phone are in step": a banner while mochy is open, a quiet notification otherwise
+// the phone's side of "your tv and phone are in step": a banner while ruina is open, a quiet notification otherwise
 internal object PhoneLinkNotices {
     private const val ChannelId = "tv_link_events"
     private const val NoticeId = 4_712
@@ -64,7 +64,7 @@ internal object PhoneLinkNotices {
         manager.notify(
             NoticeId,
             NotificationCompat.Builder(context, ChannelId)
-                .setSmallIcon(R.drawable.mochy_notification)
+                .setSmallIcon(R.drawable.ruina_notification)
                 .setContentTitle(title)
                 .setContentText(detail)
                 .setContentIntent(open)

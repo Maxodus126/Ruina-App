@@ -23,7 +23,7 @@ data class CloudBackupFile(
     val device: String get() = BackupNames.deviceOf(name)
 }
 
-/** what every cloud does with backups, always inside mochy's own folder there */
+/** what every cloud does with backups, always inside ruina's own folder there */
 interface BackupCloud {
     suspend fun upload(file: File, name: String, onProgress: (Float) -> Unit)
     suspend fun list(): List<CloudBackupFile>
@@ -36,9 +36,9 @@ enum class CloudProblem { Offline, SignedOut, WrongLogin, BadAddress, NotFound, 
 
 class CloudException(val problem: CloudProblem, cause: Throwable? = null) : Exception(problem.name, cause)
 
-/** how backups are named: mochy-backup-<phone>-<date>-<time>.zip, so each phone keeps and trims only its own */
+/** how backups are named: ruina-backup-<phone>-<date>-<time>.zip, so each phone keeps and trims only its own */
 object BackupNames {
-    private const val Prefix = "mochy-backup-"
+    private const val Prefix = "ruina-backup-"
     private const val Suffix = ".zip"
     private val Stamp = Regex("-\\d{8}-\\d{6}$")
 
@@ -48,7 +48,7 @@ object BackupNames {
 
     fun newName(device: String, stamp: String): String = "$Prefix$device-$stamp$Suffix"
 
-    /** true for any mochy backup, whichever phone made it */
+    /** true for any ruina backup, whichever phone made it */
     fun isBackup(name: String): Boolean = name.startsWith(Prefix) && name.endsWith(Suffix) && Stamp.containsMatchIn(name.removeSuffix(Suffix))
 
     /** true for a backup this phone made, the only ones it ever deletes */

@@ -234,7 +234,7 @@ internal fun ModulePageSheetContent(
     }
 }
 
-/** a module page's background and blocks, under mochy's title bar or on its own; a page that took one of mochy's over gets what it took over as [subject] */
+/** a module page's background and blocks, under ruina's title bar or on its own; a page that took one of ruina's over gets what it took over as [subject] */
 @Composable
 internal fun ModulePage(
     page: SkinPage,
@@ -303,7 +303,7 @@ internal class PageContext(
     val onField: (module: String, field: String, value: String) -> Unit,
     val navController: NavController,
     val subject: PageSubject,
-    /** back to mochy's own page, on a takeover page */
+    /** back to ruina's own page, on a takeover page */
     val onOriginal: (() -> Unit)?,
     val sheetDepth: Int = 0,
     val onDismissSheet: (() -> Unit)? = null,
@@ -606,7 +606,7 @@ internal fun rememberPageActionRunner(page: PageContext): (ActionTarget) -> Unit
                     ButtonKind.Restart -> connection?.seekTo(0L)
                     ButtonKind.OpenPlayer -> if (playing != null) playerSheet?.expandSoft()
                     ButtonKind.Close, ButtonKind.Back -> page.onDismissSheet?.invoke() ?: page.navController.navigateUp()
-                    ButtonKind.Settings -> openRoute("mochy_settings")
+                    ButtonKind.Settings -> openRoute("ruina_settings")
                     ButtonKind.Search -> openRoute("search_input")
                     ButtonKind.Home -> openRoute("home")
                     ButtonKind.Equalizer -> openRoute("equalizer")
@@ -675,7 +675,7 @@ internal fun rememberPageActionRunner(page: PageContext): (ActionTarget) -> Unit
     }
 }
 
-/** hosts any native Mochy sheet requested directly from a custom module page */
+/** hosts any native Ruina sheet requested directly from a custom module page */
 @Composable
 private fun PageNativeSheetHost(kind: SheetKind, page: PageContext, onDismiss: () -> Unit) {
     val connection = LocalPlayerConnection.current

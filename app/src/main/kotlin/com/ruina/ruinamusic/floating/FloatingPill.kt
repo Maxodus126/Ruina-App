@@ -388,7 +388,7 @@ internal fun Modifier.fromCoverSide(end: Boolean, x: Density.() -> Float, y: Den
     }
 }
 
-// the song's cover in a circle (or the floating skin's shape); a tap opens the controls, a hold opens mochy
+// the song's cover in a circle (or the floating skin's shape); a tap opens the controls, a hold opens ruina
 @Composable
 private fun CoverDisc(
     state: PillState,

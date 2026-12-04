@@ -90,7 +90,7 @@ internal object SkinParser {
     private fun glass(o: JsonObject): SkinGlass? {
         val shader = o.string("shader")?.takeIf { name -> ShaderKinds.any { name.endsWith(it, ignoreCase = true) } } ?: return null
         val change = glassChange(o)
-        // a glass that draws its own edge can turn off mochy's hairline and shadow, or the bars get two edges
+        // a glass that draws its own edge can turn off ruina's hairline and shadow, or the bars get two edges
         return SkinGlass(
             shader = shader,
             blurDp = change.blurDp ?: 6f,
@@ -118,7 +118,7 @@ internal object SkinParser {
         else -> null
     }
 
-    /** a blur, a margin and uniforms, as the glass and a setting's option both write them; mochy's own uniforms can't be set this way */
+    /** a blur, a margin and uniforms, as the glass and a setting's option both write them; ruina's own uniforms can't be set this way */
     fun glassChange(o: JsonObject): GlassChange = GlassChange(
         blurDp = o.float("blur")?.coerceIn(0f, 40f),
         marginDp = o.float("margin")?.coerceIn(0f, 64f),
@@ -165,7 +165,7 @@ internal object SkinParser {
         )
     }
 
-    // "album" or ["local_playlist", "online_playlist"]: the names of mochy's pages this one opens in place of
+    // "album" or ["local_playlist", "online_playlist"]: the names of ruina's pages this one opens in place of
     private fun replaces(element: JsonElement?): List<String> {
         val list = (element as? JsonArray)?.toList() ?: listOfNotNull(element)
         return list.mapNotNull { (it as? JsonPrimitive)?.contentOrNull?.trim()?.lowercase()?.takeIf { name -> PageName.matches(name) } }.distinct().take(MaxReplaces)
@@ -479,12 +479,12 @@ internal object SkinParser {
         else -> StackAlign.Center
     }
 
-    // a button that plays, shuffles, opens mochy's own page or sets the module's player, in the page's words or mochy's
+    // a button that plays, shuffles, opens ruina's own page or sets the module's player, in the page's words or ruina's
     private fun control(o: JsonObject, action: String): PageBlock? {
         val kind = when (action) {
             "play" -> PageControl.Play
             "shuffle" -> PageControl.Shuffle
-            "original", "mochy" -> PageControl.Original
+            "original", "ruina" -> PageControl.Original
             "use", "useplayer", "setplayer" -> PageControl.UsePlayer
             else -> return null
         }
@@ -523,7 +523,7 @@ internal object SkinParser {
             val value = setObj.string("value")?.take(120)
             if (key != null) return ActionTarget.SetField(key, value)
         }
-        // toggle or set an allowlisted safe Mochy app setting: "toggleSetting": "blur" or "setSetting": { "key": "pureBlack", "value": "true" }
+        // toggle or set an allowlisted safe Ruina app setting: "toggleSetting": "blur" or "setSetting": { "key": "pureBlack", "value": "true" }
         o.string("toggleSetting")?.let { SafeAppSettings.find(it) }?.let { return ActionTarget.SetAppSetting(it.id, null) }
         (o["setSetting"] as? JsonObject)?.let { setObj ->
             val spec = SafeAppSettings.find(setObj.string("key") ?: setObj.string("setting"))
@@ -547,8 +547,8 @@ internal object SkinParser {
     private const val MaxSheets = 12
     private val ShaderKinds = listOf(".agsl", ".sksl")
     private const val DefaultCardGlass = 24f
-    // what mochy hands every page shader itself
+    // what ruina hands every page shader itself
     val PageUniforms = setOf("size", "time", "density", "touch", "pressed", "accent")
-    // what mochy hands every glass shader itself
+    // what ruina hands every glass shader itself
     val MochyUniforms = setOf("content", "size", "margin", "radius", "density", "quality", "chrome", "accent", "kind", "pill", "pillShown", "pillLift")
 }

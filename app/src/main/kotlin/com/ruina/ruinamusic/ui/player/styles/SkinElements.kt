@@ -81,7 +81,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
-/** one control or custom action as a circle, with mochy's icon or the module's own picture */
+/** one control or custom action as a circle, with ruina's icon or the module's own picture */
 @Composable
 internal fun SkinButton(block: SkinBlock.Button, context: SkinContext, modifier: Modifier) {
     val on = rememberTargetOn(block.target, context)
@@ -484,7 +484,7 @@ private fun runControl(
         ButtonKind.OpenPlayer -> Unit
         ButtonKind.Rotate -> context.actions.turn?.toggle?.invoke()
         ButtonKind.FullVideo -> context.actions.onFullVideo?.invoke()
-        ButtonKind.Settings -> context.actions.onOpenRoute("mochy_settings")
+        ButtonKind.Settings -> context.actions.onOpenRoute("ruina_settings")
         ButtonKind.Search -> context.actions.onOpenRoute("search_input")
         ButtonKind.Home -> context.actions.onOpenRoute("home")
         ButtonKind.Back -> context.actions.onClose()

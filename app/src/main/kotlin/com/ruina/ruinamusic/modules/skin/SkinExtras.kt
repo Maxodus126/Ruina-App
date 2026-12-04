@@ -88,7 +88,7 @@ data class SkinMenuStyle(
     val columns: Int = 2,
 )
 
-/** custom styling for mochy's system-overlay floating lyrics bubble */
+/** custom styling for ruina's system-overlay floating lyrics bubble */
 @Immutable
 data class SkinFloating(
     val bubble: List<SkinColor> = emptyList(),

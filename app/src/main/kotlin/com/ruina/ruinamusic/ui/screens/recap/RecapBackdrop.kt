@@ -472,7 +472,7 @@ internal interface BackdropSource {
     /** 0 = the grey page, 1 = all colour */
     fun colour(): Float
     fun dots(): Float
-    /** 0 = the story's dark grey, 1 = the mochy page header's grey */
+    /** 0 = the story's dark grey, 1 = the ruina page header's grey */
     fun toHeader(): Float
     fun palette(): MonthlyFluidPalette
     fun fluidSeconds(): Float
@@ -491,7 +491,7 @@ internal fun RecapBackdropLayer(source: BackdropSource, giantSeconds: () -> Doub
                 .drawBehind {
                     val toHeader = source.toHeader()
                     drawRect(greyBackground(toHeader))
-                    // the grey page darkens toward the bottom, like the mochy page under its header
+                    // the grey page darkens toward the bottom, like the ruina page under its header
                     val vignette = (1f - source.colour()) * (1f - toHeader)
                     if (vignette > 0.01f) {
                         drawRect(
@@ -530,11 +530,11 @@ internal fun RecapBackdropLayer(source: BackdropSource, giantSeconds: () -> Doub
     }
 }
 
-/** the little mochy mark in the bottom-left corner of every page, and of what gets shared */
+/** the little ruina mark in the bottom-left corner of every page, and of what gets shared */
 @Composable
 internal fun RecapWatermark(modifier: Modifier, bottom: Dp) {
     Icon(
-        painter = painterResource(R.drawable.ic_mochy_mark),
+        painter = painterResource(R.drawable.ic_ruina_mark),
         contentDescription = null,
         tint = Color.White.copy(alpha = 0.42f),
         modifier = modifier
@@ -545,7 +545,7 @@ internal fun RecapWatermark(modifier: Modifier, bottom: Dp) {
 
 internal enum class StoryPhase { Intro, Running, Exiting }
 
-/** the backdrop of the story on screen: the mochy page's column on the way in, the chapters, and back into the page header */
+/** the backdrop of the story on screen: the ruina page's column on the way in, the chapters, and back into the page header */
 @Stable
 internal class LiveBackdrop(
     private val timeline: RecapTimeline,
@@ -648,7 +648,7 @@ internal class LiveBackdrop(
         phase = StoryPhase.Exiting
     }
 
-    // the rows slide away, the plane turns back into the page's single column, and mochy fills it
+    // the rows slide away, the plane turns back into the page's single column, and ruina fills it
     private fun exitLook(into: GiantLook) {
         val e = exit.value
         val from = fromLook

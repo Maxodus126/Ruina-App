@@ -1,4 +1,4 @@
-// MochyCsvExporter.kt
+// RuinaCsvExporter.kt
 
 package com.ruina.ruinamusic.importer
 
@@ -9,8 +9,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
-/** liked songs and library playlists as a csv mochy imports back exactly (rows carry the youtube id) and other tools can read (tunemymusic column names) */
-object MochyCsvExporter {
+/** liked songs and library playlists as a csv ruina imports back exactly (rows carry the youtube id) and other tools can read (tunemymusic column names) */
+object RuinaCsvExporter {
 
     data class Summary(val likedSongs: Int, val playlists: Int, val playlistSongs: Int)
 
@@ -40,7 +40,7 @@ object MochyCsvExporter {
             }
         }
 
-        writeMochyCsv(rows) to Summary(liked.size, playlists.size, playlistSongs)
+        writeRuinaCsv(rows) to Summary(liked.size, playlists.size, playlistSongs)
     }
 
     private fun Song.toRow(playlistName: String?) = CsvExportRow(

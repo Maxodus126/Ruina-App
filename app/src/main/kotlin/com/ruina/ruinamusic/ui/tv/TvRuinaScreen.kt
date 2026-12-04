@@ -52,11 +52,11 @@ import com.ruina.ruinamusic.ui.component.LocalZoomOutOverlayState
 import com.ruina.ruinamusic.ui.screens.update.rememberUpdateState
 import com.ruina.ruinamusic.ui.screens.update.showUpdateSheet
 
-// one tile on the mochy page: a place to go, what it is, and a line on how it stands
+// one tile on the ruina page: a place to go, what it is, and a line on how it stands
 @Immutable
 private data class TvMochyTile(val key: String, val title: String, val detail: String, val icon: Int, val wide: Boolean = false, val onClick: () -> Unit)
 
-// the rail's mochy page: only what a tv needs, your phone, who's listening and whether the phone may drive the tv
+// the rail's ruina page: only what a tv needs, your phone, who's listening and whether the phone may drive the tv
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun TvMochyScreen(profile: TvProfile) {

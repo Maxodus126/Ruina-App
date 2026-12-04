@@ -1,6 +1,6 @@
 // ProfileScreen.kt
 //
-// The Mochy page. A dark header holds the profile ID card over a dot grid, with a giant MOCHY
+// The Ruina page. A dark header holds the profile ID card over a dot grid, with a giant RUINA
 // column sliding up the right edge. Pull the header down and it fills the screen, the card flips to
 // a scratch-off barcode, and scratching it opens the month's recap (ui/screens/recap) - which hands
 // back to this header when it's done. Below: listening time (into Stats), version, settings.
@@ -325,7 +325,7 @@ fun ProfileScreen(navController: NavController) {
     val time = rememberRecapTime(running = !storyCovering, held = { profile.holdsPage || obscured.value })
     val measurer = rememberTextMeasurer()
     val giant = remember {
-        GiantTextState("MOCHY", filledRows = 0..0).apply { color = { lerp(HeaderText, StoryTextDark, expand) } }
+        GiantTextState("RUINA", filledRows = 0..0).apply { color = { lerp(HeaderText, StoryTextDark, expand) } }
     }
 
     // whether there's a recap waiting, so the pull hint can say so now and then
@@ -462,7 +462,7 @@ fun ProfileScreen(navController: NavController) {
     val glassState = remember { GlassState() }
     val bottomBarInset = LocalPlayerAwareWindowInsets.current.asPaddingValues().calculateBottomPadding()
 
-    // the Mochy page, and over it the profile page when the card has been tapped
+    // the Ruina page, and over it the profile page when the card has been tapped
     Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
         BoxWithConstraints(
             modifier = Modifier
@@ -857,7 +857,7 @@ fun ProfileScreen(navController: NavController) {
                         DiscordCard(onClick = { context.openDevUrl(DiscordUrl) })
                         Spacer(Modifier.height(28.dp))
                         Text(stringResource(R.string.profile_settings_title), style = PageTitle.copy(fontSize = 15.sp), modifier = Modifier.padding(start = 2.dp, bottom = 10.dp))
-                        OpenSettingsRow(onClick = { navController.navigate("mochy_settings") })
+                        OpenSettingsRow(onClick = { navController.navigate("ruina_settings") })
                         Spacer(Modifier.height(180.dp))
                     }
                     },
@@ -905,8 +905,8 @@ fun ProfileScreen(navController: NavController) {
 
             // ---- logo, and the greeting sliding into the bar beside it ----
             Icon(
-                painter = painterResource(R.drawable.ic_mochy_mark),
-                contentDescription = "Mochy",
+                painter = painterResource(R.drawable.ic_ruina_mark),
+                contentDescription = "Ruina",
                 tint = Color.White,
                 modifier = Modifier
                     .padding(start = HomeContentInset, top = statusBarTop + TopBarLogoTop)
@@ -1278,7 +1278,7 @@ private fun DiscordCard(onClick: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
         Image(
-            painter = rememberResourcePainter(R.drawable.mochy_discord),
+            painter = rememberResourcePainter(R.drawable.ruina_discord),
             contentDescription = stringResource(R.string.profile_discord_cd),
             contentScale = ContentScale.Crop,
             modifier = Modifier

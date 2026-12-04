@@ -74,7 +74,7 @@ internal object GitHubReleases {
         }
         val target = File(folder, release.asset.replace(Regex("[^A-Za-z0-9._-]"), "-"))
         return try {
-            client.newCall(Request.Builder().url(release.url).header("User-Agent", "Mochy").build()).execute().use { response ->
+            client.newCall(Request.Builder().url(release.url).header("User-Agent", "Ruina").build()).execute().use { response ->
                 if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
                 copyCapped(response.body.byteStream(), target)
             }
@@ -87,7 +87,7 @@ internal object GitHubReleases {
 
     private class Asset(val name: String, val url: String, val stamp: String)
 
-    // the zips with ruinamodule in their name; with a debug and a release one side by side, the one signed like this mochy
+    // the zips with ruinamodule in their name; with a debug and a release one side by side, the one signed like this ruina
     private fun pickAsset(release: JSONObject, preferDebug: Boolean): Asset? {
         val assets = release.optJSONArray("assets") ?: return null
         val zips = (0 until assets.length()).mapNotNull { i ->
@@ -107,7 +107,7 @@ internal object GitHubReleases {
     private fun apiRequest(url: String) = Request.Builder()
         .url(url)
         .header("Accept", "application/vnd.github+json")
-        .header("User-Agent", "Mochy")
+        .header("User-Agent", "Ruina")
         .build()
 
     // a release asset can be anything, so stop reading once it's past what a module zip could ever be
@@ -125,7 +125,7 @@ internal object GitHubReleases {
         }
     }
 
-    /** what a release file's name has to have in it for mochy to take it */
+    /** what a release file's name has to have in it for ruina to take it */
     const val Marker = "ruinamodule"
     private const val MaxZipBytes = 40L * 1024 * 1024
     private val Name = Regex("[A-Za-z0-9._-]{1,100}")

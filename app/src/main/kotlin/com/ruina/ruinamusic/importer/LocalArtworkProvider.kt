@@ -11,7 +11,7 @@ import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
 import java.io.FileNotFoundException
 
-/** hands local songs' covers to android auto, widgets and the lock screen, which run in other apps and can't open a file inside mochy's own folder; read only, and only the covers folder */
+/** hands local songs' covers to android auto, widgets and the lock screen, which run in other apps and can't open a file inside ruina's own folder; read only, and only the covers folder */
 class LocalArtworkProvider : ContentProvider() {
 
     override fun onCreate(): Boolean = true

@@ -68,7 +68,7 @@ internal object SkinBarParser {
         return SkinBarTab(target, o?.string("icon"), o?.string("iconOn") ?: o?.string("activeIcon"), o?.string("label")?.take(20))
     }
 
-    // the routes of mochy's four tabs, by the names people know them by
+    // the routes of ruina's four tabs, by the names people know them by
     private fun mochyTab(raw: String): String? = when (raw.trim().lowercase()) {
         "home" -> "home"
         "search", "explore" -> "search_input"
@@ -106,6 +106,6 @@ internal object SkinBarParser {
     private const val DefaultTapMs = 320
     private const val DefaultIdleMs = 2400
     private val PageId = Regex("[a-z0-9_-]{1,40}")
-    // what mochy hands the bar's shader itself
+    // what ruina hands the bar's shader itself
     val BarUniforms = setOf("size", "time", "density", "tabs", "selected", "pill", "pillShown", "pillLift", "pressed", "accent", "chrome")
 }

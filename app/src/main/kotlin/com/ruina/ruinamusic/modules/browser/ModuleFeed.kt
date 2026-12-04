@@ -1,4 +1,4 @@
-// the module browser's side of mochy's module feed: signing in with discord through it, the list of modules from mochy's bar, and their zips
+// the module browser's side of ruina's module feed: signing in with discord through it, the list of modules from ruina's bar, and their zips
 
 package com.ruina.ruinamusic.modules.browser
 
@@ -28,7 +28,7 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** one module in mochy's bar; [id] is its forum post, which is how its zip is asked for */
+/** one module in ruina's bar; [id] is its forum post, which is how its zip is asked for */
 data class FeedModule(
     val id: String,
     val name: String,
@@ -79,7 +79,7 @@ data class PackItem(
 
 enum class FeedKind { Look, Player, Source, Other }
 
-/** who's signed in, for the chip at the top; [member] is whether they're in mochy's bar */
+/** who's signed in, for the chip at the top; [member] is whether they're in ruina's bar */
 data class FeedPerson(val name: String, val avatar: String?, val member: Boolean, val invite: String?)
 
 sealed interface FeedResult {
@@ -148,13 +148,13 @@ class ModuleFeed @Inject constructor(
             .build()
     }
 
-    /** back from the browser with mochy-modules://signed-in; true when it carried a session from the sign-in started here */
+    /** back from the browser with ruina-modules://signed-in; true when it carried a session from the sign-in started here */
     fun finishSignIn(redirect: Uri): Boolean {
         if (!isSetUp || !isAllowed()) {
             prefs.edit { remove(StateKey) }
             return false
         }
-        if (redirect.scheme != "mochy-modules" || redirect.host != "signed-in") return false
+        if (redirect.scheme != "ruina-modules" || redirect.host != "signed-in") return false
         val stored = prefs.getString(StateKey, null) ?: return false
         val sep = stored.indexOf('|')
         val createdAt = if (sep > 0) stored.substring(0, sep).toLongOrNull() ?: 0L else 0L
@@ -254,7 +254,7 @@ class ModuleFeed @Inject constructor(
         if (!isAllowed()) return null
         val built = request.header("Authorization", "Bearer $session").build()
         val (time, signature) = StoreSignature.sign(context, built.method, built.url.encodedPath, session) ?: return null
-        val signed = built.newBuilder().header("X-Mochy-Time", time).header("X-Mochy-Sign", signature).build()
+        val signed = built.newBuilder().header("X-Ruina-Time", time).header("X-Ruina-Sign", signature).build()
         return client.newCall(signed).execute()
     }
 

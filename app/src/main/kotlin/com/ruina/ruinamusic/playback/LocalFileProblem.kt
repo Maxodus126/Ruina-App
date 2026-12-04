@@ -30,7 +30,7 @@ enum class LocalFileProblem(@StringRes val message: Int) {
             return when {
                 error.errorCode == PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND || causes.any { it is FileNotFoundException } -> Gone
                 error.errorCode == PlaybackException.ERROR_CODE_IO_NO_PERMISSION || causes.any { it is SecurityException } ->
-                    // a song from the phone-wide scan only opens while mochy may read the phone's music; a picked file or folder lost its own access
+                    // a song from the phone-wide scan only opens while ruina may read the phone's music; a picked file or folder lost its own access
                     if (uri?.authority == MediaStore.AUTHORITY && !DeviceMusicScanner.hasAccess(context)) NoPermission else AccessLost
                 error.errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED -> Format
                 error.errorCode == PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED -> Damaged

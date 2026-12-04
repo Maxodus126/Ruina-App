@@ -49,7 +49,7 @@ class AudioPass(context: Context, private val outputs: AudioOutputs) {
     private val _dacVolume = MutableStateFlow<DacVolume?>(null)
     val dacVolume: StateFlow<DacVolume?> = _dacVolume.asStateFlow()
 
-    /** whether the dac is mochy's to open, null with none plugged in */
+    /** whether the dac is ruina's to open, null with none plugged in */
     val usbPermitted: StateFlow<Boolean?> get() = usb.permitted
 
     @Volatile private var enabled = false
@@ -57,7 +57,7 @@ class AudioPass(context: Context, private val outputs: AudioOutputs) {
         private set
     @Volatile private var blocked = true
     @Volatile private var allowFixedVolume = false
-    @Volatile private var driver = UsbDriver.MOCHY
+    @Volatile private var driver = UsbDriver.RUINA
 
     /** goes up whenever the answer to "may this song go exclusive" could change, so the router knows to ask again */
     @Volatile var generation = 0
@@ -85,7 +85,7 @@ class AudioPass(context: Context, private val outputs: AudioOutputs) {
 
     /** the switch, the mode and whether anything shapes the sound, from the service whenever one changes */
     @Synchronized
-    fun update(enabled: Boolean, mode: AudioPassMode, blocked: Boolean, allowFixedVolume: Boolean, driver: UsbDriver = UsbDriver.MOCHY) {
+    fun update(enabled: Boolean, mode: AudioPassMode, blocked: Boolean, allowFixedVolume: Boolean, driver: UsbDriver = UsbDriver.RUINA) {
         if (enabled == this.enabled && mode == this.mode && blocked == this.blocked && allowFixedVolume == this.allowFixedVolume && driver == this.driver) return
         // another driver gets a fresh try at every song the last one couldn't play
         if (mode != this.mode || allowFixedVolume != this.allowFixedVolume || driver != this.driver) failed.clear()

@@ -1,4 +1,4 @@
-// every module mochy has: built in, installed as its own app, added from a link or from a zip (a look, or code of its own), with each one's switch and choices
+// every module ruina has: built in, installed as its own app, added from a link or from a zip (a look, or code of its own), with each one's switch and choices
 
 package com.ruina.ruinamusic.modules
 
@@ -81,7 +81,7 @@ sealed interface ModuleOrigin {
     data class App(val packageName: String) : ModuleOrigin
     data class Web(val base: String) : ModuleOrigin
     data class File(val fileName: String) : ModuleOrigin
-    /** a zip that brought code of its own, signed with mochy's key */
+    /** a zip that brought code of its own, signed with ruina's key */
     data class Code(val fileName: String) : ModuleOrigin
 }
 
@@ -96,7 +96,7 @@ data class ModuleEntry(
     /** the module's own settings, and what each one is set to now */
     val fields: List<ModuleField> = emptyList(),
     val values: Map<String, String> = emptyMap(),
-    /** when it was added, null for built-in ones and ones added before mochy kept the date */
+    /** when it was added, null for built-in ones and ones added before ruina kept the date */
     val addedAt: Long? = null,
     /** when this copy went in: every update moves it, unlike [addedAt], so the store can tell a newer zip from this one */
     val installedAt: Long? = null,
@@ -284,7 +284,7 @@ class ModuleRegistry @Inject constructor(
                 sheet = looks.firstOrNull { it.skin?.sheet != null }?.let { entry -> entry.skin?.let { LookValues(it, entry.values) } },
                 appBackground = looks.firstOrNull { it.skin?.appBackground != null }?.let { entry -> entry.skin?.let { LookValues(it, entry.values) } },
                 menuStyle = looks.firstOrNull { it.skin?.menuStyle != null }?.let { entry -> entry.skin?.let { LookValues(it, entry.values) } },
-                // a page can take one of mochy's over from any module that's on, not only a look
+                // a page can take one of ruina's over from any module that's on, not only a look
                 pages = list.filter { it.active }.mapNotNull { entry -> entry.skin?.takeIf { it.takeovers.isNotEmpty() }?.let { LookValues(it, entry.values) } },
                 // any module that's on can bring sheets, not only a look
                 sheets = list.filter { it.active }.mapNotNull { entry -> entry.skin?.takeIf { it.sheets.isNotEmpty() }?.let { LookValues(it, entry.values) } },
@@ -365,7 +365,7 @@ class ModuleRegistry @Inject constructor(
             // the zip it came in and the manifest's folder inside it, to unpack its pictures and fonts from on install
             val zip: Uri? = null,
             val zipRoot: String = "",
-            // the zip's own code, already checked to be signed like mochy, waiting in the cache to be installed
+            // the zip's own code, already checked to be signed like ruina, waiting in the cache to be installed
             val code: File? = null,
             // where a newer copy can be found later: the github project or the link it came from
             val source: ModuleSource? = null,
@@ -376,7 +376,7 @@ class ModuleRegistry @Inject constructor(
         data object Website : LinkCheck
         data object NotAZip : LinkCheck
         data object NeedsUrl : LinkCheck
-        /** its code isn't signed with this mochy's key, so it can't run here */
+        /** its code isn't signed with this ruina's key, so it can't run here */
         data object NotSigned : LinkCheck
         /** a github project with no published release */
         data object NoRelease : LinkCheck
@@ -693,7 +693,7 @@ class ModuleRegistry @Inject constructor(
 
         override val storage = object : ModuleStorage {
             override fun get(key: String): String? {
-                // lol nice try if a shady module tries probing mochy's creds
+                // lol nice try if a shady module tries probing ruina's creds
                 if (!builtIn && SecretGuard.looksLikeSecretProbe(key)) return SecretGuard.LolText
                 val raw = store.getString(key, null) ?: return null
                 val opened = SecretVault.open(raw, domain) ?: return null
@@ -730,16 +730,16 @@ class ModuleRegistry @Inject constructor(
             val pkg = service.packageName
             val entry = service.metaData?.getString(EntryMetaKey) ?: return@mapNotNull null
             if (pm.checkSignatures(context.packageName, pkg) != PackageManager.SIGNATURE_MATCH) {
-                Timber.tag(Tag).w("Skipping module $pkg: not signed like Mochy")
+                Timber.tag(Tag).w("Skipping module $pkg: not signed like Ruina")
                 return@mapNotNull null
             }
             runCatching {
                 val app = service.applicationInfo
-                // don't let module apks reach mochy's vault, innertube, or backup classes
+                // don't let module apks reach ruina's vault, innertube, or backup classes
                 val loader = PathClassLoader(app.sourceDir, app.nativeLibraryDir, ApiOnlyParent(javaClass.classLoader!!))
                 val module = loader.loadClass(entry).getDeclaredConstructor().newInstance() as MochyModule
                 if (module.info.apiVersion != MODULE_API_VERSION) {
-                    Timber.tag(Tag).w("Skipping module $pkg: built for API ${module.info.apiVersion}, Mochy has $MODULE_API_VERSION")
+                    Timber.tag(Tag).w("Skipping module $pkg: built for API ${module.info.apiVersion}, Ruina has $MODULE_API_VERSION")
                     null
                 } else if (!ModuleSanitizer.isValidModuleId(module.info.id)) {
                     Timber.tag(Tag).w("Skipping module $pkg: bad id ${module.info.id}")

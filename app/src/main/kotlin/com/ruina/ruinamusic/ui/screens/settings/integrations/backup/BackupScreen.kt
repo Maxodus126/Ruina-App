@@ -1,4 +1,4 @@
-// mochy → settings → integrations → backup: which cloud, back up now, the schedule, and bringing a backup back
+// ruina → settings → integrations → backup: which cloud, back up now, the schedule, and bringing a backup back
 
 package com.ruina.ruinamusic.ui.screens.settings.integrations.backup
 

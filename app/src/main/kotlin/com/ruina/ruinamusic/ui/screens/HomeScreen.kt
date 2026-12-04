@@ -506,7 +506,7 @@ private val HomeTopBarRise = 16.dp
  */
 @Composable
 private fun HomeShell() {
-    val homeStyle by rememberEnumPreference(HomeStyleKey, defaultValue = HomeStyle.MOCHYY)
+    val homeStyle by rememberEnumPreference(HomeStyleKey, defaultValue = HomeStyle.RUINA)
     val profilePicUri by rememberPreference(ProfilePicUriKey, "")
     val profileImageUrl = profilePicUri
         .takeIf { it.isNotBlank() }
@@ -514,7 +514,7 @@ private fun HomeShell() {
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
-            if (homeStyle == HomeStyle.MOCHYY) {
+            if (homeStyle == HomeStyle.RUINA) {
                 HeroCarouselBones(modifier = Modifier.launchRise(order = 1))
             } else {
                 Spacer(Modifier.height(WindowInsets.stableSystemBars.asPaddingValues().calculateTopPadding() + 82.dp))
@@ -544,8 +544,8 @@ private fun HomeShell() {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_mochy_mark),
-                contentDescription = "Mochy",
+                painter = painterResource(R.drawable.ic_ruina_mark),
+                contentDescription = "Ruina",
                 tint = Color.White,
                 modifier = Modifier
                     .launchMarkTarget()
@@ -732,7 +732,7 @@ fun HomeScreen(
     val startListeningGridState = rememberTrackGridState()
     val quickPicksLazyGridState = rememberTrackGridState()
     val forgottenFavoritesLazyGridState = rememberTrackGridState()
-    val homeStyle by rememberEnumPreference(HomeStyleKey, defaultValue = HomeStyle.MOCHYY)
+    val homeStyle by rememberEnumPreference(HomeStyleKey, defaultValue = HomeStyle.RUINA)
 
     val startListeningSongs = remember(keepListening, recentHistorySongs, mostPlayedSongsForHome, forgottenFavorites) {
         buildList<Song> {
@@ -782,7 +782,7 @@ fun HomeScreen(
 
     val carouselHeightDp = com.ruina.ruinamusic.ui.component.heroHeight()
     val collapseDistancePx = with(LocalDensity.current) {
-        if (homeStyle == HomeStyle.MOCHYY) carouselHeightDp.toPx() else 140.dp.toPx()
+        if (homeStyle == HomeStyle.RUINA) carouselHeightDp.toPx() else 140.dp.toPx()
     }
 
     val firstItemScrollOffset by remember(collapseDistancePx) {
@@ -1213,7 +1213,7 @@ fun HomeScreen(
                 .mapIndexed { index, section -> index to section }
                 .filter { (index, section) ->
                     feedVideoKinds[index] != FeedVideoKind.Live && feedVideoKinds[index] != FeedVideoKind.MusicVideos &&
-                        !(section.isSpeedDial && homeStyle == HomeStyle.MOCHYY)
+                        !(section.isSpeedDial && homeStyle == HomeStyle.RUINA)
                 }
             homePageSections.firstOrNull()?.let { (index, section) -> list.add(HomeSection.HomePageSection(index, section.title)) }
             if (allTimeHits?.isNotEmpty() == true) list.add(HomeSection.AllTimeHits)
@@ -1363,7 +1363,7 @@ fun HomeScreen(
                         )
                     ) {
                 when (homeStyle) {
-                    HomeStyle.MOCHYY -> {
+                    HomeStyle.RUINA -> {
                         item(key = "hero", contentType = "hero") {
                             HeroCarousel(
                                 keepListening = keepListening,
@@ -1855,8 +1855,8 @@ fun HomeScreen(
                     // it's also where the launch intro lands the splash mark
                     Box(contentAlignment = Alignment.CenterStart) {
                         Icon(
-                            painter = painterResource(R.drawable.ic_mochy_mark),
-                            contentDescription = "Mochy",
+                            painter = painterResource(R.drawable.ic_ruina_mark),
+                            contentDescription = "Ruina",
                             tint = Color.White,
                             modifier = Modifier
                                 .launchMarkTarget()

@@ -31,7 +31,7 @@ internal object ImportNotices {
             return
         }
         val notification = NotificationCompat.Builder(context, channelId)
-            .setSmallIcon(R.drawable.mochy_notification)
+            .setSmallIcon(R.drawable.ruina_notification)
             .setContentTitle(context.getString(R.string.import_notice_finished))
             .setContentText(context.getString(R.string.import_notice_matched, matched, total))
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)

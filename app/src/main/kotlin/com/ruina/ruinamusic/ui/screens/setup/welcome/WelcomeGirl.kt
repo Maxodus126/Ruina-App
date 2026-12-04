@@ -153,7 +153,7 @@ internal fun WelcomeGirl(
     }
 }
 
-// what her phone shows for now: plain gray with the mochy mark
+// what her phone shows for now: plain gray with the ruina mark
 @Composable
 internal fun BoxScope.MochyPhoneScreen() {
     Box(
@@ -163,7 +163,7 @@ internal fun BoxScope.MochyPhoneScreen() {
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            painter = painterResource(R.drawable.ic_mochy_mark),
+            painter = painterResource(R.drawable.ic_ruina_mark),
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.92f),
             modifier = Modifier

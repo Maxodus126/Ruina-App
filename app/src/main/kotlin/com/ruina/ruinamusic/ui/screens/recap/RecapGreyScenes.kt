@@ -95,7 +95,7 @@ private fun slot(left: Float, top: Float, d: Float, into: FloatArray) {
     into[2] = d
 }
 
-internal const val GiantWord = "MOCHY"
+internal const val GiantWord = "RUINA"
 
 // the order the outer rows slide in as the columns turn into rows
 private val HelloRows = intArrayOf(-2, 2, -3, 3, -4, 4)
@@ -121,7 +121,7 @@ internal object GreyScript {
         else -> 0f
     }
 
-    /** the single column the mochy page shows: where the story starts and where it goes home to */
+    /** the single column the ruina page shows: where the story starts and where it goes home to */
     fun headerColumn(look: GiantLook) {
         look.plane(90f, GiantTextState.PageColumnCenterX, 0f, 1f, 1f)
         look.clearRows()
@@ -657,7 +657,7 @@ internal fun EndScene(
     }
 }
 
-/** the grey page's own colours, shared with the mochy page header it starts from and goes back to */
+/** the grey page's own colours, shared with the ruina page header it starts from and goes back to */
 internal fun greyBackground(toHeader: Float): Color = lerp(StoryDark, HeaderGrey, toHeader)
 
 internal fun greyDots(toHeader: Float): Color = lerp(StoryDots, HeaderDots, toHeader)

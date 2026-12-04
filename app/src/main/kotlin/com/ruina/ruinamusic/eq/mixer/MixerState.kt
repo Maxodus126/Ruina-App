@@ -105,8 +105,8 @@ data class MixerState(
 data class MixPreset(val id: String, val name: String, val state: MixerState)
 
 object MixerKinds {
-    const val Liveprog = "mochy.liveprog"
-    const val Native = "mochy.native"
+    const val Liveprog = "ruina.liveprog"
+    const val Native = "ruina.native"
     /** a module's processor: "module:<module id>/<processor id>" */
     const val ModulePrefix = "module:"
 }

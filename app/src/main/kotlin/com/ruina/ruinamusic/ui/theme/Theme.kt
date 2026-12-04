@@ -27,7 +27,7 @@ import com.materialkolor.score.Score
 val DefaultThemeColor = Color(0xFF8E8E8E)
 
 /**
- * mochy renders dark-only.
+ * ruina renders dark-only.
  *
  * The light palette was never finished - large parts of the UI hardcode white text and dark
  * glass - so on a light-mode phone the app looked broken rather than light. Pinned here as one

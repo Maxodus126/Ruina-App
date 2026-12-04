@@ -1,4 +1,4 @@
-// modules that bring their own code in a zip: only an apk signed with mochy's own key gets in, it's copied into the app's files, and its code runs behind the bridge (docs/notes/modules.md)
+// modules that bring their own code in a zip: only an apk signed with ruina's own key gets in, it's copied into the app's files, and its code runs behind the bridge (docs/notes/modules.md)
 
 package com.ruina.ruinamusic.modules.code
 
@@ -44,7 +44,7 @@ internal object CodeModules {
         return null
     }
 
-    /** true when the apk is signed with exactly the keys this copy of mochy is signed with */
+    /** true when the apk is signed with exactly the keys this copy of ruina is signed with */
     fun signedLikeMochy(context: Context, apk: File): Boolean =
         signedLikeMochy(context, context.packageManager.getPackageArchiveInfo(apk.path, SignatureFlags))
 
@@ -77,7 +77,7 @@ internal object CodeModules {
         apk.setReadOnly()
         val info = context.packageManager.getPackageArchiveInfo(apk.path, SignatureFlags or PackageManager.GET_META_DATA)
         if (!signedLikeMochy(context, info)) {
-            Timber.tag(Tag).w("Skipping the module in $folder: not signed like Mochy")
+            Timber.tag(Tag).w("Skipping the module in $folder: not signed like Ruina")
             return null
         }
         val entry = info?.applicationInfo?.metaData?.getString(ModuleRegistry.EntryMetaKey) ?: return null

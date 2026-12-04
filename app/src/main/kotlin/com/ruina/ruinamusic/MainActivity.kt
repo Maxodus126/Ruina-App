@@ -547,7 +547,7 @@ class MainActivity : ComponentActivity() {
         }
 
         // "Keep screen on" (the player's menu, or a chevron button): the phone doesn't sleep while
-        // Mochy is on screen. A window flag only holds while the app is in front, which is the point.
+        // Ruina is on screen. A window flag only holds while the app is in front, which is the point.
         val keepScreenOn by rememberPreference(com.ruina.ruinamusic.constants.KeepScreenOn, defaultValue = false)
         val rootView = androidx.compose.ui.platform.LocalView.current
         DisposableEffect(keepScreenOn) {
@@ -939,7 +939,7 @@ class MainActivity : ComponentActivity() {
                 // with more than one profile, who's listening is asked before the intro plays
                 var choosingProfile by remember { mutableStateOf(com.ruina.ruinamusic.ui.screens.profiles.ProfileGate.needed(context)) }
                 val profileSheet = remember { com.ruina.ruinamusic.ui.screens.profiles.ProfileSheetController() }
-                // a restore from setup restarts mochy with setup already marked done, so setup comes back once for the tutorial and the card
+                // a restore from setup restarts ruina with setup already marked done, so setup comes back once for the tutorial and the card
                 var finishingSetup by remember { mutableStateOf(com.ruina.ruinamusic.viewmodels.OnboardingViewModel.isResumingAfterRestore(context)) }
 
 
@@ -1247,7 +1247,7 @@ class MainActivity : ComponentActivity() {
                                     CompositionLocalProvider(
                                         LocalSharedTransitionScope provides this,
                                         LocalAppContentObscured provides appContentObscured,
-                                        // a module page standing in for one of mochy's opens things the way the page it replaces would
+                                        // a module page standing in for one of ruina's opens things the way the page it replaces would
                                         com.ruina.ruinamusic.ui.screens.settings.modules.LocalModuleNavController provides navController,
                                     ) {
                                     // the settings list stays at the left of a wide screen while its pages open beside it
@@ -1384,7 +1384,7 @@ class MainActivity : ComponentActivity() {
 
                     HomeUpdatePrompt(currentRoute = currentRoute)
 
-                    // holding the id card on the Mochy page opens this, the card flies into it
+                    // holding the id card on the Ruina page opens this, the card flies into it
                     com.ruina.ruinamusic.ui.screens.profiles.ProfileSheetHost(profileSheet)
 
                     sharedSong?.let { song ->
@@ -1563,7 +1563,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** Audio files shared to Mochy from another app or a file manager are imported as local songs. */
+    /** Audio files shared to Ruina from another app or a file manager are imported as local songs. */
     private fun importSharedAudio(intent: Intent): Boolean {
         if (intent.action != Intent.ACTION_SEND && intent.action != Intent.ACTION_SEND_MULTIPLE) return false
         val uris = if (intent.action == Intent.ACTION_SEND) {
@@ -1726,7 +1726,7 @@ private fun HomeUpdatePrompt(currentRoute: String?) {
     if (noticeHidden) return
 
     val updateState by com.ruina.ruinamusic.ui.screens.update.rememberUpdateState()
-    // once the new mochy is out its migration sheet asks first; waiting for that answer keeps this app's update sheet from flashing up before it
+    // once the new ruina is out its migration sheet asks first; waiting for that answer keeps this app's update sheet from flashing up before it
     val newMochyState by com.ruina.ruinamusic.ui.screens.update.rememberNewMochyState()
     if (newMochyState is com.ruina.ruinamusic.core.updater.UpdateState.Checking) return
     if (com.ruina.ruinamusic.ui.screens.update.HomeNewMochyPrompt(newMochyState)) return

@@ -14,7 +14,7 @@ import com.ruina.ruinamusic.importer.ImportProgress
 import com.ruina.ruinamusic.importer.LinkImportException
 import com.ruina.ruinamusic.importer.LinkImporter
 import com.ruina.ruinamusic.importer.MusicImportService
-import com.ruina.ruinamusic.importer.MochyCsvExporter
+import com.ruina.ruinamusic.importer.RuinaCsvExporter
 import com.ruina.ruinamusic.importer.ParsedImport
 import com.ruina.ruinamusic.importer.YouTubeSyncManager
 import com.ruina.ruinamusic.importer.YtSyncState
@@ -75,7 +75,7 @@ class ImportSyncViewModel @Inject constructor(
         }
     }
 
-    /** [sourceLabel] is only for the review dialog ("Mochy backup", "TuneMyMusic"). */
+    /** [sourceLabel] is only for the review dialog ("Ruina backup", "TuneMyMusic"). */
     fun loadFile(uri: Uri, sourceLabel: String) {
         loadJob?.cancel()
         _pending.value = PendingImport.Loading("Reading the file…")
@@ -131,7 +131,7 @@ class ImportSyncViewModel @Inject constructor(
         _exportMessage.value = "Exporting…"
         viewModelScope.launch(Dispatchers.IO) {
             _exportMessage.value = try {
-                val (csv, summary) = MochyCsvExporter.build(database)
+                val (csv, summary) = RuinaCsvExporter.build(database)
                 context.contentResolver.openOutputStream(uri)?.use { out ->
                     // the BOM makes Excel read names in any script correctly; our reader skips it
                     out.write(byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()))

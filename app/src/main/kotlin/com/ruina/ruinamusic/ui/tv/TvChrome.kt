@@ -55,11 +55,11 @@ import com.ruina.ruinamusic.extensions.togglePlayPause
 import com.ruina.ruinamusic.extensions.toggleRepeatMode
 import com.ruina.ruinamusic.playback.PlayerConnection
 
-// the mochy mark at the top left, as on every concept page
+// the ruina mark at the top left, as on every concept page
 @Composable
 internal fun TvLogo(modifier: Modifier = Modifier) {
     Icon(
-        painter = painterResource(R.drawable.ic_mochy_mark),
+        painter = painterResource(R.drawable.ic_ruina_mark),
         contentDescription = null,
         tint = Color.White,
         modifier = modifier.size(22.dp),
@@ -168,10 +168,10 @@ internal fun TvNowPlayingPill(
 
 // the places down the right edge; playlists live in the library
 internal enum class TvTab(val route: String, val icon: Any, val label: Int) {
-    Home(TvRoutes.Home, R.drawable.nav_mochy_outline, R.string.home),
+    Home(TvRoutes.Home, R.drawable.nav_ruina_outline, R.string.home),
     Search(TvRoutes.Search, R.raw.search, R.string.search),
     Library(TvRoutes.Library, R.raw.lib, R.string.your_library),
-    Mochy(TvRoutes.Mochy, R.drawable.nav_mochy_outline, R.string.tv_mochy),
+    Ruina(TvRoutes.Ruina, R.drawable.nav_ruina_outline, R.string.tv_mochy),
 }
 
 @Composable
@@ -227,6 +227,6 @@ internal fun tabOf(route: String?): TvTab? = when {
     route.startsWith(TvRoutes.Search) || route.startsWith(TvRoutes.Browse) -> TvTab.Search
     route.startsWith(TvRoutes.Library) || route.startsWith(TvRoutes.Songs) || route.startsWith(TvRoutes.Grid) ||
         route.startsWith("local_playlist") || route.startsWith("online_playlist") -> TvTab.Library
-    route.startsWith(TvRoutes.Mochy) || route.startsWith(TvRoutes.Phone) -> TvTab.Mochy
+    route.startsWith(TvRoutes.Ruina) || route.startsWith(TvRoutes.Phone) -> TvTab.Ruina
     else -> null
 }

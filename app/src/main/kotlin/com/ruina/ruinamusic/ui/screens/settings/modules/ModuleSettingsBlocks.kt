@@ -116,7 +116,7 @@ internal fun SettingsBlockSurface(
     }
 }
 
-/** live search across all of Mochy's settings */
+/** live search across all of Ruina's settings */
 @Composable
 internal fun PageSettingsSearchBlock(block: PageBlock.SettingsSearch, page: PageContext, glass: GlassState?) {
     val context = LocalContext.current
@@ -217,7 +217,7 @@ internal fun PageSettingsSearchBlock(block: PageBlock.SettingsSearch, page: Page
     }
 }
 
-/** Mochy's settings categories in List, Grid or Row; always guarantees Modules stays reachable */
+/** Ruina's settings categories in List, Grid or Row; always guarantees Modules stays reachable */
 @Composable
 internal fun PageSettingsCategoriesBlock(block: PageBlock.SettingsCategories, page: PageContext, glass: GlassState?) {
     val sheets = LocalZoomOutOverlayState.current
@@ -347,7 +347,7 @@ internal fun PageSettingsCategoriesBlock(block: PageBlock.SettingsCategories, pa
     }
 }
 
-/** renders one safe Mochy preference or an entire safe category interactively */
+/** renders one safe Ruina preference or an entire safe category interactively */
 @Composable
 internal fun PageAppSettingBlock(block: PageBlock.AppSetting, glass: GlassState?) {
     val specs = remember(block.settingKey, block.category) {

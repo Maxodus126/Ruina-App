@@ -37,7 +37,7 @@ internal class OnboardingCloud(
     val pick: (CloudKind) -> Unit,
 )
 
-/** [onRestored] runs once a backup is unpacked, a moment before mochy restarts to swap it in */
+/** [onRestored] runs once a backup is unpacked, a moment before ruina restarts to swap it in */
 @Composable
 internal fun rememberOnboardingCloud(onRestored: () -> Unit): OnboardingCloud {
     val context = LocalContext.current

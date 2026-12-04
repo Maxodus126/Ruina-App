@@ -73,7 +73,7 @@ internal fun PopupSheetState.showScriptWarningSheet(
     }
 }
 
-// shown when the scanner catches a script poking creds, localhost, or mochy internals
+// shown when the scanner catches a script poking creds, localhost, or ruina internals
 internal fun PopupSheetState.showScriptBlockedSheet(
     targetName: String,
     scan: ScriptScanResult,

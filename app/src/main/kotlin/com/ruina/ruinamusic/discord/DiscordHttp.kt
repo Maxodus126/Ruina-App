@@ -10,7 +10,7 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.util.concurrent.TimeUnit
 
-/** Mochy's calls to Discord's web API and gateway, sharing one connection pool. */
+/** Ruina's calls to Discord's web API and gateway, sharing one connection pool. */
 internal object DiscordHttp {
     const val Api = "https://discord.com/api/v10"
 

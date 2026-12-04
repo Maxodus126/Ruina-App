@@ -15,7 +15,7 @@ import org.json.JSONObject
 /** what a cloud's token endpoint sent back */
 internal class OAuthTokens(val access: String, val refresh: String?, val expiresAt: Long)
 
-/** a cloud mochy signs in to on the cloud's own page in the browser, with pkce, so no secret ships inside mochy */
+/** a cloud ruina signs in to on the cloud's own page in the browser, with pkce, so no secret ships inside ruina */
 internal enum class OAuthApp(
     val kind: CloudKind,
     private val authorizeUrl: String,
@@ -27,13 +27,13 @@ internal enum class OAuthApp(
         CloudKind.Dropbox,
         authorizeUrl = "https://www.dropbox.com/oauth2/authorize",
         tokenUrl = "https://api.dropboxapi.com/oauth2/token",
-        redirectUri = "mochy-backup://dropbox",
+        redirectUri = "ruina-backup://dropbox",
     ),
     OneDrive(
         CloudKind.OneDrive,
         authorizeUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
         tokenUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/token",
-        redirectUri = "mochy-backup://onedrive",
+        redirectUri = "ruina-backup://onedrive",
     ),
     ;
 
@@ -69,7 +69,7 @@ internal enum class OAuthApp(
         "code_verifier" to verifier,
     )
 
-    // a refresh token the cloud turns down means the user removed mochy there or changed their password
+    // a refresh token the cloud turns down means the user removed ruina there or changed their password
     suspend fun refresh(refreshToken: String): OAuthTokens = token(
         rejected = CloudProblem.SignedOut,
         "grant_type" to "refresh_token",
@@ -130,7 +130,7 @@ internal enum class OAuthApp(
     }
 
     companion object {
-        // the app folder only: mochy sees its own backups and nothing else in the user's onedrive
+        // the app folder only: ruina sees its own backups and nothing else in the user's onedrive
         private const val OneDriveScope = "offline_access User.Read Files.ReadWrite.AppFolder"
 
         fun of(kind: CloudKind): OAuthApp? = entries.find { it.kind == kind }

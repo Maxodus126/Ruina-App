@@ -143,7 +143,7 @@ private fun resamplerCard(c: Context, input: StatsInput): StatCard {
     )
 }
 
-// mochy's own filter did the work, so android's mixer is handed the rate it already runs at
+// ruina's own filter did the work, so android's mixer is handed the rate it already runs at
 private fun mochyResamplerCard(c: Context, d: StreamDetails, effects: EffectsSnapshot): StatCard = StatCard(
     title = c.t(R.string.pc_stat_resampler),
     lines = listOfNotNull(

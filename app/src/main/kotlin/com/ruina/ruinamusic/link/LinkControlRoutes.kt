@@ -152,7 +152,7 @@ internal class LinkControlRoutes(
             .put("styles", JSONArray(styles.map { JSONObject().put("name", it.name).put("label", it.selectorName) }))
     }
 
-    // the device's media volume as a share of its range, the one its own volume keys move; a tv with a fixed volume gives mochy's own instead
+    // the device's media volume as a share of its range, the one its own volume keys move; a tv with a fixed volume gives ruina's own instead
     private fun volumeOf(connection: PlayerConnection): Double {
         val player = connection.player
         val info = player.deviceInfo

@@ -56,7 +56,7 @@ internal object SkinPlayerParser {
         return SkinVariant(id, v.string("name")?.take(40) ?: id, player.copy(id = parsed.id, name = parsed.name, editor = parsed.editor), values)
     }
 
-    /** null when it has no block mochy knows; shaders only count from a zip, the same as a glass */
+    /** null when it has no block ruina knows; shaders only count from a zip, the same as a glass */
     fun player(o: JsonObject, fallbackName: String, fromZip: Boolean): SkinPlayer? {
         val reader = Reader(fromZip, styleSheet(o["styles"]), SkinAnimationParser.library(o["keyframes"]))
         val blocks = reader.blocks(o["blocks"], depth = 0)
@@ -107,10 +107,10 @@ internal object SkinPlayerParser {
         return player(JsonObject(merged), fallbackName, fromZip)?.copy(menu = emptyList(), header = emptyList())
     }
 
-    /** a module sheet: a layout of blocks in mochy's own sheet ("look": "mochy") or drawn entirely by the module */
+    /** a module sheet: a layout of blocks in ruina's own sheet ("look": "ruina") or drawn entirely by the module */
     fun sheet(id: String, o: JsonObject, fallbackName: String, fromZip: Boolean): SkinSheet? {
         val layout = player(JsonObject(o - "lyricsPage" - "queuePage"), fallbackName, fromZip) ?: return null
-        val look = if (o.string("look")?.lowercase() == "own" || o.string("style")?.lowercase() == "own") SheetLook.Own else SheetLook.Mochy
+        val look = if (o.string("look")?.lowercase() == "own" || o.string("style")?.lowercase() == "own") SheetLook.Own else SheetLook.Ruina
         return SkinSheet(
             id = id,
             look = look,
@@ -123,7 +123,7 @@ internal object SkinPlayerParser {
         )
     }
 
-    /** a look's mini player: blocks in a row over the pill, and no background of its own unless it names one, so mochy's glass shows */
+    /** a look's mini player: blocks in a row over the pill, and no background of its own unless it names one, so ruina's glass shows */
     fun mini(o: JsonObject, fallbackName: String, fromZip: Boolean): SkinPlayer? {
         val parsed = player(o, fallbackName, fromZip) ?: return null
         return parsed.copy(
@@ -188,7 +188,7 @@ internal object SkinPlayerParser {
         }
     }
 
-    /** one of mochy's controls by "action", else a sheet, route, link, page or search */
+    /** one of ruina's controls by "action", else a sheet, route, link, page or search */
     fun target(o: JsonObject): SkinTarget? =
         buttonKind(o.string("action"))?.let(SkinTarget::Control) ?: SkinParser.actionTarget(o)?.let(SkinTarget::Action)
 
@@ -587,7 +587,7 @@ internal object SkinPlayerParser {
             return SkinPictureSource.Asset(raw)
         }
 
-        // { "type": "bottomBar", "style": "cards", "glass": true } or "pills", or mochy's own "volume"
+        // { "type": "bottomBar", "style": "cards", "glass": true } or "pills", or ruina's own "volume"
         private fun bottomBar(o: JsonObject): SkinBlock {
             val kind = when (o.string("style")?.lowercase()) {
                 "pills", "pill", "buttons" -> BottomBarKind.Pills
@@ -707,7 +707,7 @@ internal object SkinPlayerParser {
             return trimmed.takeIf { ext in SkinFiles.SurfaceAssetKinds }
         }
 
-        // the lyrics' fill and effect, "shader" or a plain file name, with the lyrics' own uniforms kept for mochy
+        // the lyrics' fill and effect, "shader" or a plain file name, with the lyrics' own uniforms kept for ruina
         private fun lyricShader(element: JsonElement?): SkinShaderSource? {
             if (!fromZip) return null
             val o = (element as? JsonObject) ?: (element as? JsonPrimitive)?.contentOrNull?.let { JsonObject(mapOf("shader" to JsonPrimitive(it))) } ?: return null
@@ -843,7 +843,7 @@ internal object SkinPlayerParser {
     private val Ambient = SkinBackground.Player(PlayerBackgroundStyle.AMBIENT)
     private val BlurredCover = SkinBackground.Player(PlayerBackgroundStyle.APPLE_MUSIC)
     private val ShaderKinds = listOf(".agsl", ".sksl")
-    // the loops a cover can play: videos mochy streams itself, and pictures android animates
+    // the loops a cover can play: videos ruina streams itself, and pictures android animates
     private val LoopFile = Regex("""\.(mp4|webm|m3u8|gif|webp)$""", RegexOption.IGNORE_CASE)
     private const val MaxMedia = 4
     private const val MaxBlocks = 40
@@ -869,9 +869,9 @@ internal object SkinPlayerParser {
     private val NextCoverToken = Regex("""\{next([1-9]|10)?cover\}""", RegexOption.IGNORE_CASE)
     // a sub-style adds to these by name instead of replacing them whole
     private val MergedKeys = listOf("styles", "keyframes")
-    // "style": "mochy" on lyrics or a queue puts mochy's own in the module's layout
-    private val MochyStyles = setOf("mochy", "page", "full")
-    // what mochy hands every player shader itself
+    // "style": "ruina" on lyrics or a queue puts ruina's own in the module's layout
+    private val MochyStyles = setOf("ruina", "page", "full")
+    // what ruina hands every player shader itself
     val PlayerUniforms = setOf(
         "size", "time", "progress", "level", "bass", "mid", "treble", "playing", "density", "played", "remaining", "cover", "accent",
         "line", "lineCount", "lineProgress", "wordProgress", "singing", "position", "duration",

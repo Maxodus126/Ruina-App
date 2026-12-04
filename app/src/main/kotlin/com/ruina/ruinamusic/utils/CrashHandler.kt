@@ -44,7 +44,7 @@ class CrashHandler private constructor(
         }.toString()
 
         return buildString {
-            appendLine("mochy Crash Report")
+            appendLine("ruina Crash Report")
             appendLine("=".repeat(50))
             appendLine()
             appendLine("Manufacturer: ${Build.MANUFACTURER}")
@@ -65,7 +65,7 @@ class CrashHandler private constructor(
         const val LAST_CRASH_FILE = "last_crash.txt"
 
         private val AuthHeaderPattern = Regex(
-            """(?i)(Authorization|Proxy-Authorization|X-Mochy-Auth|X-Mochy-Key)\s*[:=]\s*([^\r\n,]+)""",
+            """(?i)(Authorization|Proxy-Authorization|X-Ruina-Auth|X-Ruina-Key)\s*[:=]\s*([^\r\n,]+)""",
         )
         private val BearerOrBasicPattern = Regex(
             """(?i)\b(Bearer|Basic|Token|SAPISIDHASH|DeepL-Auth-Key)\s+[A-Za-z0-9._~+/=-]{6,}""",

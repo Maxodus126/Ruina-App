@@ -70,8 +70,8 @@
         <package android:name="com.whatsapp.w4b" />
         <package android:name="com.facebook.katana" />
         <!-- the migration sheet looks for the new mochy, its own app from 10.0.0 on (MoveToNewMochyViewModel) -->
-        <package android:name="com.mochy.ruinamusic" />
-        <package android:name="com.mochy.ruinamusic.debug" />
+        <package android:name="com.ruina.ruinamusic" />
+        <package android:name="com.ruina.ruinamusic.debug" />
     </queries>
     <application
         android:name=".App"
@@ -87,7 +87,7 @@
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="false"
-        android:theme="@style/Theme.mochy"
+        android:theme="@style/Theme.ruina"
         tools:targetApi="tiramisu">
         <uses-library
             android:name="org.apache.http.legacy"
@@ -96,7 +96,7 @@
         <activity
             android:name=".ui.screens.CrashActivity"
             android:exported="false"
-            android:theme="@style/Theme.mochy"
+            android:theme="@style/Theme.ruina"
             android:excludeFromRecents="true"
             android:process=":crash" />
 
@@ -106,7 +106,7 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode"
-            android:theme="@style/Theme.mochy"
+            android:theme="@style/Theme.ruina"
             android:windowSoftInputMode="adjustNothing">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1072,7 +1072,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="mochy-backup" />
+                <data android:scheme="ruina-backup" />
             </intent-filter>
         </activity>
 
@@ -1091,7 +1091,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="mochy-modules" android:host="signed-in" />
+                <data android:scheme="ruina-modules" android:host="signed-in" />
             </intent-filter>
         </activity>
 
@@ -1114,7 +1114,7 @@
 
         <!-- mochy's own android auto screens: tabs, lists, the player and lyrics, all from google's car templates -->
         <service
-            android:name=".car.MochyCarAppService"
+            android:name=".car.RuinaCarAppService"
             android:exported="true"
             tools:ignore="ExportedService">
             <intent-filter>

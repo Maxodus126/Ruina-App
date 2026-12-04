@@ -594,7 +594,7 @@ private fun CardButton(
     }
 }
 
-// the module style a card stands for: module cards follow mochy's own, one for each module style in order
+// the module style a card stands for: module cards follow ruina's own, one for each module style in order
 private fun moduleStyleAt(styles: List<PlayerStyle>, index: Int): com.ruina.ruinamusic.modules.skin.ModuleStyle? {
     val first = styles.indexOf(PlayerStyle.MODULE).takeIf { it >= 0 } ?: return null
     return com.ruina.ruinamusic.modules.skin.ActiveSkin.styles.getOrNull(index - first)

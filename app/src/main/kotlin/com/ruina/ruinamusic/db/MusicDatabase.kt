@@ -165,7 +165,7 @@ abstract class InternalDatabase : RoomDatabase() {
     abstract val speedDialDao: SpeedDialDao
 
     companion object {
-        const val DB_NAME = "mochy.db"
+        const val DB_NAME = "ruina.db"
 
         fun newInstance(context: Context): MusicDatabase =
             MusicDatabase(

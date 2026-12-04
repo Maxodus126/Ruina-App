@@ -530,10 +530,10 @@ private fun DirectUsbCard(
     }
 }
 
-// mochy's own way to the dac, or libusb for one that clicks, stays silent or won't start with it
+// ruina's own way to the dac, or libusb for one that clicks, stays silent or won't start with it
 @Composable
 private fun UsbDriverPicker() {
-    val (driverName, onDriver) = rememberPreference(UsbDriverKey, defaultValue = UsbDriver.MOCHY.name)
+    val (driverName, onDriver) = rememberPreference(UsbDriverKey, defaultValue = UsbDriver.RUINA.name)
     val drivers = UsbDriver.entries
     val picked = drivers.indexOfFirst { it.name == driverName }.coerceAtLeast(0)
     Column(Modifier.padding(horizontal = 6.dp, vertical = 6.dp)) {

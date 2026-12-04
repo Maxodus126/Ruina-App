@@ -1,4 +1,4 @@
-// a look module's own nav bar: its tabs and pictures, its marker for the lit tab, its colours and shader over mochy's glass, and its tabs' animations, sized to the screen it was made for (docs/wiki, your own nav bar)
+// a look module's own nav bar: its tabs and pictures, its marker for the lit tab, its colours and shader over ruina's glass, and its tabs' animations, sized to the screen it was made for (docs/wiki, your own nav bar)
 
 package com.ruina.ruinamusic.ui.component
 
@@ -73,7 +73,7 @@ import com.ruina.ruinamusic.ui.player.styles.ScaledContent
 import com.ruina.ruinamusic.ui.screens.Screens
 import com.ruina.ruinamusic.ui.screens.settings.modules.modulePageRoute
 
-/** one tab as the bar draws it: what it opens, and the mochy tab behind it when it's one of those */
+/** one tab as the bar draws it: what it opens, and the ruina tab behind it when it's one of those */
 private class BarSlot(val tab: SkinBarTab, val screen: Screens?)
 
 @Composable
@@ -100,7 +100,7 @@ internal fun ModuleNavBar(
             }
         }
     }
-    // a module page that's one of the tabs lights it; anywhere else the mochy tab or route it belongs to does
+    // a module page that's one of the tabs lights it; anywhere else the ruina tab or route it belongs to does
     val selectedIndex = slots.indexOfFirst { (it.tab.target as? BarTarget.Page)?.let { p -> "$moduleId/${p.id}" == currentPage } == true }
         .takeIf { it >= 0 }
         ?: slots.indexOfFirst { (it.tab.target as? BarTarget.Route)?.route == selectedTabRoute && currentPage == null }
@@ -178,7 +178,7 @@ internal fun ModuleNavBar(
     }
 }
 
-/** one tab: its picture (the module's, or mochy's own), its words, and the keyframes it plays when pressed, lit and while lit */
+/** one tab: its picture (the module's, or ruina's own), its words, and the keyframes it plays when pressed, lit and while lit */
 @Composable
 private fun RowScope.BarTabView(
     slot: BarSlot,
@@ -243,7 +243,7 @@ private fun RowScope.BarTabView(
     }
 }
 
-// the unlit picture with the lit one fading in over it; mochy's own icons are always tinted, a module's only when the bar names colours
+// the unlit picture with the lit one fading in over it; ruina's own icons are always tinted, a module's only when the bar names colours
 @Composable
 private fun TabPicture(slot: BarSlot, bar: SkinBar, active: ActiveBar, lit: () -> Float, unlit: Color, shown: Color, label: String?) {
     val size = bar.iconSize
@@ -359,7 +359,7 @@ internal fun SkinColor.onChrome(accent: Color, values: Map<String, String>): Col
 private fun routeFallbackIcon(target: BarTarget): Int = when (target) {
     is BarTarget.Page -> R.drawable.puzzle
     is BarTarget.Route -> when {
-        target.route.startsWith("mochy_settings") || target.route.endsWith("_settings") -> R.drawable.settings
+        target.route.startsWith("ruina_settings") || target.route.endsWith("_settings") -> R.drawable.settings
         target.route == "audio_lab" || target.route == "equalizer" -> R.drawable.equalizer
         target.route == "history" -> R.drawable.music_history
         target.route == "stats" -> R.drawable.trending_up
@@ -373,6 +373,6 @@ private fun routeFallbackIcon(target: BarTarget): Int = when (target) {
     is BarTarget.Tab -> R.drawable.home_filled
 }
 
-// the tallest a bar can be and still fit the room mochy keeps for it
+// the tallest a bar can be and still fit the room ruina keeps for it
 private val MaxBarHeight: Dp = 64.dp
 private const val UnlitAlpha = 0.7f

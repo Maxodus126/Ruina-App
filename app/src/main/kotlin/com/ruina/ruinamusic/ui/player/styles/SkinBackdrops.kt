@@ -1,4 +1,4 @@
-// what a module's player draws behind its blocks: one of mochy's backgrounds, colours, a picture or its own shader, with more layers stacked on top
+// what a module's player draws behind its blocks: one of ruina's backgrounds, colours, a picture or its own shader, with more layers stacked on top
 
 package com.ruina.ruinamusic.ui.player.styles
 

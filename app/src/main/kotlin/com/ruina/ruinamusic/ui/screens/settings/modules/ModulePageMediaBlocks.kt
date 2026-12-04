@@ -587,7 +587,7 @@ private fun SongTile(
     }
 }
 
-/** opens Mochy's real SongMenu (if tracked in DB) or YouTubeSongMenu fallback */
+/** opens Ruina's real SongMenu (if tracked in DB) or YouTubeSongMenu fallback */
 internal fun openSongMenuSheet(
     song: MediaMetadata,
     database: MusicDatabase,
@@ -1138,7 +1138,7 @@ internal fun PageLyricsBlock(block: PageBlock.Lyrics, page: PageContext) {
     )
 }
 
-/** interactive search field submitting directly to Mochy's search screen */
+/** interactive search field submitting directly to Ruina's search screen */
 @Composable
 internal fun PageSearchBarBlock(block: PageBlock.SearchBar, page: PageContext, glass: GlassState?) {
     var query by remember { mutableStateOf("") }

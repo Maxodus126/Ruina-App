@@ -39,7 +39,7 @@ internal class ManifestSettings(manifest: WebModuleManifest, skip: Set<String> =
 /** a slider's ends and its notch, [step] null for a smooth one */
 data class FieldRange(val start: Float, val end: Float, val step: Float?)
 
-/** a module whose settings include sliders, which mochy draws from its manifest; the module api itself only knows text, lists and switches */
+/** a module whose settings include sliders, which ruina draws from its manifest; the module api itself only knows text, lists and switches */
 internal interface FieldRanges {
     val ranges: Map<String, FieldRange>
 }

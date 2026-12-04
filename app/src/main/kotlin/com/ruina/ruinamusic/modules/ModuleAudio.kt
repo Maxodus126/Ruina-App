@@ -1,4 +1,4 @@
-// the mixer effects a module brings: liveprog scripts from its own files, and for a module signed with mochy's key a native library (modules/api/native/mochy_fx.h)
+// the mixer effects a module brings: liveprog scripts from its own files, and for a module signed with ruina's key a native library (modules/api/native/mochy_fx.h)
 
 package com.ruina.ruinamusic.modules
 
@@ -65,7 +65,7 @@ internal class ModuleAudio(
         return runCatching { file.readText() }.getOrNull()
     }
 
-    // only a module with its own code has a native folder, and that code is signed with mochy's key
+    // only a module with its own code has a native folder, and that code is signed with ruina's key
     private fun nativeKinds(library: String): List<FxKind> {
         val dir = nativeDir ?: return emptyList()
         if ('/' in library || '\\' in library || library.startsWith(".") || !library.endsWith(".so")) return emptyList()

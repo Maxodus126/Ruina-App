@@ -50,7 +50,7 @@ private const val MiuiShowWhenLockedOp = 10020
 private val PromptShape = RoundedCornerShape(24.dp)
 private val PromptFill = Color(0xFF1C1C1E)
 
-// whether the phone lets mochy stand over the lock screen; only miui and hyperos ever say no
+// whether the phone lets ruina stand over the lock screen; only miui and hyperos ever say no
 internal fun canShowOnLockScreen(context: Context): Boolean {
     if (!LockScreenSupported || !isMiui) return true
     return try {

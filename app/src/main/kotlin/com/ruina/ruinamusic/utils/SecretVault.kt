@@ -114,7 +114,7 @@ object SecretVault {
         if (cached != null && cached.first === master) return cached.second
         val mac = Mac.getInstance("HmacSHA256")
         mac.init(SecretKeySpec(master, "HmacSHA256"))
-        val derived = mac.doFinal("mochy-vault-v2:$domain".toByteArray(Charsets.UTF_8))
+        val derived = mac.doFinal("ruina-vault-v2:$domain".toByteArray(Charsets.UTF_8))
         val key = SecretKeySpec(derived, "AES")
         domainKeys[domain] = master to key
         return key

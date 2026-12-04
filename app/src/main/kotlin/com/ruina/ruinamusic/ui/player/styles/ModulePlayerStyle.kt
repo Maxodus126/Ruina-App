@@ -135,14 +135,14 @@ internal class SkinContext(
     val queue: SkinQueue? = null,
     /** where the lyrics are this frame, for the lyrics placeholders, clocks, events and shaders */
     val lyricClock: LyricClock,
-    /** how much bigger than mochy's own dp the blocks are drawn */
+    /** how much bigger than ruina's own dp the blocks are drawn */
     val scale: Float = 1f,
     /** the player editor, while it can come up over this player */
     val editor: ModuleEditorState? = null,
     /** the song's facts for {about}, {genres} and friends, null when no text names them */
     val songInfo: SkinSongInfo? = null,
 ) {
-    /** a size that stays mochy's own however the blocks are scaled, for what lines up with the chevron */
+    /** a size that stays ruina's own however the blocks are scaled, for what lines up with the chevron */
     fun fixed(size: Dp): Dp = size / scale
 
     fun color(color: SkinColor): Color = when (color) {
@@ -275,7 +275,7 @@ internal fun ModulePlayerStyle(actions: StyleActions, modifier: Modifier, previe
     }
 }
 
-// the menuButton's own art, size, corner and ring, or null for mochy's plain arrow
+// the menuButton's own art, size, corner and ring, or null for ruina's plain arrow
 @Composable
 private fun rememberChevronArt(button: SkinMenuButton, context: SkinContext): ChevronArt? {
     val ink = button.color?.let(context::color)
@@ -298,7 +298,7 @@ private fun rememberChevronArt(button: SkinMenuButton, context: SkinContext): Ch
     }
 }
 
-/** everything inside drawn [factor] times mochy's own size: every dp and sp, so a layout made for one screen fits another */
+/** everything inside drawn [factor] times ruina's own size: every dp and sp, so a layout made for one screen fits another */
 @Composable
 internal fun ScaledContent(factor: Float, content: @Composable () -> Unit) {
     if (factor == 1f) {
@@ -430,7 +430,7 @@ internal fun ColumnScope.ColumnBlocks(blocks: List<SkinBlock>, context: SkinCont
             plain is SkinBlock.Space && plain.grow -> Spacer(Modifier.weight(1f))
             plain is SkinBlock.Space -> Spacer(Modifier.height(plain.size))
             surfaceFills && fills(block) -> Block(block, context, Modifier.weight(1f), inRow = false)
-            // a scroll box, mochy's lyrics or mochy's queue with no height takes the room left, or a height of its own where nothing grows
+            // a scroll box, ruina's lyrics or ruina's queue with no height takes the room left, or a height of its own where nothing grows
             plain.fillsColumn && grow -> Block(block, context, Modifier.weight(1f), inRow = false)
             plain.fillsColumn -> Block(block, context, Modifier.height(FillHeightWhenScrolling), inRow = false)
             else -> Block(block, context, Modifier, inRow = false)

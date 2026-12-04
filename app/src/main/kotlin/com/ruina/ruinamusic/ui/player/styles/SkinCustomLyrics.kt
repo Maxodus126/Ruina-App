@@ -374,7 +374,7 @@ private fun LyricTranslation(line: LyricsEntry, textStyle: TextStyle, color: Col
 private fun lyricProgram(context: SkinContext, source: SkinShaderSource): SkinProgram? =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) ActiveSkin.shader(context.skin.moduleId, source.file)?.takeIf { it.isNative } else null
 
-// a row's fill: mochy's uniforms, how far it is from the sung line and how far it's sung, then the module's own
+// a row's fill: ruina's uniforms, how far it is from the sung line and how far it's sung, then the module's own
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.setRowUniforms(program: SkinProgram, source: SkinShaderSource?, context: SkinContext, distance: Float, progress: Float) {
     val shader = program.shader

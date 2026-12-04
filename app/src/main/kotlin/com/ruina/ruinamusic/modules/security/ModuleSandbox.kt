@@ -170,22 +170,22 @@ internal object SafeModuleRoutes {
         "history", "stats", "explore", "mood_and_genres", "new_release", "local_genre",
         "section_detail", "coming_soon",
         // safe settings destinations
-        "mochy_settings", "audio_lab", "equalizer", "audio_fx", "audio_stage", "audio_quality",
+        "ruina_settings", "audio_lab", "equalizer", "audio_fx", "audio_stage", "audio_quality",
         "audio_pass", "crossmix_settings", "playback_settings", "now_playing_settings",
         "general_settings", "customisation_settings", "gesture_settings", "storage_settings",
         "integrations", "modules", "module_browser",
     )
 
     val SafeSettingsRoutes = setOf(
-        "mochy_settings", "audio_lab", "equalizer", "audio_fx", "audio_stage", "audio_quality",
+        "ruina_settings", "audio_lab", "equalizer", "audio_fx", "audio_stage", "audio_quality",
         "audio_pass", "crossmix_settings", "playback_settings", "now_playing_settings",
         "general_settings", "customisation_settings", "gesture_settings", "storage_settings",
         "integrations", "modules", "module_browser",
     )
 
     private val Aliases = mapOf(
-        "settings" to "mochy_settings",
-        "settings_hub" to "mochy_settings",
+        "settings" to "ruina_settings",
+        "settings_hub" to "ruina_settings",
         "customisation" to "customisation_settings",
         "customization" to "customisation_settings",
         "appearance" to "customisation_settings",
@@ -263,7 +263,7 @@ internal object SafeModuleRoutes {
 }
 
 /**
- * strict allowlist of non-sensitive mochy preference keys a custom settings page may show and toggle.
+ * strict allowlist of non-sensitive ruina preference keys a custom settings page may show and toggle.
  * accounts, cookies, passwords, tokens, proxy, backups, screenshot flags and dev tools are never here.
  */
 internal object SafeAppSettings {
@@ -345,7 +345,7 @@ internal object SafeAppSettings {
         ),
         Choice(
             "homestyle", "customisation", "Home style", "Top layout of the Home tab", HomeStyleKey,
-            default = HomeStyle.MOCHYY.name,
+            default = HomeStyle.RUINA.name,
             options = HomeStyle.entries.map { it.name to it.displayName },
         ),
         Choice(

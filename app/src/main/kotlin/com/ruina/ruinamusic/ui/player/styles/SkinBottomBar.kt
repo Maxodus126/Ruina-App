@@ -1,4 +1,4 @@
-// a module player's bottom bar: the sung line and what's next on two cards, two pills, or mochy's own volume bar, each opening the lyrics or the queue (docs/wiki, blocks)
+// a module player's bottom bar: the sung line and what's next on two cards, two pills, or ruina's own volume bar, each opening the lyrics or the queue (docs/wiki, blocks)
 
 package com.ruina.ruinamusic.ui.player.styles
 

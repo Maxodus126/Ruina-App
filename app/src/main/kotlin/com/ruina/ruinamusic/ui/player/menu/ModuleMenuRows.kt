@@ -119,7 +119,7 @@ internal fun openModuleTarget(
     }
 }
 
-// the same look as the menu's own rows, with the module's picture in place of mochy's icon when it brings one
+// the same look as the menu's own rows, with the module's picture in place of ruina's icon when it brings one
 @Composable
 private fun ModuleMenuRow(title: String, picture: Any?, enabled: Boolean, onClick: () -> Unit) {
     val alpha = if (enabled) 1f else 0.35f

@@ -1,4 +1,4 @@
-// settings → modules: a word on what modules are, mochy's bar, then the looks and the js and source modules, each list held to sort and swiped to delete
+// settings → modules: a word on what modules are, ruina's bar, then the looks and the js and source modules, each list held to sort and swiped to delete
 
 package com.ruina.ruinamusic.ui.screens.settings.modules
 
@@ -59,7 +59,7 @@ const val ModulesRoute = "modules"
 const val ModuleRoutePattern = "module/{id}"
 fun moduleRoute(id: String) = "module/${android.net.Uri.encode(id)}"
 
-/** how to make a module, the guide on mochy's wiki */
+/** how to make a module, the guide on ruina's wiki */
 const val ModuleDocsUrl = "https://maxodus126.github.io/Ruina-App/wiki/#modules-types"
 
 private val CardShape = RoundedCornerShape(26.dp)

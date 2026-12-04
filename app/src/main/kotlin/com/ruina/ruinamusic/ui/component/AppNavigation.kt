@@ -114,7 +114,7 @@ private val RouteOwners: List<Pair<String, String>> = listOf(
     "library/" to "library",
     "cipher_settings" to "settings",
     "playback_diagnostics" to "settings",
-    "mochy_settings" to "settings",
+    "ruina_settings" to "settings",
     "general_settings" to "settings",
     "playback_settings" to "settings",
     "now_playing_settings" to "settings",
@@ -246,7 +246,7 @@ fun AppNavigationBar(
     val selectedIndex = navigationItems.indexOfFirst { it.route == selectedTabRoute }
     val tabCount = navigationItems.size
     val pill = rememberNavPill(selectedIndex)
-    // a look's glass can draw its own edge and its own pill, and then mochy leaves its hairline, shadow or highlight out
+    // a look's glass can draw its own edge and its own pill, and then ruina leaves its hairline, shadow or highlight out
     val moduleGlass = rememberChromeModuleGlass()
     val density = LocalDensity.current
     val glassPill = remember(pill, tabCount, density) {

@@ -180,11 +180,11 @@ private fun RewarpIntroScene(bundle: RewarpBundle, m: Mock, seconds: () -> Float
     }
 }
 
-// the mochy mark and "Rewrap" above the year, bottom left, as the story opens and as it closes
+// the ruina mark and "Rewrap" above the year, bottom left, as the story opens and as it closes
 @Composable
 private fun HeroMark(m: Mock, density: Density, seconds: () -> Float, enterAt: Float, leaveAt: Float) {
     Icon(
-        painter = painterResource(R.drawable.ic_mochy_mark),
+        painter = painterResource(R.drawable.ic_ruina_mark),
         contentDescription = null,
         tint = Color.White.copy(alpha = 0.62f),
         modifier = Modifier

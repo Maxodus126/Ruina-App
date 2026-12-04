@@ -36,7 +36,7 @@ internal object UsbAudioDescriptors {
         val implicit: Implicit? = null,
     )
 
-    /** the capture stream an output paces itself by (implicit feedback): mochy runs it and counts what arrives */
+    /** the capture stream an output paces itself by (implicit feedback): ruina runs it and counts what arrives */
     data class Implicit(val streamingInterface: Int, val alt: Int, val endpoint: Int, val maxPacket: Int, val interval: Int, val frameBytes: Int, val rateControl: Boolean)
 
     /** the dac's own volume control on the path from the stream to its output */
@@ -300,7 +300,7 @@ internal object UsbAudioDescriptors {
     private fun planFor(dac: Dac, s: Setting, rate: Int, sourceChannels: Int): List<Plan> {
         val data = s.endpoint ?: return emptyList()
         if (data.interval !in 1..4 || data.maxPacket == 0) return emptyList()
-        // an async output with no feedback endpoint paces itself off the dac's own capture stream, which mochy runs alongside
+        // an async output with no feedback endpoint paces itself off the dac's own capture stream, which ruina runs alongside
         val implicit = if (data.isAsync && s.feedback == null) implicitFor(dac, s, rate) ?: return emptyList() else null
         // uac1 with no rate request only plays the one rate it lists
         if (!s.uac2 && !data.rateControl && s.rates != listOf(rate to rate)) return emptyList()

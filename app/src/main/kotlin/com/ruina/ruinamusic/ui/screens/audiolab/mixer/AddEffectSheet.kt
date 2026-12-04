@@ -1,4 +1,4 @@
-// the sheet behind add effect: mochy's own effects by kind, liveprog scripts, then what each module brings
+// the sheet behind add effect: ruina's own effects by kind, liveprog scripts, then what each module brings
 
 package com.ruina.ruinamusic.ui.screens.audiolab.mixer
 

@@ -1,4 +1,4 @@
-// what a module page that took one of mochy's pages over knows about it: the playlist's, album's, artist's or library's name, picture, editorial banner, bio and items
+// what a module page that took one of ruina's pages over knows about it: the playlist's, album's, artist's or library's name, picture, editorial banner, bio and items
 
 package com.ruina.ruinamusic.ui.screens.settings.modules
 
@@ -100,7 +100,7 @@ class PageSubject(
     }
 }
 
-/** the subject for a page taking over [name], loaded the way mochy's own page for it loads */
+/** the subject for a page taking over [name], loaded the way ruina's own page for it loads */
 @Composable
 internal fun rememberPageSubject(name: String, entry: NavBackStackEntry): PageSubject {
     val args = remember(entry) {

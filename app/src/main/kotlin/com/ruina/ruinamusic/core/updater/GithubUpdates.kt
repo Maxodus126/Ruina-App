@@ -87,7 +87,7 @@ private const val CacheTtlMillis = 15L * 60L * 1000L
 // older releases in this repo are the app under its old id, so "downgrade" to one would add a second app instead
 private val FirstReleaseWithThisId = FullVersion(major = 8, minor = 2, patch = 3)
 
-// from 10.0.0 on the releases are the new mochy (byos, com.mochy.ruinamusic), a separate app this one can't update into, so only the migration sheet looks at them
+// from 10.0.0 on the releases are the new ruina (byos, com.ruina.ruinamusic), a separate app this one can't update into, so only the migration sheet looks at them
 private val FirstNewMochyRelease = FullVersion(major = 10, minor = 0, patch = 0)
 
 /** A release with the version it was parsed to, so it can be compared without parsing again. */
@@ -134,7 +134,7 @@ suspend fun getLatestRelease(channel: UpdateChannel, force: Boolean = false): Re
         list.filter { it.inChannel(channel) && it.version.copy(buildNumber = 0) < FirstNewMochyRelease }.maxByOrNull { it.version }?.release
     }
 
-/** the newest new mochy on [channel], null while there's none out yet */
+/** the newest new ruina on [channel], null while there's none out yet */
 suspend fun getNewMochyRelease(channel: UpdateChannel, force: Boolean = false): Result<GithubRelease?> =
     getReleases(force).map { list ->
         list.filter { it.inChannel(channel) && it.version.copy(buildNumber = 0) >= FirstNewMochyRelease }.maxByOrNull { it.version }?.release

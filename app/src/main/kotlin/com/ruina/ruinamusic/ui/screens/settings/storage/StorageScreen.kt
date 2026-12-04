@@ -1,4 +1,4 @@
-// settings → storage: how much room mochy takes on each drive, the cache limit, clearing things, where things are saved and exporting songs
+// settings → storage: how much room ruina takes on each drive, the cache limit, clearing things, where things are saved and exporting songs
 
 package com.ruina.ruinamusic.ui.screens.settings.storage
 
@@ -68,7 +68,7 @@ fun StorageScreen(navController: NavController, viewModel: StorageViewModel = hi
     LaunchedEffect(downloads?.size) { viewModel.measure() }
 
     SubSettingsScaffold(title = stringResource(R.string.storage), onBack = { navController.navigateUp() }) {
-        // one overall card per drive mochy keeps things on, the phone first
+        // one overall card per drive ruina keeps things on, the phone first
         val drives = usage?.drives
         if (drives == null) {
             OverallCard(null)
@@ -111,9 +111,9 @@ private fun SectionText(text: String) {
 @Composable
 private fun headline(usage: StorageUsage): String =
     if (usage.drives.size == 1) {
-        stringResource(R.string.storage_uses, percentOf(usage.mochy, usage.phone.total), formatSize(usage.mochy))
+        stringResource(R.string.storage_uses, percentOf(usage.ruina, usage.phone.total), formatSize(usage.ruina))
     } else {
-        stringResource(R.string.storage_uses_drives, formatSize(usage.mochy), usage.drives.size)
+        stringResource(R.string.storage_uses_drives, formatSize(usage.ruina), usage.drives.size)
     }
 
 // like 1.4%, or <0.1% for a sliver, so a small app never reads as using nothing
@@ -137,7 +137,7 @@ private fun OverallCard(drive: DriveUsage?) {
         Spacer(Modifier.height(14.dp))
         UsageBar(
             parts = listOf(
-                BarPart(MochyGreen, drive?.mochy ?: 0),
+                BarPart(MochyGreen, drive?.ruina ?: 0),
                 BarPart(OthersGrey, drive?.othersUsed ?: 0),
             ),
             total = drive?.total ?: 0,
@@ -171,7 +171,7 @@ private fun BreakdownCard(usage: StorageUsage?) {
                 BarPart(CoversYellow, usage?.localCovers ?: 0),
                 BarPart(AppDataBlue, usage?.appData ?: 0),
             ),
-            total = usage?.mochy ?: 0,
+            total = usage?.ruina ?: 0,
         )
         Spacer(Modifier.height(16.dp))
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {

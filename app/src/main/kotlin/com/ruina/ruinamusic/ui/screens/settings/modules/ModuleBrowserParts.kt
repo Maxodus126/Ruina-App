@@ -75,7 +75,7 @@ internal fun moduleTransitionKey(postId: String) = "module-$postId"
 /** what a module's button says: it can be added, a newer one is out, it's already in, it's paid and not theirs yet, a web page to open, or a pack to look inside */
 enum class BrowserAction { Add, Update, Added, Locked, Open, View }
 
-/** the signed-in person's avatar, with a dot that's green while they're in mochy's bar */
+/** the signed-in person's avatar, with a dot that's green while they're in ruina's bar */
 @Composable
 internal fun AccountChip(person: FeedPerson, modifier: Modifier = Modifier) {
     Row(

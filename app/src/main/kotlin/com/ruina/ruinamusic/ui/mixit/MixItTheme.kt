@@ -9,7 +9,7 @@ import kotlin.math.roundToInt
 
 /**
  * Studio palette & lightweight formatting helpers for Mix It.
- * Warm DJ amber-gold accents over deep obsidian surfaces, matching Mochy's dark glass aesthetic.
+ * Warm DJ amber-gold accents over deep obsidian surfaces, matching Ruina's dark glass aesthetic.
  */
 internal object MixItColors {
     val SheetSurface = Color(0xFF101013)

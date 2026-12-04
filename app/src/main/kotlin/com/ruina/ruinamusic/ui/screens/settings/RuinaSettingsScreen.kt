@@ -72,7 +72,7 @@ import com.ruina.ruinamusic.utils.rememberPreference
 internal val BubbleColor = Color(0xFF1C1C1E)
 private val SelectedBubbleColor = Color(0xFF3A3A3E)
 
-// the header holds the mochy mark with the big "Settings" under it, taller than search's title-only header
+// the header holds the ruina mark with the big "Settings" under it, taller than search's title-only header
 private val SettingsTitleBlockHeight = 88.dp
 private val SettingsMarkSize = 32.dp
 internal val IconBgColor = Color(0xFF333338)
@@ -126,7 +126,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
     val showContent by remember { derivedStateOf { contentAlpha > 0.001f } }
 
     val customBg = ActiveSkin.appBackground?.let { bg ->
-        bg.background.screens.isEmpty() || "mochy_settings" in bg.background.screens || "settings" in bg.background.screens
+        bg.background.screens.isEmpty() || "ruina_settings" in bg.background.screens || "settings" in bg.background.screens
     } == true
 
     Box(
@@ -335,7 +335,7 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
         }
         }
 
-        // Top bar: Mochy mark + "Settings" title slide away on scroll (progressive glass blur
+        // Top bar: Ruina mark + "Settings" title slide away on scroll (progressive glass blur
         // behind the gradient, matching Library/Search) while the search field glides up to sit
         // beside the profile avatar.
         SearchGlassTopBar(
@@ -347,8 +347,8 @@ fun MochySettingsScreen(navController: NavController, pane: SettingsPane? = null
             titleContent = {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_mochy_mark),
-                        contentDescription = "Mochy",
+                        painter = painterResource(R.drawable.ic_ruina_mark),
+                        contentDescription = "Ruina",
                         tint = Color.White,
                         modifier = Modifier.size(SettingsMarkSize),
                     )

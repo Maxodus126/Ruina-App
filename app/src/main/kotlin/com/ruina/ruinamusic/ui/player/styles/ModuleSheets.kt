@@ -1,4 +1,4 @@
-// a module's own sheets over the player: in mochy's sheet, or drawn entirely the module's way, any player block inside (docs/wiki, module sheets)
+// a module's own sheets over the player: in ruina's sheet, or drawn entirely the module's way, any player block inside (docs/wiki, module sheets)
 
 package com.ruina.ruinamusic.ui.player.styles
 
@@ -97,12 +97,12 @@ internal fun ModuleSheetHost(actions: StyleActions, playerOpen: () -> Boolean) {
     key(request) {
         when (sheet.look) {
             SheetLook.Own -> OwnSheet(request, sheet, module, actions)
-            SheetLook.Mochy -> MochySheet(request, sheet, module, actions)
+            SheetLook.Ruina -> MochySheet(request, sheet, module, actions)
         }
     }
 }
 
-// in mochy's own sheet, with its handle, its drag and the look module's sheet colours; the blocks sit where mochy's rows would
+// in ruina's own sheet, with its handle, its drag and the look module's sheet colours; the blocks sit where ruina's rows would
 @Composable
 private fun MochySheet(request: ModuleSheetRequest, sheet: SkinSheet, module: ActiveModuleSheets, actions: StyleActions) {
     val menuState = LocalMenuState.current
@@ -128,7 +128,7 @@ private fun ColumnScope.MochySheetBlocks(sheet: SkinSheet, module: ActiveModuleS
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(if (fixed != null) Modifier.height(screen * fixed) else Modifier)
-                    // a sheet that fits its blocks still scrolls once they're taller than the room mochy's sheet has
+                    // a sheet that fits its blocks still scrolls once they're taller than the room ruina's sheet has
                     .then(if (fixed == null || layout.scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier)
                     .padding(horizontal = layout.padding, vertical = 8.dp),
                 horizontalAlignment = layout.align.horizontal,

@@ -7,14 +7,14 @@ import androidx.compose.ui.unit.Dp
 
 @Immutable
 data class SkinBar(
-    /** the tabs in order; empty keeps mochy's own four */
+    /** the tabs in order; empty keeps ruina's own four */
     val tabs: List<SkinBarTab>,
     val height: Dp,
     /** room between the bar and the screen's sides */
     val side: Dp,
     /** null keeps the bar a stadium */
     val corner: Dp?,
-    /** mochy's frost, or the look's own glass, behind everything else */
+    /** ruina's frost, or the look's own glass, behind everything else */
     val glass: Boolean,
     /** colours over the glass, or instead of it */
     val fill: List<SkinColor>,
@@ -38,7 +38,7 @@ data class SkinBar(
     val size: SkinSize,
 )
 
-/** one tab: one of mochy's pages or one of the module's own, its pictures (unlit and lit) and its words */
+/** one tab: one of ruina's pages or one of the module's own, its pictures (unlit and lit) and its words */
 @Immutable
 data class SkinBarTab(val target: BarTarget, val icon: String?, val iconOn: String?, val label: String?)
 
@@ -47,13 +47,13 @@ sealed interface BarTarget {
     /** home, search, library or settings */
     data class Tab(val route: String) : BarTarget
     data class Page(val id: String) : BarTarget
-    /** an allowlisted safe Mochy route (e.g. history, stats, mochy_settings, audio_lab, auto_playlist/liked) */
+    /** an allowlisted safe Ruina route (e.g. history, stats, ruina_settings, audio_lab, auto_playlist/liked) */
     data class Route(val route: String) : BarTarget
 }
 
 enum class BarLabels { Never, Selected, Always }
 
-/** what marks the lit tab: mochy's pill, a dot or a line under it, a soft glow, or nothing when the shader draws it */
+/** what marks the lit tab: ruina's pill, a dot or a line under it, a soft glow, or nothing when the shader draws it */
 @Immutable
 data class BarIndicator(val kind: IndicatorKind, val color: SkinColor?, val corner: Dp?)
 

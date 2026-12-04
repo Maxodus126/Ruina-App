@@ -128,7 +128,7 @@ class CloudBackupManager @Inject constructor(
 
     fun messageOf(error: Throwable): String = when (error) {
         is CloudException -> messageOf(error.problem)
-        // the importer's own messages already say what to do, like updating mochy first
+        // the importer's own messages already say what to do, like updating ruina first
         is TransferException -> error.message ?: messageOf(CloudProblem.Busy)
         is IOException -> messageOf(CloudProblem.Offline)
         else -> messageOf(CloudProblem.Busy)

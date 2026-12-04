@@ -36,7 +36,7 @@ import com.ruina.ruinamusic.ui.screens.settings.storage.StorageRoute
 import com.ruina.ruinamusic.ui.theme.InterFontFamily
 
 // the settings list's own route; on a wide screen it stays at the left while its pages open beside it
-const val SettingsListRoute = "mochy_settings"
+const val SettingsListRoute = "ruina_settings"
 
 // the pages that open beside the list on a wide screen; anything else (an artist, the player's equalizer from home) takes the whole width
 val SettingsPaneRoutes = setOf(
@@ -127,7 +127,7 @@ fun SettingsPanePlaceholder() {
             modifier = Modifier.padding(horizontal = 40.dp),
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_mochy_mark),
+                painter = painterResource(R.drawable.ic_ruina_mark),
                 contentDescription = null,
                 tint = Color.White.copy(alpha = 0.35f),
                 modifier = Modifier.size(40.dp),
