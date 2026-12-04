@@ -8,6 +8,7 @@ import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.graphics.Point
 import android.graphics.PointF
+import android.graphics.Rect
 import android.os.Build
 import android.view.Choreographer
 import android.view.Gravity
@@ -255,12 +256,19 @@ internal class PillWindow(
     // the pill's frame around the cover: it hangs to the right of it when docked left, to the left when docked right
     private fun place(apply: Boolean = true) {
         val left: Float = when {
-            islandMode -> ((screenSize().x - frameWidth) / 2).toFloat()
+            islandMode -> {
+                val cutoutCenterX = cutoutCenterX()
+                if (cutoutCenterX != null) {
+                    (cutoutCenterX - frameWidth / 2).toFloat().coerceAtLeast(0f)
+                } else {
+                    ((screenSize().x - frameWidth) / 2).toFloat()
+                }
+            }
             dockEnd -> coverX + cover + margin - frameWidth
             else -> coverX - margin
         }
         val top: Float = when {
-            islandMode -> if (islandFloating) screenSize().y * 0.12f else (systemBars().top + px(8.dp)).toFloat()
+            islandMode -> if (islandFloating) screenSize().y * 0.12f else (islandTopAnchor() + px(8.dp)).toFloat()
             else -> coverY - margin
         }
         val lp = compose.layoutParams
@@ -456,6 +464,44 @@ internal class PillWindow(
             top = if (status > 0) resources.getDimensionPixelSize(status) else px(24.dp),
             bottom = if (navigation > 0) resources.getDimensionPixelSize(navigation) else 0,
         )
+    }
+
+    // where an ATTACHED island should sit vertically: under the real camera cutout when one
+    // exists (so the pill hugs the punch-hole), otherwise just under the status bar.
+    private fun islandTopAnchor(): Int {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val windowInsets = windowManager.currentWindowMetrics.windowInsets
+            val cutout = windowInsets.displayCutout ?: return systemBars().top
+            val safeTop = cutout.safeInsetTop
+            // cutout.safeInsetTop is already inside the status bar; if it's real and not the
+            // whole status bar, anchor just below the punch-hole instead of below the bar.
+            if (safeTop > 0 && safeTop < systemBars().top) return safeTop
+            return systemBars().top
+        }
+        return systemBars().top
+    }
+
+    // the horizontal centre of the front camera punch-hole, when the screen has one; an
+    // ATTACHED island centres on it so it hugs the real hole instead of floating mid-bar.
+    private fun cutoutCenterX(): Int? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return null
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val cutout = windowManager.currentWindowMetrics.windowInsets.displayCutout ?: return null
+            // a centred punch-hole is one cutout spanning the notch; side punch-holes read as
+            // small rects near an edge, and centering on those would throw the pill off-screen.
+            val rects = cutout.boundingRects
+            if (rects.isEmpty()) return null
+            val screenW = screenSize().x
+            if (rects.size == 1) {
+                val r = rects[0]
+                // only treat it as a banner hole when it's clearly centred and small (a notch
+                // spans nearly the whole width instead).
+                if (r.width() < screenW / 3) return r.centerX()
+                return (screenW / 2)
+            }
+            return (screenW / 2)
+        }
+        return null
     }
 
     private fun px(value: Dp): Int = (value.value * density).roundToInt()

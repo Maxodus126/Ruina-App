@@ -241,6 +241,10 @@
     <string name="settings_dynamic_island">Dynamic Island</string>
     <string name="settings_dynamic_island_desc">A compact music pill up top, over any app</string>
     <string name="settings_dynamic_island_detail">A small pill under the camera cut-out shows what you\'re listening to, even while other apps are open. Tap it for play and pause, or hold it to open Ruina Music.</string>
+    <string name="settings_dynamic_island_permission">Fix permission for Dynamic Island</string>
+    <string name="settings_dynamic_island_permission_desc">Some phones hide the "display over other apps" switch. This opens it (or the app details page as a backup).</string>
+    <string name="settings_allow_background">Allow running in background</string>
+    <string name="settings_allow_background_desc">Some manufacturers (Xiaomi, Oppo, Vivo, Infinix and others) stop apps in the background by default. Open battery optimisation and pick "Not optimized" for Ruina Music so the player and Island keep running.</string>
     <string name="island_content">Show</string>
     <string name="island_content_cover">Cover art</string>
     <string name="island_content_eq">Equalizer</string>

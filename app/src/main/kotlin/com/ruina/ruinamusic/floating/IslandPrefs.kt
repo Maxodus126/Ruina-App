@@ -45,7 +45,15 @@ private fun askForOverlay(context: Context): Boolean {
         Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
         "package:${context.packageName}".let(android.net.Uri::parse),
     ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    return runCatching { context.startActivity(ask); true }.getOrDefault(false)
+    // some skins (ColorOS/OriginOS/HyperOS) hide the "display over other apps" page; if the
+    // intent can't open it, fall back to the app's details page so the user can still get there.
+    return runCatching { context.startActivity(ask); true }.recoverCatching {
+        val fallback = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            "package:${context.packageName}".let(android.net.Uri::parse),
+        ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(fallback); true
+    }.getOrDefault(false)
 }
 
 /** Reads the stored IslandConfig as a flow (defaults when unset). */

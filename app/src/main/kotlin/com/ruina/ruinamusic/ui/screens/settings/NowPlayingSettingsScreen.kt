@@ -1,5 +1,7 @@
 package com.ruina.ruinamusic.ui.screens.settings
 
+import android.content.Intent
+import android.provider.Settings
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -74,6 +76,29 @@ import kotlinx.coroutines.launch
 
 const val NowPlayingSettingsRoute = "now_playing_settings"
 
+// opens the overlay permission page; some skins hide it, so it falls back to the app details page
+private fun askForIslandPermission(context: android.content.Context) {
+    val ask = Intent(
+        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+        "package:${context.packageName}".let(android.net.Uri::parse),
+    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    val fallback = Intent(
+        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+        "package:${context.packageName}".let(android.net.Uri::parse),
+    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(ask) }.recoverCatching { context.startActivity(fallback) }
+}
+
+// opens the battery optimisation page where the user can whitelist the app so the player
+// isn't killed in the background on aggressive OEM skins. Never requests the exemption itself:
+// Google Play forbids that for music players, only the user may grant it.
+private fun askForBatteryWhitelist(context: android.content.Context) {
+    val intent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }
+}
+
+
 // what customize answers to when a search or the related row asks for its top bar card
 const val TopBarHighlightKey = "Top Bar on player"
 
@@ -126,6 +151,7 @@ private fun badgeItems(): List<SettingsItem> {
 
 @Composable
 private fun lyricsItems(): List<SettingsItem> {
+    val context = LocalContext.current
     val (youtubeTranslations, onYoutubeTranslationsChange) = rememberPreference(YouTubeCaptionTranslationKey, defaultValue = true)
     val (syncLyricsToVideo, onSyncLyricsToVideoChange) = rememberPreference(SyncLyricsToVideoKey, defaultValue = true)
     val (romanizeAsMain, onRomanizeAsMainChange) = rememberPreference(LyricsRomanizeAsMainKey, defaultValue = false)
@@ -194,6 +220,20 @@ private fun lyricsItems(): List<SettingsItem> {
             icon = painterResource(R.drawable.graphic_eq),
             checked = dynamicIsland,
             onCheckedChange = onDynamicIslandChange,
+        ),
+        linkItem(
+            key = "Dynamic Island permission",
+            title = stringResource(R.string.settings_dynamic_island_permission),
+            description = stringResource(R.string.settings_dynamic_island_permission_desc),
+            icon = painterResource(R.drawable.graphic_eq),
+            onClick = { askForIslandPermission(context) },
+        ),
+        linkItem(
+            key = "Allow running in background",
+            title = stringResource(R.string.settings_allow_background),
+            description = stringResource(R.string.settings_allow_background_desc),
+            icon = painterResource(R.drawable.graphic_eq),
+            onClick = { askForBatteryWhitelist(context) },
         ),
         *islandConfigRows.toTypedArray(),
         switchItem(
