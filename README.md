@@ -4,7 +4,7 @@
   <h1>🎵 Ruina Music</h1>
   <sub>A sleek, modern, open-source music player for Android. Packed with features, gorgeous to use, and completely free — no ads, no tracking, no paywalls.</sub>
   <br/>
-  <sub><em>Forked from <a href="https://github.com/realidkroo/mochy-music">Ruina Music</a> · Licensed under GPL-3.0</em></sub>
+  <sub><em>Forked from <a href="https://github.com/realidkroo/mochy-music">Mochy Music</a> · Licensed under GPL-3.0</em></sub>
 
   <br/><br/>
 
@@ -220,12 +220,12 @@ Ruina Music is an independent, unofficial project made for personal and educatio
 ---
 
 <!-- mochy-credit:start · f208ad37 -->
-## 🍴 Forking Ruina
+## 🍴 Forking Mochy
 
 Forks are welcome — that's what open source is for! Just two asks:
 
-- **Keep the credit.** If you rename it, please keep credit for this app and the other projects that made Ruina possible.
-- **Keep it free.** Ruina is not monetized and never will be. Please don't put features behind a paywall. A donation page is fine.
+- **Keep the credit.** If you rename it, please keep credit for this app and the other projects that made Mochy possible.
+- **Keep it free.** Mochy is not monetized and never will be. Please don't put features behind a paywall. A donation page is fine.
 
 <!-- mochy-credit:end -->
 
@@ -233,9 +233,9 @@ Forks are welcome — that's what open source is for! Just two asks:
 
 ## 🙏 Credits
 
-**Ruina Music** is built on the **Metrolist** framework and the **ViviMusic** lineage. We're grateful to all the upstream authors whose work made this project possible.
+**Ruina Music** is a fork of **[Mochy Music](https://github.com/realidkroo/mochy-music)** by realidkroo, which is itself a fork of **ViviMusic** and is built on the **Metrolist** framework. We're grateful to all the upstream authors whose work made this project possible.
 
-These incredible projects helped make Ruina (and therefore Ruina) a lot. Check them out too :3
+These incredible projects helped make Mochy (and therefore Ruina) a lot. Check them out too :3
 
 - **Mochy Music** by [realidkroo](https://github.com/realidkroo) ([Repository](https://github.com/realidkroo/mochy-music)) — The direct upstream this app is forked from.
 - **ViviMusic** by [vivizzz007Z](https://github.com/vivizzz007Z) ([Repository](https://github.com/vivizzz007/vivi-music)) — For the base app. This app is a fork from this project.
