@@ -171,3 +171,13 @@
 -keepclasseswithmembers class com.music.shazamkit.models.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
+
+# RuinaNotificationProvider reflects on hidden Notification.Builder methods (Android 16 live updates).
+# Keep the names so the fast path works; if any method is absent the code falls back to extras anyway.
+-keepclassmembers class android.app.Notification$Builder {
+    *** setShortCriticalText(java.lang.CharSequence);
+    *** setChronometerCountDown(boolean);
+    *** setRequestPromotedOngoing(boolean);
+    *** setPromotedOngoing(boolean);
+    *** setOngoingActivity(boolean);
+}
