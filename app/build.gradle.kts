@@ -29,8 +29,8 @@ extensions.configure<ApplicationExtension> {
         applicationId = "com.ruina.ruinamusic"
         minSdk = 24
         targetSdk = 37
-        versionCode = 91
-        versionName = "8.6.5"
+        versionCode = 92
+        versionName = "8.6.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
