@@ -28,6 +28,12 @@ CUSTOM_BUILD_INFO=""
 IS_CUSTOM_BUILD=false
 NIGHTLY_NUMBER=""
 
+# the remote releases publish to: the fork's own repo (github), never upstream Mochy (origin)
+PUBLISH_REMOTE="github"
+if ! git remote get-url github >/dev/null 2>&1; then
+    PUBLISH_REMOTE="origin"
+fi
+
 BETA_NOTICE_FILE="app/src/main/kotlin/com/ruina/ruinamusic/ui/screens/beta/BetaNoticeScreen.kt"
 
 cleanup() {
@@ -238,51 +244,51 @@ if [ "$PUBLISH_RELEASE" = true ]; then
         fi
     }
 
-    format_apk "*universal-${FLAVOR}-release.apk" "mochy-$VERSION_LABEL-universal.apk"
-    format_apk "*arm64-${FLAVOR}-release.apk" "mochy-$VERSION_LABEL-arm64-v8a.apk"
-    format_apk "*armeabi-${FLAVOR}-release.apk" "mochy-$VERSION_LABEL-armeabi-v7a.apk"
-    format_apk "*x86_64-${FLAVOR}-release.apk" "mochy-$VERSION_LABEL-x86_64.apk"
-    format_apk "*x86-${FLAVOR}-release.apk" "mochy-$VERSION_LABEL-x86.apk"
+    format_apk "*universal-${FLAVOR}-release.apk" "ruina-$VERSION_LABEL-universal.apk"
+    format_apk "*arm64-${FLAVOR}-release.apk" "ruina-$VERSION_LABEL-arm64-v8a.apk"
+    format_apk "*armeabi-${FLAVOR}-release.apk" "ruina-$VERSION_LABEL-armeabi-v7a.apk"
+    format_apk "*x86_64-${FLAVOR}-release.apk" "ruina-$VERSION_LABEL-x86_64.apk"
+    format_apk "*x86-${FLAVOR}-release.apk" "ruina-$VERSION_LABEL-x86.apk"
 
     if [ -z "$CHANGELOG_TEXT" ]; then
-        CHANGELOG_TEXT="mochy $VERSION_LABEL ($BUILD_ATTEMPT)"
+        CHANGELOG_TEXT="Ruina $VERSION_LABEL ($BUILD_ATTEMPT)"
     fi
 
     # a nightly is its own prerelease, tagged by its version, so the app's nightly channel can tell them apart
     if [ -n "$NIGHTLY_NUMBER" ]; then
         TAG="nightly-$VERSION_LABEL"
-        TITLE="Mochy $VERSION_LABEL nightly ($BUILD_ATTEMPT)"
+        TITLE="Ruina $VERSION_LABEL nightly ($BUILD_ATTEMPT)"
         echo "Publishing nightly prerelease: '$TITLE'..."
         git tag -f "$TAG" main 2>/dev/null || true
-        git push -f origin "$TAG" 2>/dev/null || true
+        git push -f "$PUBLISH_REMOTE" "$TAG" 2>/dev/null || true
         if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "$TITLE" --notes "$CHANGELOG_TEXT" --prerelease
-            gh release upload "$TAG" "$OUTPUT_DIR"/mochy-"$VERSION_LABEL"-*.apk --clobber
+            gh release upload "$TAG" "$OUTPUT_DIR"/ruina-"$VERSION_LABEL"-*.apk --clobber
         else
-            gh release create "$TAG" "$OUTPUT_DIR"/mochy-"$VERSION_LABEL"-*.apk --title "$TITLE" --notes "$CHANGELOG_TEXT" --prerelease
+            gh release create "$TAG" "$OUTPUT_DIR"/ruina-"$VERSION_LABEL"-*.apk --title "$TITLE" --notes "$CHANGELOG_TEXT" --prerelease
         fi
-        echo "Nightly published to https://github.com/realidkroo/Mochy-Music/releases/tag/$TAG"
+        echo "Nightly published to https://github.com/Maxodus126/Ruina-App/releases/tag/$TAG"
         PUBLISH_RELEASE=false
     fi
 fi
 
 if [ "$PUBLISH_RELEASE" = true ]; then
     # update dev tag
-    echo "Updating git tag 'dev' on main..."
+    echo "Updating git tag 'dev' on '$PUBLISH_REMOTE'..."
     git tag -f dev main 2>/dev/null || true
-    git push -f origin dev 2>/dev/null || true
+    git push -f "$PUBLISH_REMOTE" dev 2>/dev/null || true
 
-    TITLE="mochy $BASE_VERSION ($BUILD_ATTEMPT)"
+    TITLE="Ruina $BASE_VERSION ($BUILD_ATTEMPT)"
     echo "Publishing GitHub release: '$TITLE'..."
 
     if gh release view dev >/dev/null 2>&1; then
         gh release edit dev --title "$TITLE" --notes "$CHANGELOG_TEXT" --prerelease
-        gh release upload dev "$OUTPUT_DIR"/mochy-"$BASE_VERSION"-*.apk --clobber
+        gh release upload dev "$OUTPUT_DIR"/ruina-"$BASE_VERSION"-*.apk --clobber
     else
-        gh release create dev "$OUTPUT_DIR"/mochy-"$BASE_VERSION"-*.apk --title "$TITLE" --notes "$CHANGELOG_TEXT" --prerelease
+        gh release create dev "$OUTPUT_DIR"/ruina-"$BASE_VERSION"-*.apk --title "$TITLE" --notes "$CHANGELOG_TEXT" --prerelease
     fi
 
-    echo "Release successfully published to https://github.com/realidkroo/Mochy-Music/releases/tag/dev"
+    echo "Release successfully published to https://github.com/Maxodus126/Ruina-App/releases/tag/dev"
 fi
 
 # install and launch

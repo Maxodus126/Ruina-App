@@ -363,11 +363,22 @@ class MusicService :
     private var wasPlayingBeforeAudioFocusLoss = false
     private var hasAudioFocus = false
     private var reentrantFocusGain = false
+    // the delayed auto-resume after a transient focus loss; cancelled by a manual pause so the
+    // app never plays itself again after the user pressed pause
+    private var pendingAutoResume: Job? = null
     private var mixWithOtherApps = false
     private var wasPlayingBeforeCall = false
     private val callWatcher by lazy { CallWatcher(this, ::onCallChanged) }
     private var wasPlayingBeforeVolumeMute = false
     private var isPausedByVolumeMute = false
+
+    /** Cancels the delayed auto-resume after a transient focus loss (a manual pause). */
+    private fun cancelPendingAutoResume() {
+        pendingAutoResume?.cancel()
+        pendingAutoResume = null
+        wasPlayingBeforeAudioFocusLoss = false
+        reentrantFocusGain = false
+    }
     var preferredDeviceId: Int? = null
         private set
 
@@ -1862,7 +1873,7 @@ class MusicService :
 
                 if (wasPlayingBeforeAudioFocusLoss && !player.isPlaying && !reentrantFocusGain) {
                     reentrantFocusGain = true
-                    scope.launch {
+                    pendingAutoResume = scope.launch {
                         delay(300)
                         if (hasAudioFocus && wasPlayingBeforeAudioFocusLoss && !player.isPlaying) {
 
@@ -1871,6 +1882,7 @@ class MusicService :
                             }
                             wasPlayingBeforeAudioFocusLoss = false
                         }
+                        pendingAutoResume = null
                         reentrantFocusGain = false
                     }
                 }
@@ -6026,6 +6038,8 @@ class MusicService :
         override fun blendsSkips(): Boolean = canBlendSkip()
 
         override suspend fun getReady(mediaId: String) = warmPick(mediaId)
+
+        override fun onManualPause() = cancelPendingAutoResume()
     }
 
     /** what the Crossmix director needs from the service: players, the session, the queue */

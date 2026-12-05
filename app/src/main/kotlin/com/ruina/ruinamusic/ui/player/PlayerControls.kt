@@ -150,10 +150,9 @@ fun PlayerTransportRow(
             onPlayPause = {
                 if (transportState.playbackState == Player.STATE_ENDED) {
                     playerConnection.player.seekTo(0, 0)
-                    playerConnection.player.playWhenReady = true
-                } else {
-                    playerConnection.player.playWhenReady = !playerConnection.player.playWhenReady
                 }
+                // route through transport so play/pause keeps its fades and crossfades
+                playerConnection.togglePlayPause()
             },
             onNext = playerConnection::seekToNext,
             hold = hold,

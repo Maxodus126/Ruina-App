@@ -3,11 +3,9 @@
 package com.ruina.ruinamusic.floating
 
 import android.content.Context
-import android.content.Intent
 import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.runtime.Composable
-import androidx.core.net.toUri
 import com.ruina.ruinamusic.R
 import com.ruina.ruinamusic.constants.FloatingLyricsKey
 import com.ruina.ruinamusic.utils.rememberAllowedSwitch
@@ -20,13 +18,13 @@ fun rememberFloatingLyricsSwitch(): Pair<Boolean, (Boolean) -> Unit> =
 // false when no screen to ask on could be opened at all
 private fun askForOverlay(context: Context): Boolean {
     Toast.makeText(context, R.string.floating_lyrics_permission, Toast.LENGTH_LONG).show()
-    val ask = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:${context.packageName}".toUri())
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    // a few phones hide that screen, the app's own settings page has the same switch
-    return runCatching { context.startActivity(ask) }.recoverCatching {
-        context.startActivity(
-            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-        )
-    }.isSuccess
+    // stock Android opens the standard overlay page; restrictive OEMs (Transsion/Xiaomi/
+    // Oppo/vivo…) hide or block it, so walk the full fallback chain — including the per-app
+    // "Other permissions" page where those ROMs actually keep the toggle.
+    val opened = requestOverlayPermission(context)
+    if (!opened && isRestrictiveOem()) {
+        overlayManualPath()?.let { Toast.makeText(context, it, Toast.LENGTH_LONG).show() }
+        requestBatteryWhitelist(context)
+    }
+    return opened
 }

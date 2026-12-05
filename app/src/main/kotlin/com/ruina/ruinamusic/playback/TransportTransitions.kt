@@ -65,6 +65,9 @@ class TransportTransitions(
         fun blendsSkips(): Boolean = false
         // finds a picked song's stream and fetches its first seconds, so it starts the moment the old one is gone
         suspend fun getReady(mediaId: String) {}
+        // a manual pause (not an audio-focus loss): cancels a pending auto-resume so the app
+        // never plays itself again after the user pressed pause
+        fun onManualPause() {}
     }
 
     @Volatile var enabled = true
@@ -106,6 +109,8 @@ class TransportTransitions(
             stopFade()
             return
         }
+        // a user-initiated pause: cancel any pending auto-resume from an audio-focus loss
+        host.onManualPause()
         if (!shouldFade(player)) {
             stopFade()
             player.pause()

@@ -133,7 +133,7 @@ object ApkVerifier {
     // the new ruina from 10.0.0 on: its own id and its own release key, the only other app this one will ever hand to the installer
     val NewRuina = OtherApp(
         packageName = "com.ruina.ruinamusic",
-        certDigests = setOf("76660fe9afde54a5850c1ea32753d3d49e9f5667dc7af09feaa1fd823de7da6a"),
+        certDigests = setOf("6e3fd766ad8b640ecb11d0e572e5c8d697f823258f04d7c156102a9455860fa4"),
     )
 
     /** true when [apk] sits in the private updates folder and is this app signed with its own keys, or exactly [other] when one is given */

@@ -319,7 +319,7 @@ fun UpdateScreen(navController: NavHostController) {
                                                 }
                                             }
                                         } else {
-                                            val urlToDownload = currentStatus.apkUrl ?: "https://github.com/Maxodus126/Ruina-App/releases/download/${currentStatus.version}/app-arm64-foss-release.apk"
+                                            val urlToDownload = currentStatus.apkUrl ?: "https://github.com/Maxodus126/Ruina-App/releases/download/${currentStatus.version}/ruina-${currentStatus.version}-arm64-v8a.apk"
                                             val downloadRequest = OneTimeWorkRequestBuilder<UpdateDownloadWorker>()
                                                 .setInputData(workDataOf("apk_url" to urlToDownload, "version" to currentStatus.version, "file_size" to currentStatus.size))
                                                 .addTag("update_download")
