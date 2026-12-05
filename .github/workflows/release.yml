@@ -37,6 +37,11 @@ jobs:
           cache-disabled: true
 
       - name: Fail fast if signing secrets are missing
+        env:
+          RELEASE_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           for v in RELEASE_KEYSTORE_B64 STORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
             if [ -z "${!v}" ]; then
@@ -46,6 +51,8 @@ jobs:
           done
 
       - name: Restore release keystore
+        env:
+          RELEASE_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
         run: |
           mkdir -p app/keystore
           echo "$RELEASE_KEYSTORE_B64" | base64 -d > app/keystore/release.keystore
