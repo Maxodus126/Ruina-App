@@ -105,6 +105,23 @@ internal class PillWindow(
     private val islandMode = islandW != null && islandH != null
     private val islandFloating = island?.position == IslandPosition.FLOATING
 
+    // the island's expanded card size: wider than the pill, hanging below it (0 when no config)
+    private val islandCardW = island?.let { (minOf(it.cardWidth * it.size.scale, screenSize().x / density - 16f).coerceAtLeast(240f) * density).roundToInt() }
+    private val islandCardH = island?.let { (226f * it.size.scale).coerceAtLeast(180f) * density }.let { it?.roundToInt() }
+
+    // whether the island shows its expanded card instead of the pill
+    private var islandExpanded = false
+    private var islandExpandedDirty = false
+
+    /** Grows (or shrinks) the island window between the pill and the expanded card. */
+    fun setIslandExpanded(on: Boolean) {
+        if (!islandMode) return
+        if (islandExpanded == on && !islandExpandedDirty) return
+        islandExpanded = on
+        islandExpandedDirty = false
+        place(apply = root.isAttachedToWindow)
+    }
+
     // built once with the window, so picking the pill up never has to load a font or open a second window
     private val targets = PillDropTargets(context, cover)
 
@@ -255,14 +272,13 @@ internal class PillWindow(
 
     // the pill's frame around the cover: it hangs to the right of it when docked left, to the left when docked right
     private fun place(apply: Boolean = true) {
+        val effectiveW = if (islandMode && islandExpanded) islandCardW ?: frameWidth else frameWidth
+        val effectiveH = if (islandMode && islandExpanded) islandCardH ?: frameHeight else frameHeight
         val left: Float = when {
             islandMode -> {
                 val cutoutCenterX = cutoutCenterX()
-                if (cutoutCenterX != null) {
-                    (cutoutCenterX - frameWidth / 2).toFloat().coerceAtLeast(0f)
-                } else {
-                    ((screenSize().x - frameWidth) / 2).toFloat()
-                }
+                val cx = cutoutCenterX ?: (screenSize().x / 2)
+                (cx - effectiveW / 2).toFloat().coerceIn(0f, ((screenSize().x - effectiveW).coerceAtLeast(0)).toFloat())
             }
             dockEnd -> coverX + cover + margin - frameWidth
             else -> coverX - margin
@@ -272,9 +288,9 @@ internal class PillWindow(
             else -> coverY - margin
         }
         val lp = compose.layoutParams
-        if (lp != null && (lp.width != frameWidth || lp.height != frameHeight)) {
-            lp.width = frameWidth
-            lp.height = frameHeight
+        if (lp != null && (lp.width != effectiveW || lp.height != effectiveH)) {
+            lp.width = effectiveW
+            lp.height = effectiveH
             compose.layoutParams = lp
         }
         if (roaming) {
@@ -285,8 +301,8 @@ internal class PillWindow(
         }
         compose.translationX = 0f
         compose.translationY = 0f
-        params.width = frameWidth
-        params.height = frameHeight
+        params.width = effectiveW
+        params.height = effectiveH
         params.x = left.roundToInt()
         params.y = top.roundToInt()
         if (apply && root.isAttachedToWindow) runCatching { windowManager.updateViewLayout(root, params) }

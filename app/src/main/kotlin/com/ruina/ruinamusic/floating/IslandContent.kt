@@ -15,11 +15,14 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -34,7 +37,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -65,6 +71,18 @@ internal fun IslandContent(
         IslandContent.EQ -> IslandEq(state, config, modifier)
         IslandContent.TITLE -> IslandTitle(state, config, modifier)
         IslandContent.LYRICS -> IslandLyricLine(state, config, modifier)
+        IslandContent.COVER_EQ -> Box(modifier.fillMaxSize()) {
+            IslandCover(state, config, Modifier.fillMaxSize())
+            IslandEq(state, config, Modifier.align(Alignment.CenterEnd).padding(end = 6.dp).width(28.dp).fillMaxHeight(0.6f))
+        }
+        IslandContent.COVER_TITLE -> Box(modifier.fillMaxSize()) {
+            IslandCover(state, config, Modifier.fillMaxSize())
+            IslandTitle(state, config, Modifier.align(Alignment.CenterEnd).padding(end = 6.dp))
+        }
+        IslandContent.COVER_LYRIC -> Box(modifier.fillMaxSize()) {
+            IslandCover(state, config, Modifier.fillMaxSize())
+            IslandLyricLine(state, config, Modifier.align(Alignment.CenterEnd).padding(end = 6.dp))
+        }
     }
 }
 
@@ -125,19 +143,48 @@ private fun IslandEq(state: PillState, config: IslandConfig, modifier: Modifier)
         animationSpec = infiniteRepeatable(tween(2200), RepeatMode.Restart),
         label = "phase",
     )
-    Canvas(Modifier.fillMaxSize().padding(horizontal = 10.dp)) {
-        val n = 5
-        val spacing = size.width / (n + 1)
-        for (i in 0 until n) {
-            val base = 0.35f + 0.3f * abs(sin(phase.value * 0.02f + i * 0.9f))
-            val barW = spacing * 0.35f
-            val barH = size.height * base
-            drawRoundRect(
-                color = Color(0xFFB18CFF),
-                topLeft = androidx.compose.ui.geometry.Offset((i + 1) * spacing - barW / 2, size.height - barH),
-                size = androidx.compose.ui.geometry.Size(barW, barH),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(barW / 2),
-            )
+    val ink = config.textColor.takeIf { it != Color.Unspecified } ?: Color.White
+    when (config.eqStyle) {
+        IslandEqStyle.DOTS -> Canvas(modifier.fillMaxSize().padding(horizontal = 8.dp)) {
+            val n = 5
+            val spacing = size.width / n
+            for (i in 0 until n) {
+                val k = 0.45f + 0.55f * abs(sin(phase.value * 0.02f + i * 0.9f))
+                val r = spacing * 0.22f * (0.6f + 0.5f * k)
+                val dy = size.height * 0.12f * sin(phase.value * 0.03f + i * 1.1f)
+                drawCircle(
+                    color = ink,
+                    radius = r,
+                    center = androidx.compose.ui.geometry.Offset(spacing * (i + 0.5f), size.height / 2f + dy),
+                )
+            }
+        }
+        IslandEqStyle.WAVE -> Canvas(modifier.fillMaxSize().padding(horizontal = 6.dp)) {
+            val n = 16
+            val path = Path()
+            for (i in 0..n) {
+                val t = i / n.toFloat()
+                val env = (0.35f + 0.65f * kotlin.math.sin(Math.PI.toFloat() * t))
+                val y = size.height / 2f - size.height * 0.3f * env * sin(t * 3.2f * Math.PI.toFloat() - phase.value * 0.03f + 0.6f)
+                val x = size.width * t
+                if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+            }
+            drawPath(path, color = ink, style = Stroke(width = 1.5.dp.toPx(), cap = StrokeCap.Round))
+        }
+        else -> Canvas(modifier.fillMaxSize().padding(horizontal = 10.dp)) {
+            val n = 5
+            val spacing = size.width / (n + 1)
+            for (i in 0 until n) {
+                val base = 0.35f + 0.3f * abs(sin(phase.value * 0.02f + i * 0.9f))
+                val barW = spacing * 0.35f
+                val barH = size.height * base
+                drawRoundRect(
+                    color = ink,
+                    topLeft = androidx.compose.ui.geometry.Offset((i + 1) * spacing - barW / 2, size.height - barH),
+                    size = androidx.compose.ui.geometry.Size(barW, barH),
+                    cornerRadius = androidx.compose.ui.geometry.CornerRadius(barW / 2),
+                )
+            }
         }
     }
 }
@@ -192,6 +239,160 @@ internal fun IslandPlayButton(state: PillState, host: PillHost, modifier: Modifi
                 }
                 drawPath(path, Color.White)
             }
+        }
+    }
+}
+
+/** The island's expanded card: cover, title/artist, progress and transport (mirrors Auvalys's card). */
+@Composable
+internal fun IslandCard(
+    state: PillState,
+    host: PillHost,
+    config: IslandConfig,
+    colors: IslandColors,
+    progress: Float,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val ink = config.textColor.takeIf { it != Color.Unspecified } ?: colors.text
+    val song = state.song
+    Box(modifier.fillMaxSize()) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+        ) {
+            Row(Modifier.fillMaxWidth().weight(1f), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(76.dp).clip(RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
+                val art = song?.thumbnailUrl
+                if (art != null) {
+                    AsyncImage(model = art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                } else {
+                    Box(Modifier.fillMaxSize().background(colors.middle))
+                }
+            }
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = song?.title ?: "Ruina",
+                    color = ink,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                )
+                if (config.showArtist) {
+                    Text(
+                        text = song?.artists?.joinToString(", ") ?: "",
+                        color = ink.copy(alpha = 0.65f),
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+        if (config.showProgress) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(22.dp)
+                    .pointerInput(Unit) {
+                        detectTapGestures { o ->
+                            val d = state.durationMs()
+                            if (d > 0L) host.seekTo(((o.x / this.size.width.coerceAtLeast(1)) * d.toFloat()).toLong())
+                        }
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                val played = progress.coerceIn(0f, 1f)
+                Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(ink.copy(alpha = 0.22f))) {
+                    Box(Modifier.fillMaxHeight().fillMaxWidth(played).clip(CircleShape).background(colors.accent))
+                }
+            }
+        }
+            if (config.showButtons) {
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 10.dp),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    IslandCardButton(Glyph.PREV, ink) { host.previous() }
+                    Spacer(Modifier.width(20.dp))
+                    IslandCardButton(if (state.playing) Glyph.PAUSE else Glyph.PLAY, ink) { host.togglePlay() }
+                    Spacer(Modifier.width(20.dp))
+                    IslandCardButton(Glyph.NEXT, ink) { host.next() }
+                }
+            }
+        }
+        // a small close button in the corner, so the card can be dismissed without fighting the controls
+        Box(
+            Modifier
+                .align(Alignment.TopEnd)
+                .padding(10.dp)
+                .size(24.dp)
+                .clip(CircleShape)
+                .background(ink.copy(alpha = 0.12f))
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onBack,
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(Modifier.size(10.dp)) {
+                val s = size.minDimension
+                val p = Path().apply {
+                    moveTo(0f, 0f); lineTo(s, s); moveTo(s, 0f); lineTo(0f, s)
+                }
+                drawPath(p, ink, style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round))
+            }
+        }
+    }
+}
+
+private enum class Glyph { PLAY, PAUSE, PREV, NEXT }
+
+/** A round transport button (36 dp) with a hand-drawn glyph, using the resolved ink. */
+@Composable
+private fun IslandCardButton(g: Glyph, ink: Color, onClick: () -> Unit) {
+    Box(
+        Modifier
+            .size(36.dp)
+            .clip(CircleShape)
+            .background(ink.copy(alpha = 0.12f))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick,
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.size(18.dp)) {
+            val u = size.minDimension / 24f
+            val cx = size.width / 2f
+            val cy = size.height / 2f
+            val path = Path()
+            fun tri(x0: Float, y0: Float, x1: Float, y1: Float, x2: Float, y2: Float) {
+                path.moveTo(cx + x0 * u, cy + y0 * u)
+                path.lineTo(cx + x1 * u, cy + y1 * u)
+                path.lineTo(cx + x2 * u, cy + y2 * u)
+                path.close()
+            }
+            when (g) {
+                Glyph.PLAY -> tri(-4.6f, -7.2f, 7.4f, 0f, -4.6f, 7.2f)
+                Glyph.PAUSE -> {
+                    drawRoundRect(ink, topLeft = androidx.compose.ui.geometry.Offset(cx - 6.2f * u, cy - 7f * u), size = androidx.compose.ui.geometry.Size(4f * u, 14f * u), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.4f * u))
+                    drawRoundRect(ink, topLeft = androidx.compose.ui.geometry.Offset(cx + 2.2f * u, cy - 7f * u), size = androidx.compose.ui.geometry.Size(4f * u, 14f * u), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.4f * u))
+                }
+                Glyph.PREV -> {
+                    drawRoundRect(ink, topLeft = androidx.compose.ui.geometry.Offset(cx - 6.6f * u, cy - 6f * u), size = androidx.compose.ui.geometry.Size(2.2f * u, 12f * u), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.1f * u))
+                    tri(6.2f, -6.2f, -2.8f, 0f, 6.2f, 6.2f)
+                }
+                Glyph.NEXT -> {
+                    tri(-6.2f, -6.2f, 2.8f, 0f, -6.2f, 6.2f)
+                    drawRoundRect(ink, topLeft = androidx.compose.ui.geometry.Offset(cx + 4.4f * u, cy - 6f * u), size = androidx.compose.ui.geometry.Size(2.2f * u, 12f * u), cornerRadius = androidx.compose.ui.geometry.CornerRadius(1.1f * u))
+                }
+            }
+            drawPath(path, ink)
         }
     }
 }

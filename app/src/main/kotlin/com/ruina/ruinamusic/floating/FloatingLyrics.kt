@@ -119,6 +119,20 @@ class FloatingLyrics(
         override fun seekTo(positionMs: Long) {
             player.value?.seekTo(positionMs)
         }
+
+        override fun setIslandExpanded(on: Boolean) {
+            window?.setIslandExpanded(on)
+        }
+
+        override fun previous() {
+            val p = player.value ?: return
+            if (p.currentPosition > 3_000 || !p.hasPreviousMediaItem()) p.seekTo(0) else p.seekToPreviousMediaItem()
+        }
+
+        override fun next() {
+            val p = player.value ?: return
+            if (p.hasNextMediaItem()) p.seekToNextMediaItem()
+        }
     }
 
     private val windowListener = object : PillWindowListener {

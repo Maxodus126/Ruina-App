@@ -2,6 +2,8 @@
 
 package com.ruina.ruinamusic.floating
 
+import android.graphics.Bitmap
+import android.graphics.Paint
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
@@ -11,6 +13,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -49,7 +53,9 @@ import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -75,6 +81,7 @@ import com.ruina.ruinamusic.ui.component.onChrome
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.max
 import kotlin.math.roundToInt
 
 private val CoverPlaceholder = Color(0xFF55585C)
@@ -186,6 +193,13 @@ internal interface PillHost {
     fun openApp()
     fun togglePlay()
     fun seekTo(positionMs: Long)
+
+    // the island grows between pill and expanded card
+    fun setIslandExpanded(on: Boolean) {}
+
+    // the expanded card's transport
+    fun previous() {}
+    fun next() {}
 }
 
 @Composable
@@ -264,38 +278,71 @@ internal fun FloatingPill(state: PillState, metrics: PillMetrics, host: PillHost
         val islandH = (islandConfig.height * islandScale).dp.coerceIn(36.dp, 96.dp)
         val islandRound = ((islandConfig.roundness / 100f).coerceIn(0.3f, 1f) * islandH.value / 2f).dp
         val preset = islandConfig.preset
-        val style = when (preset) {
-            IslandPreset.IPHONE -> IslandStyle.CLASSIC
-            IslandPreset.GLASS -> IslandStyle.GLASS
-            IslandPreset.LIQUID -> IslandStyle.LIQUID
-            IslandPreset.NEON -> IslandStyle.NEON
-            IslandPreset.MINIMAL -> IslandStyle.CLASSIC
-            IslandPreset.COLORFUL -> IslandStyle.LIQUID
-            null -> islandConfig.style
+        // presets now write the whole look (style, opacity, glow, glass) into the config; render what was set
+        val style = islandConfig.style
+        val density = LocalDensity.current
+        val appContext = LocalContext.current
+        // cover palette (Liquid glass + auto colours): loaded once per art change, off the main thread
+        val liquidUrl = state.song?.thumbnailUrl
+        val palette by produceState<CoverPalette?>(initialValue = null, liquidUrl) {
+            value = LiquidGlass.loadPalette(appContext, liquidUrl)
         }
-        val islandBg = when (style) {
-            IslandStyle.NEON -> Color(0xFF1A0F2E)
-            IslandStyle.LIQUID -> Color(0xFF16213E)
-            IslandStyle.CLASSIC -> Color(0xFF1C1C26)
-            IslandStyle.GLASS -> Color(0xCC181824)
+        val liquidGlass by produceState<Bitmap?>(initialValue = null, liquidUrl, style, islandW, islandH, islandRound) {
+            value = if (style == IslandStyle.LIQUID && liquidUrl != null) {
+                LiquidGlass.loadAndMake(
+                    context = appContext,
+                    url = liquidUrl,
+                    width = (islandW.value * density.density).roundToInt(),
+                    height = (islandH.value * density.density).roundToInt(),
+                    radius = (islandRound.value * density.density).roundToInt(),
+                    blur01 = islandConfig.coverBlur / 100f,
+                    density = density.density,
+                )
+            } else null
         }
-        // a preset can add its own accent glow even when the user turned glow off
-        val glowOn = islandConfig.glow || preset == IslandPreset.NEON || preset == IslandPreset.COLORFUL
-        val glowColor = when (preset) {
-            IslandPreset.NEON -> Color(0xFFB18CFF)
-            IslandPreset.COLORFUL -> Color(0xFFFF7AC6)
-            else -> state.accent ?: Color(0xFF8AB4FF)
+        // resolved colours from the cover palette + style (mirrors Auvalys's IslandColors.resolve)
+        val colors = islandColors(
+            style = style,
+            config = islandConfig,
+            palette = palette,
+            fallbackAccent = state.accent,
+        )
+        val glowOn = islandConfig.glow
+        val glowColor = colors.glow
+        val glowAlpha = islandConfig.glowIntensity.coerceIn(0f, 1f)
+        val alpha = (appear.value * 2f).coerceIn(0f, 1f) * (islandConfig.opacity / 100f).coerceIn(0f, 1f)
+
+        // expanded card state: the window grows when opened, and shrinks back after the auto-close time
+        var islandExpanded by remember { mutableStateOf(false) }
+        val islandCardRound = ((islandConfig.cardRoundness / 100f).coerceIn(0.3f, 1f) * 60f).dp
+        fun toggleIslandExpanded() {
+            islandExpanded = !islandExpanded
+            host.setIslandExpanded(islandExpanded)
         }
-        val glowAlpha = (islandConfig.glowIntensity * (if (preset == null) 1f else 1.2f)).coerceIn(0f, 1f)
-        val alpha = (appear.value * 2f).coerceIn(0f, 1f)
-        Box(
+        fun onIslandHide() {
+            if (islandExpanded) {
+                islandExpanded = false
+                host.setIslandExpanded(false)
+            }
+        }
+        LaunchedEffect(islandExpanded, state.seekTick) {
+            if (islandExpanded && islandConfig.autoClose > 0f) {
+                delay((islandConfig.autoClose * 1000).toLong())
+                islandExpanded = false
+                host.setIslandExpanded(false)
+            }
+        }
+        BoxWithConstraints(
             Modifier.fillMaxSize(),
             contentAlignment = Alignment.TopCenter,
         ) {
+            val cardW = (islandConfig.cardWidth * islandConfig.size.scale).dp.coerceIn(240.dp, 360.dp).coerceAtMost(maxWidth - 8.dp)
+            val bodyW = if (islandExpanded) cardW else islandW
+            val bodyH = if (islandExpanded) (226f * islandConfig.size.scale).dp else islandH
             Box(
                 Modifier
-                    .width(islandW)
-                    .height(islandH)
+                    .width(bodyW)
+                    .height(bodyH)
                     .graphicsLayer {
                         this.alpha = alpha
                         if (glowOn) {
@@ -303,7 +350,7 @@ internal fun FloatingPill(state: PillState, metrics: PillMetrics, host: PillHost
                         }
                     }
                     .drawWithCache {
-                        val corner = islandRound.toPx()
+                        val corner = (if (islandExpanded) islandCardRound else islandRound).toPx()
                         val halo = if (glowOn) {
                             Brush.radialGradient(
                                 colors = listOf(glowColor.copy(alpha = 0.55f * glowAlpha), Color.Transparent),
@@ -311,45 +358,92 @@ internal fun FloatingPill(state: PillState, metrics: PillMetrics, host: PillHost
                                 center = androidx.compose.ui.geometry.Offset(size.width / 2f, size.height * 0.55f),
                             )
                         } else null
+                        // the body: a subtle vertical gradient of the resolved colours (like Auvalys's bodyB)
+                        val bodyBrush = if (colors.top == colors.bottom) {
+                            Brush.verticalGradient(listOf(colors.top, colors.middle, colors.bottom))
+                        } else {
+                            Brush.verticalGradient(listOf(colors.top, colors.middle, colors.bottom))
+                        }
                         onDrawBehind {
                             halo?.let { drawRect(it) }
-                            drawRoundRect(islandBg, cornerRadius = CornerRadius(corner, corner))
-                            // a thin light edge, so the pill reads as glass on dark wallpaper
-                            drawRoundRect(
-                                color = Color.White.copy(alpha = 0.10f),
-                                cornerRadius = CornerRadius(corner, corner),
-                                style = Stroke(width = 1.dp.toPx()),
-                            )
+                            // the frosted artwork fills the pill, cropped to the pill's aspect, clipped to the round corners
+                            val g = liquidGlass
+                            if (g != null && !g.isRecycled) {
+                                drawIntoCanvas { canvas ->
+                                    val paint = Paint().apply { isAntiAlias = true }
+                                    canvas.save()
+                                    val clip = Path().apply { addRoundRect(RoundRect(0f, 0f, size.width, size.height, CornerRadius(corner, corner))) }
+                                    canvas.clipPath(clip)
+                                    val scale = max(size.width / g.width, size.height / g.height)
+                                    val dw = g.width * scale
+                                    val dh = g.height * scale
+                                    canvas.nativeCanvas.drawBitmap(
+                                        g,
+                                        null,
+                                        android.graphics.RectF((size.width - dw) / 2f, (size.height - dh) / 2f, (size.width + dw) / 2f, (size.height + dh) / 2f),
+                                        paint,
+                                    )
+                                    canvas.restore()
+                                }
+                            } else {
+                                drawRoundRect(bodyBrush, cornerRadius = CornerRadius(corner, corner))
+                            }
+                            // a thin edge in the resolved border colour, so the pill reads as glass on dark wallpaper
+                            if (colors.borderDp > 0f) {
+                                drawRoundRect(
+                                    color = colors.border,
+                                    cornerRadius = CornerRadius(corner, corner),
+                                    style = Stroke(width = colors.borderDp.dp.toPx()),
+                                )
+                            }
                         }
                     }
-                    .clip(RoundedCornerShape(islandRound))
-                    .pointerInput(Unit) {
-                        detectTapGestures(
-                            onTap = { host.togglePlay() },
-                            onLongPress = { host.openApp() },
-                        )
+                    .clip(RoundedCornerShape(if (islandExpanded) islandCardRound else islandRound))
+                    .pointerInput(islandExpanded) {
+                        // while the card is open its own controls handle taps; the parent only handles the pill
+                        if (!islandExpanded) {
+                            detectTapGestures(
+                                onTap = {
+                                    when (islandConfig.tapAction) {
+                                        IslandTapAction.PLAY_PAUSE -> host.togglePlay()
+                                        IslandTapAction.OPEN_APP -> host.openApp()
+                                        IslandTapAction.EXPAND -> toggleIslandExpanded()
+                                    }
+                                },
+                                onLongPress = {
+                                    when (islandConfig.longPressAction) {
+                                        IslandLongPressAction.HIDE -> onIslandHide()
+                                        IslandLongPressAction.DRAG -> {}
+                                    }
+                                },
+                            )
+                        }
                     },
             ) {
-                Column(Modifier.fillMaxSize()) {
-                    Box(Modifier.weight(1f)) {
-                        IslandContent(state, islandConfig.content, islandConfig, Modifier.fillMaxSize())
-                        if (islandConfig.showButtons) {
-                            IslandPlayButton(state, host, Modifier.align(Alignment.CenterEnd))
+                if (islandExpanded) {
+                    IslandCard(state, host, islandConfig, colors, progress.floatValue, onBack = { toggleIslandExpanded() }, Modifier.fillMaxSize())
+                } else {
+                    Column(Modifier.fillMaxSize()) {
+                        Box(Modifier.weight(1f)) {
+                            IslandContent(state, islandConfig.content, islandConfig, Modifier.fillMaxSize())
+                            if (islandConfig.showButtons) {
+                                IslandPlayButton(state, host, Modifier.align(Alignment.CenterEnd))
+                            }
                         }
-                    }
-                    if (islandConfig.showProgress) {
-                        Box(
-                            Modifier
-                                .fillMaxWidth()
-                                .height(2.dp)
-                                .background(Color.White.copy(alpha = 0.12f)),
-                        ) {
+                        if (islandConfig.showProgress) {
                             Box(
                                 Modifier
-                                    .fillMaxHeight()
-                                    .fillMaxWidth(progress.floatValue.coerceIn(0f, 1f))
-                                    .background(glowColor.copy(alpha = 0.9f)),
-                            )
+                                    .fillMaxWidth()
+                                    .height(2.dp)
+                                    .background(colors.border.copy(alpha = 0.4f)),
+                            ) {
+                                Box(
+                                    Modifier
+                                        .fillMaxHeight()
+                                        .fillMaxWidth(progress.floatValue.coerceIn(0f, 1f))
+                                        .background(colors.accent.copy(alpha = 0.9f)),
+                                )
+                            }
                         }
                     }
                 }
@@ -376,6 +470,24 @@ internal fun FloatingPill(state: PillState, metrics: PillMetrics, host: PillHost
             SeekBarTouch(state, host, scrub, progress, body)
         }
     }
+}
+
+/** Resolves the island's colours for a style + cover palette (mirrors Auvalys's IslandColors.resolve). */
+private fun islandColors(style: IslandStyle, config: IslandConfig, palette: CoverPalette?, fallbackAccent: Color?): IslandColors {
+    val accent = fallbackAccent ?: config.accent.takeIf { it != Color.Unspecified }
+    return IslandColors.resolve(
+        style = style,
+        accent = accent ?: Color.Unspecified,
+        palette = palette,
+        appAccent = Color(0xFF8AB4FF),
+        textOverride = config.textColor,
+        borderOverride = config.borderColor,
+        glowTint = config.glowTint,
+        borderWidth = config.borderWidth,
+        eqTint = config.eqTint,
+        customTop = config.customTop,
+        customBottom = config.customBottom,
+    )
 }
 
 // places this from the cover's side of the window: from the left when docked left, mirrored from the right when docked right

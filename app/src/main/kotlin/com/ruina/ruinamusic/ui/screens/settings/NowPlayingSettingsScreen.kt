@@ -67,12 +67,16 @@ import com.ruina.ruinamusic.ui.component.SubSettingsSearchBar
 import com.ruina.ruinamusic.ui.player.SoftLightSupported
 import com.ruina.ruinamusic.ui.player.forgetKeptCanvases
 import com.ruina.ruinamusic.floating.IslandPreset
+import com.ruina.ruinamusic.floating.presetConfig
+import com.ruina.ruinamusic.floating.IslandGlowTint
+import com.ruina.ruinamusic.floating.IslandEqStyle
 import com.ruina.ruinamusic.ui.screens.audiolab.LabSelect
 import com.ruina.ruinamusic.ui.screens.settings.integrations.spotify.SpotifyRoute
 import com.ruina.ruinamusic.utils.rememberEnumPreference
 import com.ruina.ruinamusic.utils.rememberPreference
 import com.ruina.ruinamusic.utils.dataStore
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 const val NowPlayingSettingsRoute = "now_playing_settings"
 
@@ -323,6 +327,9 @@ private fun islandConfigItems(cfg: IslandConfig): List<SettingsItem> {
             IslandContent.EQ -> stringResource(R.string.island_content_eq)
             IslandContent.LYRICS -> stringResource(R.string.island_content_lyrics)
             IslandContent.TITLE -> stringResource(R.string.island_content_title)
+            IslandContent.COVER_EQ -> stringResource(R.string.island_content_cover_eq)
+            IslandContent.COVER_TITLE -> stringResource(R.string.island_content_cover_title)
+            IslandContent.COVER_LYRIC -> stringResource(R.string.island_content_cover_lyric)
         }
     }
     val styleNames = IslandStyle.entries.map {
@@ -331,6 +338,9 @@ private fun islandConfigItems(cfg: IslandConfig): List<SettingsItem> {
             IslandStyle.GLASS -> stringResource(R.string.island_style_glass)
             IslandStyle.NEON -> stringResource(R.string.island_style_neon)
             IslandStyle.LIQUID -> stringResource(R.string.island_style_liquid)
+            IslandStyle.COVER -> stringResource(R.string.island_style_cover)
+            IslandStyle.LIGHT -> stringResource(R.string.island_style_light)
+            IslandStyle.CUSTOM -> stringResource(R.string.island_style_custom)
         }
     }
     val sizeNames = IslandSize.entries.map {
@@ -366,7 +376,14 @@ private fun islandConfigItems(cfg: IslandConfig): List<SettingsItem> {
                 LabSelect(
                     options = presetNames,
                     selectedIndex = cfg.preset?.ordinal?.plus(1) ?: 0,
-                    onSelect = { index -> update { it.copy(preset = if (index == 0) null else IslandPreset.entries[index - 1]) } },
+                    onSelect = { index ->
+                        if (index == 0) {
+                            update { it.copy(preset = null) }
+                        } else {
+                            val p = IslandPreset.entries[index - 1]
+                            update { old -> presetConfig(p, old).copy(preset = p) }
+                        }
+                    },
                     contentDescription = stringResource(R.string.island_preset),
                     modifier = Modifier.padding(top = 8.dp),
                 )
@@ -402,6 +419,46 @@ private fun islandConfigItems(cfg: IslandConfig): List<SettingsItem> {
                     selectedIndex = cfg.style.ordinal,
                     onSelect = { index -> update { it.copy(style = IslandStyle.entries[index]) } },
                     contentDescription = stringResource(R.string.island_style),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            },
+            icon = painterResource(R.drawable.palette),
+            iconShape = CircleShape,
+            isSubOption = true,
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.island_opacity)) },
+            highlightKey = "Island opacity",
+            searchText = stringResource(R.string.island_opacity),
+            description = {
+                LabSelect(
+                    options = listOf("60", "70", "80", "90", "100"),
+                    selectedIndex = listOf(60, 70, 80, 90, 100).indexOf(cfg.opacity.roundToInt()).coerceAtLeast(0),
+                    onSelect = { index -> update { it.copy(opacity = listOf(60, 70, 80, 90, 100)[index].toFloat()) } },
+                    contentDescription = stringResource(R.string.island_opacity),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            },
+            icon = painterResource(R.drawable.palette),
+            iconShape = CircleShape,
+            isSubOption = true,
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.island_border)) },
+            highlightKey = "Island border",
+            searchText = stringResource(R.string.island_border),
+            description = {
+                LabSelect(
+                    options = listOf(stringResource(R.string.island_border_auto), stringResource(R.string.island_border_none), "1dp", "2dp", "3dp"),
+                    selectedIndex = when (cfg.borderWidth) {
+                        -1f -> 0
+                        0f -> 1
+                        1f -> 2
+                        2f -> 3
+                        else -> 4
+                    },
+                    onSelect = { index -> update { it.copy(borderWidth = when (index) { 0 -> -1f; 1 -> 0f; 2 -> 1f; 3 -> 2f; else -> 3f }) } },
+                    contentDescription = stringResource(R.string.island_border),
                     modifier = Modifier.padding(top = 8.dp),
                 )
             },
@@ -473,6 +530,54 @@ private fun islandConfigItems(cfg: IslandConfig): List<SettingsItem> {
             iconShape = CircleShape,
             isSubOption = true,
             isVisible = cfg.glow,
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.island_glow_tint)) },
+            highlightKey = "Island glow tint",
+            searchText = stringResource(R.string.island_glow_tint),
+            description = {
+                LabSelect(
+                    options = IslandGlowTint.entries.map {
+                        when (it) {
+                            IslandGlowTint.COVER -> stringResource(R.string.island_glow_tint_cover)
+                            IslandGlowTint.ACCENT -> stringResource(R.string.island_glow_tint_accent)
+                            IslandGlowTint.WHITE -> stringResource(R.string.island_glow_tint_white)
+                        }
+                    },
+                    selectedIndex = cfg.glowTint.ordinal,
+                    onSelect = { index -> update { it.copy(glowTint = IslandGlowTint.entries[index]) } },
+                    contentDescription = stringResource(R.string.island_glow_tint),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            },
+            icon = painterResource(R.drawable.sparks),
+            iconShape = CircleShape,
+            isSubOption = true,
+            isVisible = cfg.glow,
+        ),
+        SettingsItem(
+            title = { Text(stringResource(R.string.island_eq_style)) },
+            highlightKey = "Island equalizer style",
+            searchText = stringResource(R.string.island_eq_style),
+            description = {
+                LabSelect(
+                    options = IslandEqStyle.entries.map {
+                        when (it) {
+                            IslandEqStyle.BARS -> stringResource(R.string.island_eq_bars)
+                            IslandEqStyle.DOTS -> stringResource(R.string.island_eq_dots)
+                            IslandEqStyle.WAVE -> stringResource(R.string.island_eq_wave)
+                        }
+                    },
+                    selectedIndex = cfg.eqStyle.ordinal,
+                    onSelect = { index -> update { it.copy(eqStyle = IslandEqStyle.entries[index]) } },
+                    contentDescription = stringResource(R.string.island_eq_style),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            },
+            icon = painterResource(R.drawable.graphic_eq),
+            iconShape = CircleShape,
+            isSubOption = true,
+            isVisible = cfg.content == IslandContent.EQ || cfg.content == IslandContent.COVER_EQ,
         ),
     )
 }
