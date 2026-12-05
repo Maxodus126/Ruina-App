@@ -99,18 +99,19 @@ jobs:
           cp "$UNIVERSAL" "apk-generated/ruina-$VER-universal.apk"
           ls -la apk-generated
 
-      - name: Publish / update "dev" release
+      - name: Publish / update version release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VER=${{ steps.ver.outputs.version }}
+          TAG="v$VER"
           TITLE="Ruina $VER"
           NOTES="${{ github.event.inputs.notes }}"
           [ -z "$NOTES" ] && NOTES="Signed release build for Ruina $VER."
-          if gh release view dev >/dev/null 2>&1; then
-            gh release edit dev --title "$TITLE" --notes "$NOTES"
-            gh release upload dev apk-generated/*.apk --clobber
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+            gh release upload "$TAG" apk-generated/*.apk --clobber
           else
-            gh release create dev apk-generated/*.apk --title "$TITLE" --notes "$NOTES"
+            gh release create "$TAG" apk-generated/*.apk --title "$TITLE" --notes "$NOTES"
           fi
-          echo "Published https://github.com/$GITHUB_REPOSITORY/releases/tag/dev"
+          echo "Published https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
