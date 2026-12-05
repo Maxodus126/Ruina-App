@@ -794,17 +794,46 @@ suspend fun checkForUpdate(
                     val formattedReleaseDate = formatGitHubDate(publishedAt)
                     val assets = targetRelease.getJSONArray("assets")
 
+                    // pick the APK that matches this build's architecture, falling back to a
+                    // universal build and then any APK (like GithubUpdates.fetchReleases does).
+                    // This used to hard-code "ruina.apk", so releases whose asset had any other
+                    // name were never seen as updates.
+                    val appArch = runCatching { com.ruina.ruinamusic.BuildConfig.ARCHITECTURE }.getOrDefault("universal")
                     var apkSizeInMB = ""
                     var apkDownloadUrl = ""
+                    var universalSize = ""
+                    var universalUrl = ""
+                    var fallbackSize = ""
+                    var fallbackUrl = ""
                     for (j in 0 until assets.length()) {
                         val asset = assets.getJSONObject(j)
                         val assetName = asset.getString("name")
-                        if (assetName == "ruina.apk") {
-                            val apkSizeInBytes = asset.getLong("size")
-                            apkSizeInMB = String.format("%.1f", apkSizeInBytes / (1024.0 * 1024.0))
-                            apkDownloadUrl = asset.getString("browser_download_url")
-                            break
+                        if (!assetName.endsWith(".apk", ignoreCase = true)) continue
+                        val size = asset.getLong("size")
+                        val sizeMb = String.format("%.1f", size / (1024.0 * 1024.0))
+                        val url = asset.getString("browser_download_url")
+                        when {
+                            appArch.isNotBlank() && appArch != "universal" && assetName.contains(appArch, ignoreCase = true) -> {
+                                apkSizeInMB = sizeMb
+                                apkDownloadUrl = url
+                            }
+                            assetName.contains("universal", ignoreCase = true) -> {
+                                universalSize = sizeMb
+                                universalUrl = url
+                            }
+                            fallbackUrl.isEmpty() -> {
+                                fallbackSize = sizeMb
+                                fallbackUrl = url
+                            }
                         }
+                    }
+                    if (apkDownloadUrl.isEmpty()) {
+                        apkDownloadUrl = universalUrl
+                        apkSizeInMB = universalSize
+                    }
+                    if (apkDownloadUrl.isEmpty()) {
+                        apkDownloadUrl = fallbackUrl
+                        apkSizeInMB = fallbackSize
                     }
 
                     if (apkDownloadUrl.isNotEmpty()) {
