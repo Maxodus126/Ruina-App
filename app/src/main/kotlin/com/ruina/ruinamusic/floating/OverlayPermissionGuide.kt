@@ -30,23 +30,33 @@ internal fun overlayManualPath(): String? = when {
     brand.contains("honor") || brand.contains("huawei") ->
         "Settings → Apps → Apps → Ruina Music → Other permissions → Display over other apps → Allow"
     brand.contains("transsion") || brand.contains("infinix") || brand.contains("tecno") || brand.contains("itel") ->
-        "Settings → Apps → Ruina Music → Other permissions → Display over other apps → Allow"
+        "Settings → Apps → Manage apps → Ruina Music → Other permissions → Display pop-up windows → Allow"
     else -> null
 }
 
 /** Opens the page where the user can grant "Display over other apps". */
 fun requestOverlayPermission(context: Context): Boolean {
     val pkg = Uri.parse("package:" + context.packageName)
+    val newTask = Intent.FLAG_ACTIVITY_NEW_TASK
+
     // 1) the dedicated overlay page
-    val direct = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, pkg)
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    val direct = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, pkg).addFlags(newTask)
     if (runCatching { context.startActivity(direct); true }.getOrDefault(false)) return true
+
     // 2) the app-info page (always exists; some skins put the toggle here)
-    val info = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg)
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    val info = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, pkg).addFlags(newTask)
     if (runCatching { context.startActivity(info); true }.getOrDefault(false)) return true
-    // 3) the all-apps list as a last resort
-    val list = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION)
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+    // 3) the per-app "Other permissions"/"All permissions" page. This is where Transsion
+    //    (Infinix/Tecno/Itel), Xiaomi, Oppo and Vivo hide the overlay toggle.
+    val other = Intent("com.android.settings.OTHER_APPLICATION_PERMISSIONS", pkg).addFlags(newTask)
+    if (runCatching { context.startActivity(other); true }.getOrDefault(false)) return true
+
+    // 4) the global "All permissions" list
+    val all = Intent("android.settings.ALL_APPLICATION_PERMISSIONS", pkg).addFlags(newTask)
+    if (runCatching { context.startActivity(all); true }.getOrDefault(false)) return true
+
+    // 5) the all-apps overlay list as a last resort
+    val list = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).addFlags(newTask)
     return runCatching { context.startActivity(list); true }.getOrDefault(false)
 }
