@@ -8,6 +8,8 @@
 <meta property="og:title" content="Ruina Music">
 <meta property="og:description" content="A sleek, open-source, feature-packed Android music player.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="logo.png">
+<meta name="theme-color" content="#0b0b10">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
   /* ============ Tokens ============ */
@@ -243,7 +245,7 @@
   <!-- Hero -->
   <section class="hero wrap">
     <div>
-      <span class="eyebrow"><span class="dot"></span> v3.2 is here</span>
+      <span class="eyebrow"><span class="dot"></span> <span class="ver" data-version>v8.6.4</span> is here</span>
       <h1>Your music,<br><span class="grad">beautifully played.</span></h1>
       <p class="lead">Ruina Music is a sleek, open-source music player for Android. Packed with pro audio tools, synced lyrics, and a gorgeous Material 3 interface — with no tracking, no ads, and no paywalls.</p>
       <div class="cta-row">
@@ -398,7 +400,7 @@
       <div class="reveal">
         <h2>Get Ruina Music</h2>
         <p>Grab the latest APK and install it on your Android device. It's free, forever.</p>
-        <a class="btn btn-primary" href="https://github.com/Maxodus126/Ruina-App/releases/download/v8.6.4/app-arm64-foss-release.apk">Download latest release <span class="arr">→</span></a>
+        <a class="btn btn-primary" href="https://github.com/Maxodus126/Ruina-App/releases/latest/download/app-arm64-foss-release.apk">Download latest release <span class="arr">→</span></a>
       </div>
       <div class="dl-cards">
         <div class="dl-card reveal"><div class="ic">🤖</div><div><h4>APK</h4><p>Install directly on any Android 8.0+ device.</p></div></div>
@@ -428,8 +430,7 @@
         <h5>Credits</h5>
         <ul>
           <li><a href="https://github.com/realidkroo/mochy-music">Mochy Music</a></li>
-          <li><a href="#">ViviMusic</a></li>
-          <li><a href="#">InnerTune</a></li>
+          <li><a href="https://github.com/z-huang/InnerTune">InnerTune</a></li>
         </ul>
       </div>
     </div>
@@ -444,6 +445,18 @@
   // Reveal on scroll
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Always show the newest release version (keeps the badge from going stale)
+  (async()=>{
+    try{
+      const r=await fetch('https://api.github.com/repos/Maxodus126/Ruina-App/releases/latest');
+      if(!r.ok) return;
+      const j=await r.json();
+      const v=j.tag_name;
+      const el=document.querySelector('[data-version]');
+      if(el && v) el.textContent=v;
+    }catch(e){ /* keep the static fallback */ }
+  })();
 </script>
 </body>
 </html>
