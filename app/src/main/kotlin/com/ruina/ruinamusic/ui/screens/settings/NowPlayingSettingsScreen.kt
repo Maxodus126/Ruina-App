@@ -48,6 +48,8 @@ import com.ruina.ruinamusic.constants.VideoQualityKey
 import com.ruina.ruinamusic.constants.YouTubeCaptionTranslationKey
 import com.ruina.ruinamusic.constants.YtVideoBackgroundLyricsSyncKey
 import com.ruina.ruinamusic.floating.rememberFloatingLyricsSwitch
+import com.ruina.ruinamusic.floating.requestOverlayPermission
+import com.ruina.ruinamusic.floating.overlayManualPath
 import com.ruina.ruinamusic.floating.rememberIslandConfig
 import com.ruina.ruinamusic.floating.rememberIslandSwitch
 import com.ruina.ruinamusic.floating.writeIslandConfig
@@ -80,17 +82,10 @@ import kotlin.math.roundToInt
 
 const val NowPlayingSettingsRoute = "now_playing_settings"
 
-// opens the overlay permission page; some skins hide it, so it falls back to the app details page
+// opens the overlay permission page; some skins hide it, so it tries the dedicated page,
+// then the app info page, then the all-apps list, and explains the OEM manual path
 private fun askForIslandPermission(context: android.content.Context) {
-    val ask = Intent(
-        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-        "package:${context.packageName}".let(android.net.Uri::parse),
-    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    val fallback = Intent(
-        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-        "package:${context.packageName}".let(android.net.Uri::parse),
-    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    runCatching { context.startActivity(ask) }.recoverCatching { context.startActivity(fallback) }
+    requestOverlayPermission(context)
 }
 
 // opens the battery optimisation page where the user can whitelist the app so the player
@@ -232,6 +227,20 @@ private fun lyricsItems(): List<SettingsItem> {
             icon = painterResource(R.drawable.graphic_eq),
             onClick = { askForIslandPermission(context) },
         ),
+        *buildList {
+            // some OEM skins hide or block the overlay toggle; show where to find it manually
+            overlayManualPath()?.let { path ->
+                add(
+                    linkItem(
+                        key = "Dynamic Island permission manual",
+                        title = stringResource(R.string.settings_dynamic_island_permission_manual),
+                        description = path,
+                        icon = painterResource(R.drawable.graphic_eq),
+                        onClick = { askForIslandPermission(context) },
+                    ),
+                )
+            }
+        }.toTypedArray(),
         linkItem(
             key = "Allow running in background",
             title = stringResource(R.string.settings_allow_background),
