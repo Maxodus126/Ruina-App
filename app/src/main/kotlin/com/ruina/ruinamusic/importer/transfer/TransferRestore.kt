@@ -46,8 +46,12 @@ object TransferRestore {
             return
         }
         runCatching { swapIn(app, staging, JSONObject(ready.readText())) }
-            .onFailure { Log.e(Tag, "Couldn't finish the import", it) }
-        staging.deleteRecursively()
+            .onSuccess { staging.deleteRecursively() }
+            .onFailure {
+                Log.e(Tag, "Couldn't finish the import", it)
+                // leave the staging in place so the next start retries the import; deleting it
+                // here would strand the app half-restored with no way to recover
+            }
     }
 
     /** stops playback and starts the app again, so the next start can swap the import in */

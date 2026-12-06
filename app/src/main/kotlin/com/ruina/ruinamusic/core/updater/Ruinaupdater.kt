@@ -612,8 +612,14 @@ fun isNewerVersion(latestVersion: String, currentVersion: String): Boolean {
     val latestVersionClean = latestVersion.removePrefix("b").removePrefix("v")
     val currentVersionClean = currentVersion.removePrefix("b").removePrefix("v")
 
-    val latestParts = latestVersionClean.split(".").map { it.toIntOrNull() ?: 0 }
-    val currentParts = currentVersionClean.split(".").map { it.toIntOrNull() ?: 0 }
+    // drop any trailing non-numeric suffix (e.g. "8.6.8 build#2" -> "8.6.8") so a version
+    // bump that only changes the build number is still compared by its numeric core. Without
+    // this, "8.6.8 build#2" and "8.6.8 build#1" both parsed to [8,6,8,0] and compared equal,
+    // so a rebuild was never offered as an update.
+    fun numericCore(v: String): String = v.takeWhile { it.isDigit() || it == '.' }
+
+    val latestParts = numericCore(latestVersionClean).split(".").map { it.toIntOrNull() ?: 0 }
+    val currentParts = numericCore(currentVersionClean).split(".").map { it.toIntOrNull() ?: 0 }
 
     for (i in 0 until maxOf(latestParts.size, currentParts.size)) {
         val latest = latestParts.getOrElse(i) { 0 }
