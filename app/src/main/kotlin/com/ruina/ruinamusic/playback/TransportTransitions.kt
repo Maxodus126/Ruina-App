@@ -100,6 +100,10 @@ class TransportTransitions(
 
     fun pause() {
         val player = host.player
+        // a user-initiated pause: cancel any pending auto-resume from an audio-focus loss.
+        // Must run BEFORE the guards below — a pause during that window has playWhenReady==false
+        // (the focus loss paused the player), so the early returns would otherwise skip the hook.
+        host.onManualPause()
         if (phase == Phase.Pausing) {
             // a second press means now
             finishPause(player, rewindTo = null)
@@ -109,8 +113,6 @@ class TransportTransitions(
             stopFade()
             return
         }
-        // a user-initiated pause: cancel any pending auto-resume from an audio-focus loss
-        host.onManualPause()
         if (!shouldFade(player)) {
             stopFade()
             player.pause()

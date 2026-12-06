@@ -1874,16 +1874,22 @@ class MusicService :
                 if (wasPlayingBeforeAudioFocusLoss && !player.isPlaying && !reentrantFocusGain) {
                     reentrantFocusGain = true
                     pendingAutoResume = scope.launch {
-                        delay(300)
-                        if (hasAudioFocus && wasPlayingBeforeAudioFocusLoss && !player.isPlaying) {
+                        try {
+                            delay(300)
+                            if (hasAudioFocus && wasPlayingBeforeAudioFocusLoss && !player.isPlaying) {
 
-                            if (castConnectionHandler?.isCasting?.value != true) {
-                                player.play()
+                                if (castConnectionHandler?.isCasting?.value != true) {
+                                    player.play()
+                                }
+                                wasPlayingBeforeAudioFocusLoss = false
                             }
-                            wasPlayingBeforeAudioFocusLoss = false
+                        } finally {
+                            // always clear the flags, even when the job is cancelled (a manual
+                            // pause, or service teardown): leaving them set would permanently
+                            // suppress future auto-resumes on this service lifetime
+                            pendingAutoResume = null
+                            reentrantFocusGain = false
                         }
-                        pendingAutoResume = null
-                        reentrantFocusGain = false
                     }
                 }
 
