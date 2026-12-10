@@ -255,8 +255,13 @@ object LyricsTranslationHelper {
         useStreaming: Boolean = true,
         songId: String = "",
         database: MusicDatabase? = null,
+        extraInstructions: String = "",
     ) {
         translationJob?.cancel()
+        // each preset has its own address and a model to fall back on, so picking Gemini or Groq works without typing either
+        val preset = com.ruina.ruinamusic.api.TranslationProviders.of(provider)
+        val chatUrl = com.ruina.ruinamusic.api.TranslationProviders.chatUrl(provider, baseUrl)
+        val chatModel = model.ifBlank { preset.defaultModel }
         _status.value = TranslationStatus.Translating
 
         lyrics.forEach { it.translatedTextFlow.value = null }
@@ -265,7 +270,7 @@ object LyricsTranslationHelper {
             try {
 
                 val effectiveApiKey = if (provider == "DeepL") deeplApiKey else apiKey
-                if (effectiveApiKey.isBlank()) {
+                if (preset.needsKey && effectiveApiKey.isBlank()) {
                     _status.value = TranslationStatus.Error(context.getString(com.ruina.ruinamusic.R.string.ai_error_api_key_required))
                     return@launchTranslation
                 }
@@ -364,9 +369,10 @@ object LyricsTranslationHelper {
                         text = fullText,
                         targetLanguage = fullLanguageName,
                         apiKey = apiKey,
-                        baseUrl = baseUrl,
-                        model = model,
+                        baseUrl = chatUrl,
+                        model = chatModel,
                         mode = mode,
+                        extraInstructions = extraInstructions,
                     ).collect { chunk ->
                         Timber.v("Received streaming chunk: $chunk")
                         when (chunk) {
@@ -411,9 +417,10 @@ object LyricsTranslationHelper {
                         text = fullText,
                         targetLanguage = fullLanguageName,
                         apiKey = apiKey,
-                        baseUrl = baseUrl,
-                        model = model,
+                        baseUrl = chatUrl,
+                        model = chatModel,
                         mode = mode,
+                        extraInstructions = extraInstructions,
                     )
                 }
 
