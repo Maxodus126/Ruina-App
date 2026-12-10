@@ -121,6 +121,9 @@ internal data class SkinParts(
 )
 
 object ActiveSkin {
+    /** the highest look's whole-app theme with its module's settings; null when none brings one */
+    var theme: ActiveTheme? = null
+
     /** every module player and sub-style there is to pick, the highest look's first */
     var styles: List<ModuleStyle> by mutableStateOf(emptyList())
         private set
