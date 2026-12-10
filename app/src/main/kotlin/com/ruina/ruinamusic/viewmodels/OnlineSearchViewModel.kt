@@ -39,51 +39,71 @@ constructor(
     val query = savedStateHandle.get<String>("query").orEmpty()
     val filter = MutableStateFlow<YouTube.SearchFilter?>(null)
     var summaryPage by mutableStateOf<SearchSummaryPage?>(null)
+    var summaryFailed by mutableStateOf(false)
     val viewStateMap = mutableStateMapOf<String, ItemsPage?>()
+    val failedFilters = mutableStateMapOf<String, Boolean>()
 
     init {
         viewModelScope.launch {
-            filter.collect { filter ->
-                if (filter == null) {
-                    if (summaryPage == null) {
-                        YouTube
-                            .searchSummary(query)
-                            .onSuccess {
-                                val hideExplicit = context.dataStore.get(HideExplicitKey, false)
-                                val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
-                                val hideYoutubeShorts = context.dataStore.get(HideYoutubeShortsKey, true)
-                                summaryPage =
-                                    it.filterExplicit(
+            filter.collect { activeFilter ->
+                loadFilter(activeFilter)
+            }
+        }
+    }
+
+    fun retry() {
+        val activeFilter = filter.value
+        if (activeFilter == null) {
+            summaryFailed = false
+        } else {
+            failedFilters[activeFilter.value] = false
+        }
+        viewModelScope.launch {
+            loadFilter(activeFilter)
+        }
+    }
+
+    private suspend fun loadFilter(activeFilter: YouTube.SearchFilter?) {
+        if (activeFilter == null) {
+            if (summaryPage == null && !summaryFailed) {
+                YouTube
+                    .searchSummary(query)
+                    .onSuccess {
+                        val hideExplicit = context.dataStore.get(HideExplicitKey, false)
+                        val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
+                        val hideYoutubeShorts = context.dataStore.get(HideYoutubeShortsKey, true)
+                        summaryPage =
+                            it.filterExplicit(
+                                hideExplicit,
+                            ).filterVideoSongs(hideVideoSongs).filterYoutubeShorts(hideYoutubeShorts).withoutRepeats()
+                    }.onFailure {
+                        reportException(it)
+                        summaryFailed = true
+                    }
+            }
+        } else {
+            if (viewStateMap[activeFilter.value] == null && failedFilters[activeFilter.value] != true) {
+                YouTube
+                    .search(query, activeFilter)
+                    .onSuccess { result ->
+                        val hideExplicit = context.dataStore.get(HideExplicitKey, false)
+                        val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
+                        val hideYoutubeShorts = context.dataStore.get(HideYoutubeShortsKey, true)
+                        viewStateMap[activeFilter.value] =
+                            ItemsPage(
+                                result.items
+                                    .distinctBy { it.id }
+                                    .filterExplicit(
                                         hideExplicit,
-                                    ).filterVideoSongs(hideVideoSongs).filterYoutubeShorts(hideYoutubeShorts).withoutRepeats()
-                            }.onFailure {
-                                reportException(it)
-                            }
-                    }
-                } else {
-                    if (viewStateMap[filter.value] == null) {
-                        YouTube
-                            .search(query, filter)
-                            .onSuccess { result ->
-                                val hideExplicit = context.dataStore.get(HideExplicitKey, false)
-                                val hideVideoSongs = context.dataStore.get(HideVideoSongsKey, false)
-                                val hideYoutubeShorts = context.dataStore.get(HideYoutubeShortsKey, true)
-                                viewStateMap[filter.value] =
-                                    ItemsPage(
-                                        result.items
-                                            .distinctBy { it.id }
-                                            .filterExplicit(
-                                                hideExplicit,
-                                            )
-                                            .filterVideoSongs(hideVideoSongs)
-                                            .filterYoutubeShorts(hideYoutubeShorts),
-                                        result.continuation,
                                     )
-                            }.onFailure {
-                                reportException(it)
-                            }
+                                    .filterVideoSongs(hideVideoSongs)
+                                    .filterYoutubeShorts(hideYoutubeShorts),
+                                result.continuation,
+                            )
+                    }.onFailure {
+                        reportException(it)
+                        failedFilters[activeFilter.value] = true
                     }
-                }
             }
         }
     }
