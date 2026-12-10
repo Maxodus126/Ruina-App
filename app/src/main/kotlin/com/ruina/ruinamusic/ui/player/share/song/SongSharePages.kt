@@ -24,8 +24,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import com.ruina.ruinamusic.constants.ShareToStreamingAppsKey
+import com.ruina.ruinamusic.utils.dataStore
+import com.ruina.ruinamusic.utils.get
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -67,6 +74,10 @@ internal fun PopupSheetState.showKindPage(session: SongShareSession): PopupSheet
     val popup = this
     return showWithHandle(buttonBar = { GoBackButton(popup::dismiss) }) {
         val context = LocalContext.current
+        var streamingShareEnabled by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            streamingShareEnabled = context.dataStore.get(ShareToStreamingAppsKey, false)
+        }
         ShareTitle(stringResource(R.string.song_share_music_title))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(bottom = 20.dp)) {
             ChoiceTile(
@@ -108,6 +119,10 @@ internal fun PopupSheetState.showKindPage(session: SongShareSession): PopupSheet
                     tint = Color.White.copy(alpha = 0.8f),
                     modifier = Modifier.align(Alignment.Center).size(40.dp),
                 )
+            }
+            // off by default; the setting shows or hides the row straight away
+            if (streamingShareEnabled) {
+                StreamingShareRow { popup.showStreamingProviderPage(session) }
             }
         }
     }

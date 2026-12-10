@@ -33,8 +33,11 @@ import com.ruina.ruinamusic.constants.HideUpdateNoticeKey
 import com.ruina.ruinamusic.constants.LarpLevelKey
 import com.ruina.ruinamusic.constants.LarpModeKey
 import com.ruina.ruinamusic.constants.LocalSongAutoMetadataKey
+import com.ruina.ruinamusic.constants.LinkResolversKey
 import com.ruina.ruinamusic.constants.LyricsOrderOverrideKey
 import com.ruina.ruinamusic.constants.LyricsProviderOrderKey
+import com.ruina.ruinamusic.constants.ShareToStreamingAppsKey
+import com.ruina.ruinamusic.linkresolver.ResolverConfigs
 import com.ruina.ruinamusic.constants.PreferredLyricsProvider
 import com.ruina.ruinamusic.constants.PreferredLyricsProviderKey
 import com.ruina.ruinamusic.constants.OfflineModeKey
@@ -76,6 +79,7 @@ fun AppBehaviourSettingsScreen(navController: NavController) {
         SettingsSection(stringResource(R.string.settings_section_network), networkItems(navController).matching(query))
         SettingsSection(stringResource(R.string.settings_section_library_privacy), libraryItems().matching(query))
         SettingsSection(stringResource(R.string.settings_section_lyrics), lyricsItems().matching(query))
+        SettingsSection(title = null, items = streamingShareItems().matching(query))
         SettingsSection(stringResource(R.string.settings_related), relatedItems(navController).matching(query))
         Spacer(Modifier.height(140.dp))
     }
@@ -270,6 +274,40 @@ private fun libraryItems(): List<SettingsItem> {
             icon = painterResource(R.drawable.trending_up),
             checked = reportPlays,
             onCheckedChange = onReportPlaysChange,
+        ),
+    )
+}
+
+// the "Share to streaming apps" row and the resolvers behind it; the resolvers row only shows while the feature is on
+@Composable
+private fun streamingShareItems(): List<SettingsItem> {
+    val (enabled, setEnabled) = rememberPreference(ShareToStreamingAppsKey, defaultValue = false)
+    val (stored, setStored) = rememberPreference(LinkResolversKey, defaultValue = "")
+    val overlay = LocalZoomOutOverlayState.current
+    val resolvers = remember(stored) { ResolverConfigs.decode(stored) }
+    val title = stringResource(R.string.settings_share_streaming_title)
+    val resolversTitle = stringResource(R.string.settings_link_resolvers_title)
+    return listOf(
+        SettingsItem(
+            title = { Text(title) },
+            highlightKey = "Share to streaming apps",
+            searchText = title,
+            descriptionText = stringResource(R.string.settings_share_streaming_desc),
+            icon = painterResource(R.drawable.link),
+            iconShape = CircleShape,
+            onClick = { setEnabled(!enabled) },
+            trailingContent = { AppSwitch(checked = enabled, onCheckedChange = setEnabled) },
+        ),
+        SettingsItem(
+            title = { Text(resolversTitle) },
+            highlightKey = "Link resolvers",
+            searchText = resolversTitle,
+            descriptionText = stringResource(R.string.settings_link_resolvers_desc, resolvers.count { it.enabled }, resolvers.size),
+            icon = rememberVectorPainter(Icons.AutoMirrored.Rounded.Sort),
+            iconShape = CircleShape,
+            isVisible = enabled,
+            isSubOption = true,
+            onClick = { overlay.showLinkResolversSheet(resolvers) { setStored(ResolverConfigs.encode(it)) } },
         ),
     )
 }
