@@ -101,7 +101,7 @@ class SourceModules @Inject constructor(
 
     /** whether [id] can play anything now: YouTube while it's on, a module when on and signed in */
     fun isUsable(id: String): Boolean = isEnabled(id) &&
-        (id == YouTubeId || module(id)?.accountState() is AccountState.SignedIn)
+        (id == YouTubeId || runCatching { module(id)?.accountState() }.getOrNull() is AccountState.SignedIn)
 
     /** whether [id] can give a download: youtube always, since downloads have always fallen back to it, a module when on and signed in */
     fun isUsableForDownload(id: String): Boolean = id == YouTubeId || isUsable(id)
