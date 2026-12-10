@@ -25,6 +25,18 @@ target_link_libraries(mochypass usb1 log dl)
 # 16 kb pages on android 15 phones need the segments aligned to them
 target_link_options(mochypass PRIVATE "-Wl,-z,max-page-size=16384")
 
+# libflac's decoder (third_party/flac, BSD-3-Clause) behind ruina's own frame decoder, for audio pass's native mode
+file(GLOB FLAC_SOURCES CONFIGURE_DEPENDS third_party/flac/src/libFLAC/*.c)
+add_library(flac_decoder STATIC ${FLAC_SOURCES})
+target_include_directories(flac_decoder PUBLIC third_party/flac/include PRIVATE third_party/flac/src/libFLAC/include third_party/flac/android)
+target_compile_definitions(flac_decoder PUBLIC FLAC__NO_DLL PRIVATE HAVE_CONFIG_H FLAC__NO_ASM)
+target_compile_options(flac_decoder PRIVATE -std=gnu11 -O2 -w -fPIC -fvisibility=hidden)
+
+add_library(mochyflac SHARED flac/flac_frames.cpp flac/flac_jni.cpp)
+target_compile_options(mochyflac PRIVATE -O2 -Wall -fvisibility=hidden)
+target_link_libraries(mochyflac flac_decoder)
+target_link_options(mochyflac PRIVATE "-Wl,-z,max-page-size=16384")
+
 add_library(mochystage SHARED stage/splitter.cpp stage/hrtf.cpp stage/tail.cpp stage/engine.cpp stage/stage_jni.cpp)
 # o3 lets the compiler vectorise the ear filters, the biggest cost of the room
 target_compile_options(mochystage PRIVATE -O3 -ffp-contract=fast -Wall -fvisibility=hidden)

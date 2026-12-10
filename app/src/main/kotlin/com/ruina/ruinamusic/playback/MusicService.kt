@@ -4768,6 +4768,16 @@ class MusicService :
                     val ffmpegHandles = runCatching { FfmpegLibrary.isAvailable() && FfmpegLibrary.supportsFormat(mimeType) }.getOrDefault(false)
                     com.ruina.ruinamusic.playback.audio.AudioDecoderPolicy.selectDecoders(mimeType, decoders, ffmpegHandles)
                 }
+                // when the audio pass is engaged (bit-perfect or exclusive USB) a flac song is decoded by
+                // libflac itself so the pcm stays at the file's own depth; otherwise android's decoder handles it
+                out.add(object : com.ruina.ruinamusic.playback.audio.flac.NativeFlacRenderer(
+                    eventHandler, eventListener, audioSink, { audioPass.engaged },
+                ) {
+                    override fun onSourceFormat(format: Format) {
+                        songs?.sourceFormat = format
+                        prec?.sourceFormat = format
+                    }
+                })
                 out.add(object : MediaCodecAudioRenderer(
                     context, codecAdapterFactory, audioCodecSelector, enableDecoderFallback, eventHandler, eventListener, audioSink,
                 ) {
