@@ -5104,6 +5104,8 @@ class MusicService :
         if (dataStore.get(StopPlaybackOnTaskRemovedKey, false)) {
             player.stop()
             stopSelf()
+        } else if (!player.isPlaying) {
+            floatingLyrics?.dismissFromTaskRemoval()
         }
         super.onTaskRemoved(rootIntent)
     }

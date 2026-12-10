@@ -1346,7 +1346,9 @@ class SyncUtils @Inject constructor(
                 // a play ruina sent itself, maybe still going: ruina writes it down with the time really heard
                 val sentOn = com.ruina.ruinamusic.playback.YouTubePlayReporter.sentPlayAt(song.id)
                     ?.let { java.time.Instant.ofEpochMilli(it).atZone(java.time.ZoneId.systemDefault()).toLocalDate() }
-                if (sentOn != null && !sentOn.isBefore(bucket.from) && !sentOn.isAfter(bucket.to)) return@forEachIndexed
+                if (com.ruina.ruinamusic.playback.YouTubePlayReporter.isActivelyReporting(song.id) ||
+                    (sentOn != null && !sentOn.isBefore(bucket.from) && !sentOn.isAfter(bucket.to))
+                ) return@forEachIndexed
 
                 val timestamp = bucket.anchor(now).minusMinutes(index * 4L)
                     .coerceAtLeast(bucket.from.atStartOfDay())

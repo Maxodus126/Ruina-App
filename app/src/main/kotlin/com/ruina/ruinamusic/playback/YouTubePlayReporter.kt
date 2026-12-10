@@ -6,6 +6,7 @@ import com.ruina.ruinamusic.utils.YTPlayerUtils
 import com.ruina.ruinamusic.utils.reportException
 import com.music.innertube.YouTube
 import com.music.innertube.models.response.PlayerResponse.PlaybackTracking
+import kotlin.jvm.Volatile
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -54,6 +55,7 @@ class YouTubePlayReporter(
         if (!isEnabled || metadata == null || metadata.localUri != null || YouTube.cookie.isNullOrBlank()) return
         val lengthMs = if (durationMs > 0) durationMs else metadata.duration * 1000L
         listen = Listen(metadata.id, lengthMs, trackingFor(metadata.id))
+        activeVideoId = metadata.id
         resume()
     }
 
@@ -80,6 +82,7 @@ class YouTubePlayReporter(
     fun onSongStop() {
         val listen = listen ?: return
         this.listen = null
+        activeVideoId = null
         listen.timer?.cancel()
         endStretch(listen, positionMs())
         // a song skipped before it counted sends nothing at all
@@ -89,6 +92,7 @@ class YouTubePlayReporter(
     private fun drop() {
         val listen = listen ?: return
         this.listen = null
+        activeVideoId = null
         listen.timer?.cancel()
         listen.tracking.cancel()
     }
@@ -185,6 +189,11 @@ class YouTubePlayReporter(
         private val sentPlays = ConcurrentHashMap<String, Long>()
 
         fun sentPlayAt(videoId: String): Long? = sentPlays[videoId]
+
+        @Volatile
+        private var activeVideoId: String? = null
+
+        fun isActivelyReporting(videoId: String): Boolean = activeVideoId == videoId
 
         // about how often youtube's own player sends watch time once a song has counted
         private const val WATCHTIME_EVERY_MS = 40_000L
