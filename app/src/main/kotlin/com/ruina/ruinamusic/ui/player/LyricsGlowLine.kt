@@ -115,6 +115,11 @@ private const val BlurQuantStepPx = 0.5f
 private val BlurEffectCache: Array<androidx.compose.ui.graphics.RenderEffect?> =
     arrayOfNulls((BlurStageRadii.max() / BlurQuantStepPx).toInt() + 2)
 
+// the easing the glow line's sub-text fades with: the retro CRT flicker when that look is on, else the standard one
+private fun glowLineFlickerEasing(): androidx.compose.animation.core.Easing =
+    if (com.ruina.ruinamusic.ui.utils.AppMotion.flicker) com.ruina.ruinamusic.ui.theme.RetroLook.FlickerEasing
+    else androidx.compose.animation.core.FastOutSlowInEasing
+
 // a lyric line's or a note's own blur, so it goes with element blur switched off
 internal fun blurEffectForRadius(radius: Float): androidx.compose.ui.graphics.RenderEffect? {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || radius <= 0.05f) return null
@@ -569,9 +574,9 @@ private fun FadingSubText(text: String?, color: ColorProducer, textAlign: TextAl
     if (!visibleState.targetState && !visibleState.currentState && visibleState.isIdle) return
     androidx.compose.animation.AnimatedVisibility(
         visibleState = visibleState,
-        enter = androidx.compose.animation.fadeIn(tween(SubTextFadeMs)) +
+        enter = androidx.compose.animation.fadeIn(tween(SubTextFadeMs, easing = glowLineFlickerEasing())) +
             androidx.compose.animation.expandVertically(tween(SubTextFadeMs)),
-        exit = androidx.compose.animation.fadeOut(tween(SubTextFadeMs)) +
+        exit = androidx.compose.animation.fadeOut(tween(SubTextFadeMs, easing = glowLineFlickerEasing())) +
             androidx.compose.animation.shrinkVertically(tween(SubTextFadeMs)),
     ) {
         BasicText(
