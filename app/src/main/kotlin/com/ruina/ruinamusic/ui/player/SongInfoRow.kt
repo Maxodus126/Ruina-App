@@ -70,6 +70,11 @@ import com.ruina.ruinamusic.constants.ShowFormatSampleRateKey
 import com.ruina.ruinamusic.utils.rememberPreference
 import com.ruina.ruinamusic.ui.component.RemoteFocus
 
+/** the easing the player's fade infos fade with: the retro CRT flicker when that look is on, else the standard one */
+private fun infoRowFlickerEasing(): androidx.compose.animation.core.Easing =
+    if (com.ruina.ruinamusic.ui.utils.AppMotion.flicker) com.ruina.ruinamusic.ui.theme.RetroLook.FlickerEasing
+    else FastOutSlowInEasing
+
 @Composable
 fun SongInfoRow(
     modifier: Modifier = Modifier,
@@ -396,8 +401,8 @@ private fun SongLines(
                 visible = badge != null,
                 // cut at the title's end, so the badge slides into it and disappears instead of drifting over the words
                 modifier = Modifier.clipToBounds(),
-                enter = fadeIn(tween(220)) + expandHorizontally(tween(280, easing = FastOutSlowInEasing), expandFrom = Alignment.Start),
-                exit = fadeOut(tween(160)) + shrinkHorizontally(tween(240, easing = FastOutSlowInEasing), shrinkTowards = Alignment.Start),
+                enter = fadeIn(tween(220, easing = infoRowFlickerEasing())) + expandHorizontally(tween(280, easing = FastOutSlowInEasing), expandFrom = Alignment.Start),
+                exit = fadeOut(tween(160, easing = infoRowFlickerEasing())) + shrinkHorizontally(tween(240, easing = FastOutSlowInEasing), shrinkTowards = Alignment.Start),
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
