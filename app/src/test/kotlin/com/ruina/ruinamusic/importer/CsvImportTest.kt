@@ -37,7 +37,7 @@ class CsvImportTest {
             CsvExportRow("Empty one", null, null, null, null, null, null),
             CsvExportRow("Local files", "From phone", "Someone", null, 1000, null, null),
         )
-        val parsed = parseImportCsv(writeMochyCsv(rows))
+        val parsed = parseImportCsv(writeRuinaCsv(rows))
 
         assertEquals(1, parsed.likedSongs.size)
         with(parsed.likedSongs[0]) {

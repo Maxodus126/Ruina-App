@@ -99,7 +99,7 @@ class ModuleSheetsParserTest {
         assertEquals(0.5f, eq.dim)
         assertFalse(eq.handle)
         val info = sheets[1]
-        assertEquals(SheetLook.Mochy, info.look)
+        assertEquals(SheetLook.Ruina, info.look)
         assertNull(info.height)
         assertTrue(info.layout.songInfo)
     }
