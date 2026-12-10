@@ -1058,12 +1058,18 @@ object LyricsUtils {
      * keep the offsets", which is what this returns. Callers regroup the tokens onto whatever word
      * boundaries they care about via [wordCharRanges].
      */
-    suspend fun romanizeJapaneseAligned(text: String): List<Pair<IntRange, String>> =
+    // spoken: how the word is said rather than spelled (the particle は as wa, 東京 as toーkyoー), with each long vowel kept as a dash, for the hangul readings
+    suspend fun romanizeJapaneseAligned(text: String, spoken: Boolean = false): List<Pair<IntRange, String>> =
         withContext(Dispatchers.Default) {
             val tokens = kuromojiTokenizer.tokenize(text)
+            fun readingOf(token: com.atilika.kuromoji.ipadic.Token): String {
+                val said = token.pronunciation?.takeIf { spoken && it.isNotEmpty() && it != "*" }
+                    ?: readingOf(token.surface, token.reading)
+                return if (spoken) said.replace('ー', '-') else said
+            }
             tokens.mapIndexed { index, token ->
-                val reading = readingOf(token.surface, token.reading)
-                val nextReading = tokens.getOrNull(index + 1)?.let { readingOf(it.surface, it.reading) }
+                val reading = readingOf(token)
+                val nextReading = tokens.getOrNull(index + 1)?.let { readingOf(it) }
                 val start = token.position
                 (start until start + token.surface.length) to katakanaToRomaji(reading, nextReading)
             }
@@ -1080,8 +1086,8 @@ object LyricsUtils {
      *
      * Returns null when there is nothing useful to show, so callers can skip the ruby row.
      */
-    suspend fun rubyFor(text: String, script: Script): List<RubyToken>? = when (script) {
-        Script.KANA -> romanizeJapaneseAligned(text)
+    suspend fun rubyFor(text: String, script: Script, spoken: Boolean = false): List<RubyToken>? = when (script) {
+        Script.KANA -> romanizeJapaneseAligned(text, spoken)
             .mapNotNull { (range, reading) ->
                 val clean = reading.trim()
                 // Latin runs inside Japanese lyrics ("pool", "JANE DOE") are already readable;

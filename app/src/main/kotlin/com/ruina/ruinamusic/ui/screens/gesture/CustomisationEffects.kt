@@ -265,6 +265,16 @@ private fun LyricsReadingToggles(modifier: Modifier = Modifier) {
             onCheckedChange = onAsMain,
             enabled = romanize,
         )
+        val (readingScript, onReadingScript) = rememberPreference(
+            com.ruina.ruinamusic.constants.LyricsReadingScriptKey,
+            defaultValue = com.ruina.ruinamusic.constants.defaultReadingScript(),
+        )
+        com.ruina.ruinamusic.ui.screens.audiolab.LabToggleRow(
+            title = stringResource(R.string.settings_reading_in_hangul),
+            checked = readingScript == "hangul",
+            onCheckedChange = { onReadingScript(if (it) "hangul" else "latin") },
+            enabled = romanize,
+        )
         com.ruina.ruinamusic.ui.screens.audiolab.LabToggleRow(
             title = stringResource(R.string.customise_lyrics_translation),
             subtitle = stringResource(R.string.customise_lyrics_translation_desc),

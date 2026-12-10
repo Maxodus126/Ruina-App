@@ -959,6 +959,10 @@ val LyricsHighBloomKey = booleanPreferencesKey("lyricsHighBloom")
 val LyricsSoftLightKey = booleanPreferencesKey("lyricsSoftLight")
 val LyricsScrollKey = booleanPreferencesKey("lyricsScrollKey")
 val LyricsRomanizeJapaneseKey = booleanPreferencesKey("lyricsRomanizeJapanese")
+// the letters readings are written in: "latin" (romaji, pinyin) or "hangul" (how japanese and chinese sound, in korean letters)
+val LyricsReadingScriptKey = stringPreferencesKey("lyricsReadingScript")
+
+fun defaultReadingScript(): String = if (java.util.Locale.getDefault().language == "ko") "hangul" else "latin"
 val LyricsRomanizeKoreanKey = booleanPreferencesKey("lyricsRomanizeKorean")
 val LyricsRomanizeChineseKey = booleanPreferencesKey("lyricsRomanizeChinese")
 val LyricsRomanizeRussianKey = booleanPreferencesKey("lyricsRomanizeRussian")
