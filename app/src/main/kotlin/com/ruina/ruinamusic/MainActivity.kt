@@ -145,6 +145,7 @@ import com.music.innertube.models.WatchEndpoint
 import com.ruina.ruinamusic.R
 import com.ruina.ruinamusic.constants.AppBarHeight
 import com.ruina.ruinamusic.constants.DarkModeKey
+import com.ruina.ruinamusic.ui.utils.AppMotion
 import com.ruina.ruinamusic.ui.utils.defaultMotionEnter
 import com.ruina.ruinamusic.ui.utils.defaultMotionExit
 import com.ruina.ruinamusic.ui.theme.ForceDarkTheme
@@ -265,6 +266,11 @@ internal fun markOnboardedOnThisInstall(context: android.content.Context) {
 }
 
 @AndroidEntryPoint
+/** the easing the nav transitions fade with: the retro CRT flicker when that look is on, else the standard one */
+private fun retroNavEasing(): androidx.compose.animation.core.Easing =
+    if (com.ruina.ruinamusic.ui.utils.AppMotion.flicker) com.ruina.ruinamusic.ui.theme.RetroLook.FlickerEasing
+    else androidx.compose.animation.core.FastOutSlowInEasing
+
 class MainActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(com.ruina.ruinamusic.i18n.AppLanguage.wrapActivityContext(newBase))
@@ -592,6 +598,8 @@ class MainActivity : ComponentActivity() {
 
         val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
         val retroLookEnabled by rememberPreference(com.ruina.ruinamusic.constants.RetroLookKey, defaultValue = false)
+        // the retro CRT look flips the page transitions to its low-fps flicker
+        LaunchedEffect(retroLookEnabled) { AppMotion.flicker = retroLookEnabled }
         // Pure black only makes sense on top of the dark scheme; forcing it in light mode
         // paints a black background under light-mode colours and the app looks dark on a
         // phone set to light. The retro CRT look forces it so its outlines stay crisp.
@@ -1301,9 +1309,9 @@ class MainActivity : ComponentActivity() {
                                                 val previousRouteIndex = tabOwnership.indexOf(initialState, stack)
 
                                                 if (currentRouteIndex == -1 || currentRouteIndex >= previousRouteIndex)
-                                                    slideInHorizontally { it / 8 } + fadeIn(tween(200))
+                                                    slideInHorizontally { it / 8 } + fadeIn(tween(200, easing = retroNavEasing()))
                                                 else
-                                                    slideInHorizontally { -it / 8 } + fadeIn(tween(200))
+                                                    slideInHorizontally { -it / 8 } + fadeIn(tween(200, easing = retroNavEasing()))
                                             }
                                         },
 
@@ -1314,9 +1322,9 @@ class MainActivity : ComponentActivity() {
                                                 val targetRouteIndex = tabOwnership.indexOf(targetState, stack)
 
                                                 if (targetRouteIndex == -1 || targetRouteIndex >= currentRouteIndex)
-                                                    slideOutHorizontally { -it / 8 } + fadeOut(tween(200))
+                                                    slideOutHorizontally { -it / 8 } + fadeOut(tween(200, easing = retroNavEasing()))
                                                 else
-                                                    slideOutHorizontally { it / 8 } + fadeOut(tween(200))
+                                                    slideOutHorizontally { it / 8 } + fadeOut(tween(200, easing = retroNavEasing()))
                                             }
                                         },
 
@@ -1327,9 +1335,9 @@ class MainActivity : ComponentActivity() {
                                                 val previousRouteIndex = tabOwnership.indexOf(initialState, stack)
 
                                                 if (previousRouteIndex != -1 && previousRouteIndex < currentRouteIndex)
-                                                    slideInHorizontally { it / 8 } + fadeIn(tween(200))
+                                                    slideInHorizontally { it / 8 } + fadeIn(tween(200, easing = retroNavEasing()))
                                                 else
-                                                    slideInHorizontally { -it / 8 } + fadeIn(tween(200))
+                                                    slideInHorizontally { -it / 8 } + fadeIn(tween(200, easing = retroNavEasing()))
                                             }
                                         },
 
@@ -1340,9 +1348,9 @@ class MainActivity : ComponentActivity() {
                                                 val targetRouteIndex = tabOwnership.indexOf(targetState, stack)
 
                                                 if (currentRouteIndex != -1 && currentRouteIndex < targetRouteIndex)
-                                                    slideOutHorizontally { -it / 8 } + fadeOut(tween(200))
+                                                    slideOutHorizontally { -it / 8 } + fadeOut(tween(200, easing = retroNavEasing()))
                                                 else
-                                                    slideOutHorizontally { it / 8 } + fadeOut(tween(200))
+                                                    slideOutHorizontally { it / 8 } + fadeOut(tween(200, easing = retroNavEasing()))
                                             }
                                         },
                                         modifier = Modifier.weight(1f)

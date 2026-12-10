@@ -30,6 +30,9 @@ object AppMotion {
     /** false: lyric lines, title morphs, menus and page wipes stay sharp, glass blur isn't touched */
     var elementBlur by mutableStateOf(true)
 
+    /** true: page transitions flicker at low fps like a retro CRT (see RetroLook) */
+    var flicker by mutableStateOf(false)
+
     private var systemScale by mutableFloatStateOf(1f)
 
     /** handed to the window's recomposer, so every animation in the app reads it each frame */
