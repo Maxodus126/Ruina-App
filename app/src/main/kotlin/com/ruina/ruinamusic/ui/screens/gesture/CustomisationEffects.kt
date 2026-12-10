@@ -271,6 +271,7 @@ private fun LyricsReadingToggles(modifier: Modifier = Modifier) {
         )
         com.ruina.ruinamusic.ui.screens.audiolab.LabToggleRow(
             title = stringResource(R.string.settings_reading_in_hangul),
+            subtitle = null,
             checked = readingScript == "hangul",
             onCheckedChange = { onReadingScript(if (it) "hangul" else "latin") },
             enabled = romanize,
