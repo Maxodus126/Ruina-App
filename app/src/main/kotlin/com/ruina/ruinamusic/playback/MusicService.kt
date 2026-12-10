@@ -5419,7 +5419,7 @@ class MusicService :
     // with "blend skips" on, the songs either side get their first seconds fetched ahead, so a skip either way starts at once
     private fun prefetchNeighbours() {
         prefetchJob?.cancel()
-        if (!skipBlend || player.mediaItemCount == 0 || !canFetchAhead()) return
+        if (!skipBlend || player.mediaItemCount == 0) return
         // data saver keeps it to the next one, the extra songs are only worth it on a connection that doesn't count
         val ahead = if (com.ruina.ruinamusic.utils.DataSaver.isActive(this)) 1 else blendAhead
         val upcoming = upcomingIndices(ahead)
@@ -5430,6 +5430,8 @@ class MusicService :
             .distinct()
         if (ids.isEmpty()) return
         prefetchJob = scope.launch(Dispatchers.IO) {
+            // asking a pack whether it's signed in is a call into its sandbox, so it's asked here and not on the main thread at every song change
+            if (!canFetchAhead()) return@launch
             // the playing song's own start gets the network first
             delay(PrefetchDelayMs)
             for (id in ids) {
