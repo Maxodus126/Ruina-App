@@ -776,6 +776,11 @@ enum class PlayerStyle(val displayName: String, val selectorName: String) {
 
 val PlayerStyleKey = stringPreferencesKey("playerStyle")
 
+// the "Share to streaming apps" tile, off by default since it sends the track link to a resolver
+val ShareToStreamingAppsKey = booleanPreferencesKey("shareToStreamingApps")
+// the link resolvers as ordered JSON, blank means the defaults
+val LinkResolversKey = stringPreferencesKey("linkResolvers")
+
 // the tv's "flagship square": the flagship with its whole cover as a rounded square
 val TvFlagshipSquareKey = booleanPreferencesKey("tvFlagshipSquare")
 // a phone on its side: the flagship's cover fills the left and melts into the controls, instead of a rounded square beside them
