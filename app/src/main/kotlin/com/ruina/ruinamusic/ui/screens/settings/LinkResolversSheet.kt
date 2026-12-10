@@ -57,8 +57,8 @@ import com.ruina.ruinamusic.ui.component.PopupSheetState
 import com.ruina.ruinamusic.ui.component.SheetPillButton
 import com.ruina.ruinamusic.ui.component.TextFieldDialog
 import com.ruina.ruinamusic.ui.player.menu.MenuRowSurface
+import androidx.compose.foundation.shape.RoundedCornerShape
 import com.ruina.ruinamusic.ui.screens.devices.SheetTitle
-import com.ruina.ruinamusic.ui.theme.RoundedCornerShape
 import kotlinx.coroutines.launch
 import sh.calvin.reorderable.ReorderableCollectionItemScope
 import sh.calvin.reorderable.ReorderableItem
