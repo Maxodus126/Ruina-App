@@ -4195,7 +4195,8 @@ class MusicService :
                     .setUpstreamDataSourceFactory(
                         DefaultDataSource.Factory(
                             this,
-                            OkHttpDataSource.Factory(streamHttpClient),
+                            // youtube streams go out as short ranges below the cache, so the cache and the player only ever see one whole stream
+                            ChunkedStreamDataSource.Factory(OkHttpDataSource.Factory(streamHttpClient), CHUNK_LENGTH),
                         ),
                     ),
             ).setCacheWriteDataSinkFactory(null)
