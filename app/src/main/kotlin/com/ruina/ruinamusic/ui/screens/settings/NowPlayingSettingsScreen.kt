@@ -34,6 +34,7 @@ import com.ruina.ruinamusic.constants.KeepCanvasesKey
 import com.ruina.ruinamusic.constants.NotificationLyricsKey
 import com.ruina.ruinamusic.constants.LyricsHighBloomKey
 import com.ruina.ruinamusic.constants.LyricsSoftLightKey
+import com.ruina.ruinamusic.constants.RetroLookKey
 import com.ruina.ruinamusic.constants.LyricsMotionStyle
 import com.ruina.ruinamusic.constants.LyricsMotionStyleKey
 import com.ruina.ruinamusic.constants.LyricsRomanizeAsMainKey
@@ -94,6 +95,7 @@ fun NowPlayingSettingsScreen(navController: NavController) {
         searchBar = { SubSettingsSearchBar(query = query, onQueryChange = { query = it }) },
     ) {
         SettingsSection(stringResource(R.string.settings_on_the_player), badgeItems().matching(query))
+        SettingsSection(stringResource(R.string.settings_retro_look), retroItems().matching(query))
         SettingsSection(stringResource(R.string.settings_section_lyrics), lyricsItems().matching(query))
         SettingsSection(stringResource(R.string.settings_section_videos), videoItems().matching(query))
         SettingsSection(stringResource(R.string.settings_section_canvas), canvasItems(navController).matching(query))
@@ -123,6 +125,21 @@ private fun badgeItems(): List<SettingsItem> {
             checked = formatSampleRate,
             onCheckedChange = onFormatSampleRateChange,
             subOptionOf = formatBadge,
+        ),
+    )
+}
+
+@Composable
+private fun retroItems(): List<SettingsItem> {
+    val (enabled, onEnabled) = rememberPreference(RetroLookKey, defaultValue = false)
+    return listOf(
+        switchItem(
+            key = "Retro CRT look",
+            title = stringResource(R.string.settings_retro_look),
+            description = stringResource(R.string.settings_retro_look_desc),
+            icon = painterResource(R.drawable.retro_tv),
+            checked = enabled,
+            onCheckedChange = onEnabled,
         ),
     )
 }

@@ -591,10 +591,11 @@ class MainActivity : ComponentActivity() {
         }
 
         val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
+        val retroLookEnabled by rememberPreference(com.ruina.ruinamusic.constants.RetroLookKey, defaultValue = false)
         // Pure black only makes sense on top of the dark scheme; forcing it in light mode
         // paints a black background under light-mode colours and the app looks dark on a
-        // phone set to light.
-        val pureBlack = pureBlackEnabled && useDarkTheme
+        // phone set to light. The retro CRT look forces it so its outlines stay crisp.
+        val pureBlack = (pureBlackEnabled || retroLookEnabled) && useDarkTheme
 
         val (selectedThemeColorInt) = rememberPreference(SelectedThemeColorKey, defaultValue = DefaultThemeColor.toArgb())
         val selectedThemeColor = Color(selectedThemeColorInt)

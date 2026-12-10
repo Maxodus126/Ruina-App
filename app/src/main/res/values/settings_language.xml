@@ -299,4 +299,6 @@
     <string name="settings_island_lyrics_permission">Turn on live updates for Ruina Music so the lyrics can show on the island</string>
     <string name="island_lyrics_channel">Lyrics on the island</string>
     <string name="island_lyrics_song">%1$s · %2$s</string>
+    <string name="settings_retro_look">Retro CRT look</string>
+    <string name="settings_retro_look_desc">Makes transitions and surfaces behave like an old tube display: low-fps flicker, glitch cuts and a crisp pure-black base</string>
 </resources>
