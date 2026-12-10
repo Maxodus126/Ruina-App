@@ -265,12 +265,12 @@ internal fun markOnboardedOnThisInstall(context: android.content.Context) {
     runCatching { java.io.File(context.noBackupFilesDir, SETUP_MARKER_FILE).createNewFile() }
 }
 
-@AndroidEntryPoint
 /** the easing the nav transitions fade with: the retro CRT flicker when that look is on, else the standard one */
 private fun retroNavEasing(): androidx.compose.animation.core.Easing =
     if (com.ruina.ruinamusic.ui.utils.AppMotion.flicker) com.ruina.ruinamusic.ui.theme.RetroLook.FlickerEasing
     else androidx.compose.animation.core.FastOutSlowInEasing
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(com.ruina.ruinamusic.i18n.AppLanguage.wrapActivityContext(newBase))
